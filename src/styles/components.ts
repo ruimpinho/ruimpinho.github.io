@@ -1,9 +1,25 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+const panel = css`
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 28px;
+  background: ${props => props.theme.colors.panel};
+  scroll-margin-top: 84px;
+
+  @media (max-width: 768px) {
+    margin-inline: -0.75rem;
+    padding: 1.75rem 1rem;
+    border-radius: 22px;
+  }
+`;
+
+export const Panel = styled.section`${panel}`;
 
 export const PageContainer = styled.div`
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: 3rem 2rem;
 
   @media (max-width: 768px) {
     padding: 3rem 1.5rem;
@@ -70,14 +86,15 @@ export const HeroSection = styled.section`
 `;
 
 export const TimelineSection = styled.section`
-  margin: 4rem 0;
+  ${panel}
+  margin-block: 2.5rem;
 
-  h2 {
-    margin-bottom: 3rem;
+  > h2 {
+    margin: 0 0 2.5rem;
     text-align: center;
   }
 
-  &.compact h2 {
+  &.compact > h2 {
     margin-bottom: 1.5rem;
     font-size: 1.75rem;
   }
@@ -88,12 +105,16 @@ export const TimelineItem = styled.div`
   grid-template-columns: 140px minmax(0, 1fr);
   align-items: start;
   gap: 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 1.75rem;
   padding: 2rem;
   background: ${props => props.theme.colors.surface};
   border: 1px solid ${props => props.theme.colors.border};
-  border-radius: 12px;
+  border-radius: 18px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   &:hover {
     border-color: ${props => props.theme.colors.textSecondary};
@@ -137,7 +158,8 @@ export const TimelineItem = styled.div`
     }
 
     ul {
-      margin: 0.75rem 0 0 1.1rem;
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
     }
 
     h4 {
@@ -211,25 +233,56 @@ export const TimelineItem = styled.div`
 
     .media {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 1rem;
-      margin: 1rem 0 0.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 0.25rem;
     }
 
+    /* Tiles with the title over the picture. */
     .media a {
-      font-size: 0.85rem;
-      line-height: 1.35;
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid ${props => props.theme.colors.border};
+      border-radius: 14px;
+      aspect-ratio: 16 / 10;
+      color: #fff;
+    }
+
+    .media a:hover {
+      opacity: 1;
+    }
+
+    .media a:hover img {
+      transform: scale(1.05);
     }
 
     .media img {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      margin-bottom: 0.4rem;
-      border: 1px solid ${props => props.theme.colors.border};
-      border-radius: 6px;
+      height: 100%;
       object-fit: cover;
       object-position: top;
+      transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .media span {
+      position: absolute;
+      inset: auto 0 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 2.75rem 0.9rem 0.75rem;
+      background: linear-gradient(transparent, rgba(10, 13, 18, 0.55) 45%, rgba(10, 13, 18, 0.88));
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .media .arrow {
+      flex: 0 0 auto;
+      margin-bottom: 0.2rem;
     }
 
     /* Portrait cover: show the title rather than the top edge. */
@@ -243,12 +296,12 @@ export const ProjectsGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2.5rem;
-  margin: 3rem 0 4rem;
+  gap: 1.5rem;
+  margin: 2.25rem 0 0;
 
   > * {
-    flex: 0 1 calc((100% - 5rem) / 3);
-    min-width: min(320px, 100%);
+    flex: 0 1 calc((100% - 3rem) / 3);
+    min-width: min(300px, 100%);
   }
 
   @media (max-width: 768px) {
@@ -261,7 +314,9 @@ export const ProjectsGrid = styled.div`
 `;
 
 export const ProjectCard = styled.div`
-  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
   overflow: hidden;
   background: ${props => props.theme.colors.surface};
   border: 1px solid ${props => props.theme.colors.border};
@@ -338,7 +393,10 @@ export const ProjectCard = styled.div`
   }
 
   .project-info {
-    padding: 2rem;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.6rem;
 
     h4 {
       margin-top: 0;
@@ -368,10 +426,8 @@ export const ProjectCard = styled.div`
     }
 
     .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.25rem;
-      margin-top: 0.9rem;
+      margin-top: auto;
+      padding-top: 1.25rem;
     }
   }
 `;
@@ -822,6 +878,27 @@ export const RoadmapChart = styled.div`
     color: #fff;
   }
 
+  .delivery .bar {
+    background: #17708A;
+    color: #fff;
+  }
+
+  /* Agile work is drawn in short iterations. */
+  .delivery button:last-child .bar {
+    padding: 0;
+    overflow: visible;
+    background: repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px);
+  }
+
+  .delivery button:last-child .bar:not(.before):not(.after) small {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 0 0.6rem;
+    border-radius: 7px 0 0 7px;
+    background: #177A42;
+  }
+
   .bar small {
     overflow: hidden;
     font-size: 0.75rem;
@@ -838,6 +915,10 @@ export const RoadmapChart = styled.div`
   .before small {
     right: calc(100% + 0.5rem);
     left: auto;
+  }
+
+  .delivery .before small {
+    display: none;
   }
 
   button:hover .bar {
@@ -871,8 +952,79 @@ export const RoadmapChart = styled.div`
       height: 24px;
     }
 
-    .bar small {
-      display: none;
+    .bar small, .delivery button:last-child .bar small {
+      display: none !important;
     }
+  }
+`;
+
+export const ScrumBoard = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem 3.5rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .where {
+    margin: 0.4rem 0 1rem;
+    color: ${props => props.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    padding: 0.8rem 0;
+    border-top: 1px solid ${props => props.theme.colors.border};
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  li:last-child {
+    border-bottom: 1px solid ${props => props.theme.colors.border};
+  }
+
+  strong {
+    display: block;
+    color: ${props => props.theme.colors.text};
+  }
+
+  .cycle {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    .line { stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 2.5; }
+    .feedback { stroke-dasharray: 2 8; }
+    .card { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 2; }
+    .ring { stroke: ${props => props.theme.colors.border}; stroke-width: 15; }
+    .ring.small { stroke-width: 8; }
+    .run { stroke: ${props => props.theme.colors.accent}; stroke-width: 15; stroke-dasharray: 32 68; transform-box: fill-box; transform-origin: center; }
+    .run.daily { stroke: #1C8A4B; stroke-width: 8; }
+    .done { fill: #1C8A4B; }
+    .tick { stroke: #fff; stroke-width: 5; }
+    marker path { stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 1.8; }
+    .label { fill: ${props => props.theme.colors.text}; font-size: 16px; font-weight: 600; text-anchor: middle; }
+    .big { font-size: 26px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .run { animation: turn 9s linear infinite; }
+    .run.daily { animation-duration: 3s; }
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;

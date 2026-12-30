@@ -1,7 +1,7 @@
 import React, { FC, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { SearchDialog } from '../styles/components';
 import useGoTo from '../utils/useGoTo';
-import { experience, projects, skills, certifications, languages, strengths, slug } from '../content';
+import { experience, projects, scrum, skills, certifications, languages, strengths, slug } from '../content';
 
 interface Entry { group: string; title: string; detail: string; text: string; path?: string; id?: string; url?: string }
 
@@ -16,6 +16,7 @@ const entries: Entry[] = [
   ...projects.map((p) => ({
     group: 'Projects', title: p.name, detail: p.year, path: '/about', id: slug(p.name), text: [p.text, p.note, ...p.topics].join(' '),
   })),
+  { group: 'Agile', title: scrum.title, detail: '2021 - 2024', path: '/about', id: 'scrum', text: `agile ${scrum.text} ${scrum.events.map(({ name }) => name).join(' ')}` },
   ...skills.map(([name]) => ({ group: 'Skills', title: name, detail: '', path: '/about', id: 'skills', text: '' })),
   ...languages.map(([name, , note]) => ({ group: 'Languages', title: name, detail: note || '', path: '/about', id: 'languages', text: 'language' })),
   ...strengths.map(({ title, text }) => ({ group: 'Leadership', title, detail: '', path: '/about', id: 'leadership', text })),

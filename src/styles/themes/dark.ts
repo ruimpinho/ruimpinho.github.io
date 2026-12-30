@@ -3,11 +3,12 @@ const dark = {
   colors: {
     primary: '#FFF',
     secondary: '#0A84FF',
-    background: '#000000',
-    surface: '#1D1D1F',
+    background: '#0E1116',
+    panel: '#171B22',
+    surface: '#1F242D',
     text: '#F5F5F7',
-    textSecondary: '#A1A1A6',
-    border: '#424245',
+    textSecondary: '#A6AEBB',
+    border: '#323945',
     accent: '#0A84FF',
   },
 };

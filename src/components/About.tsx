@@ -1,6 +1,8 @@
 import React, { FC, useState } from 'react';
-import { PageContainer, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar, Chips, StrengthsGrid } from '../styles/components';
+import { PageContainer, Panel, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar, Chips, StrengthsGrid } from '../styles/components';
+import { Arrow } from './Icon';
 import Roadmap from './Roadmap';
+import Scrum from './Scrum';
 import Video from './Video';
 import { withTransition } from '../utils/motion';
 import { skills, languages, certifications, projects, strengths, slug } from '../content';
@@ -47,8 +49,8 @@ const Projects: FC<{ topic: string; setTopic: (topic: string) => void }> = ({ to
               <p>{p.text}</p>
               {p.note && <p className="project-note">{p.note}</p>}
               <div className="project-links">
-                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
-                {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>
+                {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
             </div>
           </ProjectCard>
@@ -63,7 +65,7 @@ const About: FC = () => {
 
   return (
     <PageContainer>
-      <Columns>
+      <Panel as={Columns}>
         <section id="skills">
           <h2>Skills</h2>
           {skills.map(([name, level]) => <Level key={name} name={name} level={level} />)}
@@ -74,24 +76,31 @@ const About: FC = () => {
           <h2>Certifications</h2>
           <ul>{certifications.map(({ name, url }) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
         </section>
-      </Columns>
+      </Panel>
 
-      <TimelineSection id="leadership" className="reveal">
+      <TimelineSection id="leadership">
         <h2>Leadership &amp; Business</h2>
         <StrengthsGrid>
           {strengths.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
         </StrengthsGrid>
       </TimelineSection>
 
-      <TimelineSection className="reveal">
+      <TimelineSection id="scrum">
+        <h2>Agile &amp; Scrum</h2>
+        <Scrum />
+      </TimelineSection>
+
+      <TimelineSection id="roadmap">
         <h2>Career roadmap</h2>
         <Roadmap onOpen={() => setTopic('All')} />
       </TimelineSection>
 
-      <h2 style={{ textAlign: 'center' }}>Projects</h2>
-      <Projects topic={topic} setTopic={setTopic} />
+      <TimelineSection id="projects">
+        <h2>Projects</h2>
+        <Projects topic={topic} setTopic={setTopic} />
+      </TimelineSection>
 
-      <TimelineSection id="education" className="compact reveal">
+      <TimelineSection id="education" className="compact">
         <h2>Education</h2>
         <TimelineItem>
           <div className="job-meta">

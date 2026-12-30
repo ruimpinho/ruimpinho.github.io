@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
-import { Icon, icons } from './Icon';
+import { Arrow, Icon, icons } from './Icon';
 import Stats from './Stats';
 import { summary, experience, slug } from '../content';
 import ruipic from '../portrait.jpg';
@@ -73,20 +73,15 @@ const Home: FC = () => (
                 {job.media.map(({ label, image, url }) => (
                   <a key={url} href={url} target="_blank" rel="noopener noreferrer">
                     <img src={image} alt="" loading="lazy" />
-                    {label}
+                    <span>{label}<Arrow /></span>
                   </a>
                 ))}
               </div>
             )}
             {job.links && (
-              <p>
-                {job.links.map((link, index) => (
-                  <React.Fragment key={link.url}>
-                    {index > 0 && ' · '}
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
-                  </React.Fragment>
-                ))}
-              </p>
+              <div className="project-links">
+                {job.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Arrow /></a>)}
+              </div>
             )}
           </div>
         </TimelineItem>

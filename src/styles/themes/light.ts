@@ -3,11 +3,12 @@ const light = {
   colors: {
     primary: '#000',
     secondary: '#0071E3',
-    background: '#FFFFFF',
-    surface: '#F5F5F7',
+    background: '#EEF1F5',
+    panel: '#FFFFFF',
+    surface: '#F6F8FA',
     text: '#1D1D1F',
-    textSecondary: '#6E6E73',
-    border: '#E5E5E7',
+    textSecondary: '#5D6470',
+    border: '#DDE2E9',
     accent: '#0071E3',
   },
 };

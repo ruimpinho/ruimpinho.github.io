@@ -22,6 +22,60 @@ export default createGlobalStyle`
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
+  /* A faint planning grid behind the panels. */
+  body {
+    background-image: radial-gradient(${props => props.theme.colors.border} 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+  }
+
+  /* The pointer carries a task card, ticked over anything clickable. */
+  @media (pointer: fine) {
+    html, body {
+      cursor: url('/cursors/task.png') 2 2, auto;
+      cursor: image-set(url('/cursors/task.png') 1x, url('/cursors/task@2x.png') 2x) 2 2, auto;
+    }
+
+    a, button, [role='switch'], [role='option'], .react-switch-handle {
+      cursor: url('/cursors/done.png') 2 2, pointer !important;
+      cursor: image-set(url('/cursors/done.png') 1x, url('/cursors/done@2x.png') 2x) 2 2, pointer !important;
+    }
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .project-links a {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 !important;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 999px;
+    background: ${props => props.theme.colors.panel};
+    color: ${props => props.theme.colors.text};
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: border-color 0.25s ease;
+
+    &:hover {
+      border-color: ${props => props.theme.colors.text};
+      opacity: 1;
+    }
+  }
+
+  .arrow {
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  a:hover > .arrow, a:hover > span > .arrow {
+    transform: translate(2px, -2px);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
@@ -187,6 +241,10 @@ export default createGlobalStyle`
 
   @keyframes fill {
     from { transform: scaleX(0); }
+  }
+
+  @keyframes turn {
+    to { transform: rotate(360deg); }
   }
 
   @keyframes recede {
