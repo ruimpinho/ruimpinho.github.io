@@ -572,10 +572,12 @@ export const ContactCard = styled.form`
 `;
 
 export const AboutMe = styled(TimelineSection)`
-  > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 2rem 4rem; max-width: 1080px; margin: 0 auto; }
-  p { margin: 0 0 1.1rem; font-size: 1.1rem; line-height: 1.75; }
+  && { padding-block: 2.25rem; }
+  h2 { margin-bottom: 1.5rem; }
+  > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 1.5rem 4rem; max-width: 1040px; margin: 0 auto; }
+  p { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.7; }
   p:last-child { margin-bottom: 0; }
-  img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 758 / 1075; border-radius: 20px; object-fit: cover; object-position: 50% 15%; }
 
   @media (max-width: 800px) {
     > div { grid-template-columns: minmax(0, 1fr); }
