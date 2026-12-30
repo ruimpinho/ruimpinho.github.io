@@ -67,6 +67,30 @@ const loadLand = async () => {
   }
 };
 
+// A small figure that stands on Portugal and waves.
+const drawFigure = (ctx: CanvasRenderingContext2D, x: number, y: number, time: number) => {
+  // It waves for a moment, rests and waves again.
+  const swing = time % 4200 < 2400 ? Math.sin(time / 130) * 0.45 : 0;
+  const hand = [Math.sin(0.65 + swing) * 9, -14 - Math.cos(0.65 + swing) * 9];
+  ctx.save();
+  ctx.translate(x, y - 3);
+  ctx.scale(1.3, 1.3);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  [['#0B2545', 5.5, 5], ['#fff', 2.6, 3.6]].forEach(([color, width, head]) => {
+    ctx.strokeStyle = color as string;
+    ctx.fillStyle = color as string;
+    ctx.lineWidth = width as number;
+    ctx.beginPath();
+    ctx.moveTo(-4, 0); ctx.lineTo(0, -7); ctx.lineTo(4, 0); // legs
+    ctx.moveTo(0, -7); ctx.lineTo(0, -15); // body
+    ctx.moveTo(-6, -9); ctx.lineTo(0, -14); ctx.lineTo(hand[0], hand[1]); // arms
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -20, head as number, 0, 7); ctx.fill();
+  });
+  ctx.restore();
+};
+
 // A globe to turn by hand. Dots travel along each route in both directions, like information in a network.
 const Globe: FC = () => {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -239,6 +263,7 @@ const Globe: FC = () => {
           ctx.beginPath(); ctx.arc(px(home), py(home), 4 + beat * 13, 0, 7); ctx.stroke();
         }
       }
+      if (home[2] > 0.15) drawFigure(ctx, px(home), py(home), still ? 3000 : time);
       ctx.restore();
     };
 

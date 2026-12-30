@@ -21,7 +21,7 @@ const entries: Entry[] = [
   ...tools.rows.flat().map(([name]) => ({ group: 'Tools', title: name, detail: '', path: '/about', id: 'tools', text: 'technology' })),
   ...languages.map(([name, , note]) => ({ group: 'Languages', title: name, detail: note || '', path: '/about', id: 'languages', text: 'language' })),
   ...strengths.map(({ title, text }) => ({ group: 'Leadership', title, detail: '', path: '/about', id: 'leadership', text })),
-  ...certifications.map(({ name, url }) => ({ group: 'Certifications', title: name, detail: '', url, text: 'certificate' })),
+  ...certifications.map(({ name, url }) => ({ group: 'Certifications', title: name, detail: '', ...(url ? { url } : { path: '/about', id: 'languages' }), text: 'certificate' })),
   { group: 'Education', title: 'MSc in Biomedical Engineering', detail: '2010 - 2015', path: '/about', id: 'education', text: 'University of Coimbra degree' },
   { group: 'Contact', title: 'Email, location and time zone', detail: '', path: '/contact', text: 'contact hire cv remote' },
   { group: 'Contact', title: 'Download CV', detail: 'PDF', url: '/Rui-Pinho-CV.pdf', text: 'resume curriculum' },

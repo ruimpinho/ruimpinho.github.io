@@ -409,16 +409,6 @@ export const ProjectCard = styled.div`
     }
   }
 
-  &.pets .project-preview {
-    position: relative;
-
-    .gallery { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-    .gallery::-webkit-scrollbar { display: none; }
-    img { flex: 0 0 100%; scroll-snap-align: start; object-position: top; transform: none; }
-    button { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
-    button svg { margin: 0; transform: rotate(45deg); }
-  }
-
   .project-info {
     display: flex;
     flex: 1;
@@ -582,14 +572,13 @@ export const ContactCard = styled.form`
 `;
 
 export const AboutMe = styled(TimelineSection)`
-  > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); align-items: center; gap: 2rem 4rem; max-width: 980px; margin: 0 auto; }
+  > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 2rem 4rem; max-width: 1080px; margin: 0 auto; }
   p { margin: 0 0 1.1rem; font-size: 1.1rem; line-height: 1.75; }
   p:last-child { margin-bottom: 0; }
   img { display: block; width: 100%; height: auto; border-radius: 20px; }
 
   @media (max-width: 800px) {
     > div { grid-template-columns: minmax(0, 1fr); }
-    img { max-width: 340px; margin: 0 auto; }
   }
 `;
 
@@ -916,26 +905,50 @@ export const SearchDialog = styled.dialog`
   }
 `;
 
-// The classic phases of a project, joined by a line: across on wide screens, down on phones.
-export const Phases = styled.ol`
+// A strip of pictures with a button to see the next one.
+export const Slides = styled.div`
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #fff;
+
+  .strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip > * { flex: 0 0 100%; width: 100%; height: 100%; aspect-ratio: auto; scroll-snap-align: start; }
+  .strip > img { display: block; object-fit: cover; object-position: top; }
+  .strip > img.contain { padding: 12%; object-fit: contain; object-position: center; }
+  > button { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
+  > button svg { margin: 0; transform: rotate(45deg); }
+`;
+
+// The five phases of a project, as linked rings with what was done in each one.
+export const PhaseMap = styled.ol`
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0 0 1.75rem;
-  padding: 0;
-  list-style: none;
+  gap: 0 0.6rem;
+  margin-top: 2rem;
 
-  li { position: relative; margin: 0; padding: 2rem 1.25rem 0 0; }
-  li::before { content: ''; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: ${props => props.theme.colors.accent}; }
-  li:not(:last-child)::after { content: ''; position: absolute; top: 7px; left: 24px; right: 8px; height: 2px; background: ${props => props.theme.colors.border}; }
-  h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
-  p { margin: 0; font-size: 0.95rem; }
+  > li { padding-bottom: 1.25rem; border-radius: 0 0 16px 16px; background: linear-gradient(transparent 90px, ${props => props.theme.colors.panel} 90px); text-align: center; }
+  .ring { --on: ${props => props.theme.colors.accent}; --off: ${props => props.theme.colors.border}; position: relative; display: grid; place-content: center; width: calc(100% + 1.6rem); aspect-ratio: 1; margin: 0 -0.8rem; border-radius: 50%; background: linear-gradient(var(--on) 50%, var(--off) 50%); }
+  > li:nth-child(even) .ring { background: linear-gradient(var(--off) 50%, var(--on) 50%); }
+  .ring::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: ${props => props.theme.colors.panel}; }
+  h3 { position: relative; max-width: 9.5rem; margin: 0; font-size: 1.05rem; line-height: 1.25; }
+  .number { position: relative; color: ${props => props.theme.colors.accent}; font-size: 1.7rem; font-weight: 800; line-height: 1.3; }
+  > li > ul { display: grid; gap: 0.9rem; padding: 1.25rem 0.9rem 0; }
+  ul li { color: ${props => props.theme.colors.textSecondary}; font-size: 0.92rem; line-height: 1.45; }
+  ul strong { display: block; color: ${props => props.theme.colors.text}; font-size: 1rem; }
 
-  @media (max-width: 800px) {
+  @media (max-width: 960px) {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
 
-    li { padding: 0 0 1.5rem 2rem; }
-    li::before { top: 4px; }
-    li:not(:last-child)::after { top: 26px; bottom: 2px; left: 7px; right: auto; width: 2px; height: auto; }
+    > li { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 16px; background: ${props => props.theme.colors.panel}; text-align: left; }
+    .ring { width: 100%; margin: 0; text-align: center; }
+    .ring::before { inset: 9px; }
+    h3 { max-width: 6.4rem; font-size: 0.82rem; }
+    .number { font-size: 1.15rem; }
+    > li > ul { padding: 0; }
   }
 `;
 
@@ -972,6 +985,9 @@ export const RoadmapChart = styled.div`
   border: 1px solid ${props => props.theme.colors.border};
   border-radius: 16px;
   background: ${props => props.theme.colors.surface};
+
+  .stop { display: block; width: fit-content; margin: 1.25rem 0 0 auto; font-weight: 600; }
+  .stop span { margin-right: 0.45rem; }
 
   .axis {
     position: relative;
@@ -1287,16 +1303,14 @@ export const CaseStudy = styled.article`
     strong { display: block; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
   }
 
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem 2.5rem;
-    margin-top: 1.5rem;
+  .stat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0 0 1.5rem; font-size: 1.25rem; }
+  .stat strong { color: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; font-size: clamp(3.2rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 
-    li { padding-top: 1.1rem; border-top: 3px solid ${props => props.theme.colors.accent}; }
-    h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
-    p { margin: 0; }
-  }
+  .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; margin-top: 2rem; }
+  .brands li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+  .brands img { padding: 3px; border-radius: 7px; background: #fff; object-fit: contain; }
+
+  .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; }
 
   .shot {
     display: block;
@@ -1390,7 +1404,7 @@ export const CaseStudy = styled.article`
 
   @media (max-width: 800px) {
     section { margin-top: 3.5rem; }
-    .columns, .steps, .shots-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .columns, .shots-grid, .split { grid-template-columns: minmax(0, 1fr); }
     .numbers-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .chart { padding: 1rem 0.75rem; }
     .chart text { font-size: 17px; }
