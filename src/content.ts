@@ -624,8 +624,5 @@ export const smartHome = {
 export const petProjects = {
   name: 'Small pet projects', year: '2021 - 2026',
   text: 'Small things I built to learn or to try an idea: a car marketplace prototyped with AI (Next.js, Supabase and Stripe), earlier personal websites (React, SCSS, HTML and CSS), minigames, and some game mods and tweaks.',
-  images: [
-    { src: '/pets/cartuga.jpg', alt: 'Home page of Cartuga, a car marketplace prototype' },
-    { src: '/pets/portfolio.jpg', alt: 'Home page of my previous portfolio' },
-  ],
+  image: { src: '/web-development.svg', alt: 'A browser window with code and a web page, connected to code, version control, a database and the cloud' },
 };
