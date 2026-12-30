@@ -947,6 +947,7 @@ export const Slides = styled.div`
   .controls button:hover { background: rgba(255, 255, 255, 0.2); }
   .controls svg { margin: 0; transform: rotate(45deg); }
   .controls .previous svg { transform: rotate(225deg); }
+  .controls .pause svg { transform: none; }
 
   &.photos { aspect-ratio: 4 / 3; background: #15171c; }
   &.photos .strip > img { object-fit: contain; object-position: center; }
@@ -1341,7 +1342,7 @@ export const CaseStudy = styled.article`
 
   .numbers-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem 2rem;
     margin-top: 2.5rem;
 
@@ -1354,6 +1355,8 @@ export const CaseStudy = styled.article`
   .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; margin-top: 2rem; }
   .brands li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
   .brands img { padding: 3px; border-radius: 7px; background: #fff; object-fit: contain; }
+
+  .project-logo { display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: 16px; background: #fff; }
 
   .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; scroll-margin-top: 230px; }
 
@@ -1406,7 +1409,9 @@ export const CaseStudy = styled.article`
     background: ${props => props.theme.colors.panel};
 
     figcaption { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
-    figcaption strong { margin-right: auto; }
+    .switch { display: inline-flex; gap: 0.25rem; margin-bottom: 1.25rem; padding: 0.3rem; border-radius: 999px; background: ${props => props.theme.colors.border}; }
+    .switch button { padding: 0.45rem 1.5rem; border: 0; border-radius: 999px; background: transparent; color: ${props => props.theme.colors.textSecondary}; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+    .switch button[aria-pressed='true'] { background: ${props => props.theme.colors.panel}; color: ${props => props.theme.colors.text}; }
     figcaption span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 0.45rem; border-radius: 3px; background: #E09600; }
     figcaption .used::before { background: ${props => props.theme.colors.accent}; }
     svg { display: block; width: 100%; }
@@ -1422,10 +1427,12 @@ export const CaseStudy = styled.article`
     figcaption .oven::before { background: #0E9384; }
     rect.home { fill: ${props => props.theme.colors.textSecondary}; }
     figcaption .home::before { background: ${props => props.theme.colors.textSecondary}; }
+    rect:not(.hit) { transition: y 1.2s cubic-bezier(0.4, 0, 0.2, 1), height 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    @media (prefers-reduced-motion: reduce) { rect:not(.hit) { transition: none; } }
     rect.hit { fill: transparent; }
     rect.hit:hover { fill: ${props => props.theme.colors.text}; fill-opacity: 0.12; }
     .on-fill { pointer-events: none; }
-    .on-fill text { fill: #fff; font-weight: 700; }
+    .on-fill text { fill: #fff; stroke: rgba(0, 0, 0, 0.55); stroke-width: 3px; paint-order: stroke; font-weight: 700; }
     .callout text { fill: ${props => props.theme.colors.text}; font-weight: 700; }
     polyline { fill: none; stroke: #E09600; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   }
@@ -1450,7 +1457,7 @@ export const CaseStudy = styled.article`
   @media (max-width: 800px) {
     section { margin-top: 3.5rem; }
     .columns, .shots-grid, .split { grid-template-columns: minmax(0, 1fr); }
-    .numbers-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .numbers-row { gap: 1rem; }
     .chart { padding: 1rem 0.75rem; }
     .chart text { font-size: 17px; }
   }

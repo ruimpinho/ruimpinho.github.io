@@ -10,9 +10,6 @@ import { withTransition } from '../utils/motion';
 import { projects, slug } from '../content';
 
 const topics = ['All', ...new Set(projects.flatMap((p) => p.topics))];
-// The main projects come first when all are shown; a filter keeps them by date.
-const rank = (p: typeof projects[number]) => (p.year === '2026' ? 0 : p.diagram ? 1 : p.featured ? 2 : 3);
-const mainFirst = [...projects].sort((a, b) => rank(a) - rank(b));
 
 const Projects: FC = () => {
   const [topic, setTopic] = useState('All');
@@ -34,7 +31,7 @@ const Projects: FC = () => {
           ))}
         </Chips>
         <ProjectsGrid className={topic === 'All' ? 'bento' : ''}>
-          {(topic === 'All' ? mainFirst : projects.filter((p) => p.topics.includes(topic))).map((p) => (
+          {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
             <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram || p.featured ? 'wide' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
               {p.image ? (
                 <div className={`project-preview ${p.imageMode || ''}`}>
