@@ -280,7 +280,7 @@ interface Project {
   // Words in "What I did" that link to another project page.
   mention?: { words: string; project: string };
   details: { facts: [string, string][]; about?: string; did: string[]; result?: string };
-  tour?: { title: string; text: string; image?: string; alt?: string; pictures?: { src: string; alt: string; width: number; height: number }[]; points: [string, string][] };
+  tour?: { title: string; text: string; image?: string; alt?: string; picture?: { src: string; alt: string; width: number; height: number }; article?: string; points: [string, string][] };
 }
 
 // From the company's public album of the congress.
@@ -294,10 +294,7 @@ rsnaPhotos.unshift({ src: '/rsna/00.jpg', alt: 'Welcome to RSNA 2019' });
 
 // From the article Rui wrote on the company's blog.
 export const roseArticle = 'https://sensingfuture.com/en/blog/covid-19-and-telemedicine-the-future-of-global-healthcare/';
-export const rosePictures = [
-  { src: '/rose-stations.jpg', alt: 'The medical station and the patient station, linked over the internet, with force and force feedback between them', width: 658, height: 615 },
-  { src: '/rose-network.png', alt: 'Hospitals and clinics around the world, connected to each other', width: 320, height: 301 },
-];
+export const rosePicture = { src: '/rose-stations.jpg', alt: 'The medical station and the patient station, linked over the internet, with force and force feedback between them', width: 658, height: 615 };
 
 // Most recent first.
 export const projects: Project[] = [
@@ -455,9 +452,8 @@ export const projects: Project[] = [
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, funded by Centro 2020. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
-    moreLinks: [{ label: 'My article on telemedicine', url: roseArticle }],
     tour: {
-      title: 'How it works', text: 'Doctor and patient can be in different places, linked over the internet.', pictures: rosePictures,
+      title: 'How it works', text: 'Doctor and patient can be in different places, linked over the internet.', picture: rosePicture, article: roseArticle,
       points: [
         ['Two stations', 'One for the doctor and one for the patient, each with its own robotic equipment.'],
         ['Touch at a distance', 'The doctor feels when and how the probe touches the patient.'],
