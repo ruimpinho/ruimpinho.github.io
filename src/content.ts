@@ -335,9 +335,9 @@ export const projects: Project[] = [
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
-    moreLinks: [{ label: 'Public specification', url: RED_SPEC }],
+    moreLinks: [{ label: 'Public specification', url: RED_SPEC }, { label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/104202-2026' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Period', '2026 - Today'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
         'Work directly with the technical team to meet the public specification.',
@@ -391,6 +391,7 @@ export const projects: Project[] = [
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
+    moreLinks: [{ label: 'SmartX selection (in Portuguese)', url: 'https://portugaltextil.com/inovacao-lusa-distingue-se-na-europa/' }],
     details: {
       facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020']],
       did: [
