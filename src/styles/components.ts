@@ -8,45 +8,85 @@ export const PageContainer = styled.div`
   @media (max-width: 768px) {
     padding: 3rem 1.5rem;
   }
+
+  &.home {
+    padding-top: 2.5rem;
+  }
+`;
+
+export const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
+  a {
+    padding: 0.7rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid ${props => props.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  a.primary {
+    background: ${props => props.theme.colors.accent};
+    color: white;
+  }
 `;
 
 export const HeroSection = styled.section`
-  text-align: center;
-  padding: 2rem 0;
-
-  h2 {
-    font-size: 1.5rem;
-    margin: 0 0 1rem;
-  }
-
-  h1 {
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, ${props => props.theme.colors.text}, ${props => props.theme.colors.accent});
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  p {
-    font-size: 1.25rem;
-    color: ${props => props.theme.colors.textSecondary};
-    max-width: 600px;
-    margin: 0 auto 2rem;
-    line-height: 1.8;
-  }
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
 
   img {
     width: 200px;
     height: 200px;
     border-radius: 50%;
     object-fit: cover;
-    margin: 2rem auto;
     border: 2px solid ${props => props.theme.colors.border};
+  }
 
-    @media (max-width: 480px) {
-      width: 180px;
-      height: 180px;
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    line-height: 1.15;
+    margin: 0 0 0.25rem;
+    background: linear-gradient(135deg, ${props => props.theme.colors.text}, ${props => props.theme.colors.accent});
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: ${props => props.theme.colors.textSecondary};
+    max-width: 680px;
+    margin: 0 0 1.25rem;
+    line-height: 1.6;
+  }
+
+  ${Actions} {
+    justify-content: flex-start;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.25rem;
+    text-align: center;
+
+    img {
+      width: 128px;
+      height: 128px;
+    }
+
+    ${Actions} {
+      justify-content: center;
     }
   }
 `;
@@ -57,6 +97,20 @@ export const TimelineSection = styled.section`
   h2 {
     margin-bottom: 3rem;
     text-align: center;
+  }
+
+  &.lead {
+    margin-top: 2.5rem;
+
+    h2 {
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 769px) {
+      h2 {
+        text-align: left;
+      }
+    }
   }
 
   &.compact h2 {
@@ -403,25 +457,6 @@ export const ListItem = styled.li`
     &:hover {
       opacity: 0.7;
     }
-  }
-`;
-
-export const Actions = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-
-  a {
-    padding: 0.7rem 1.6rem;
-    border-radius: 12px;
-    border: 1px solid ${props => props.theme.colors.accent};
-    font-weight: 600;
-  }
-
-  a.primary {
-    background: ${props => props.theme.colors.accent};
-    color: white;
   }
 `;
 
