@@ -7,7 +7,7 @@ import { Arrow } from './Icon';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Stats from './Stats';
-import { summary, experience, slug } from '../content';
+import { headline, summary, experience, slug } from '../content';
 import nameGlow from '../utils/nameGlow';
 import ruipic from '../portrait.jpg';
 
@@ -16,7 +16,7 @@ const Home: FC = () => (
     <HeroSection>
       <img src={ruipic} alt="Rui Pinho" />
       <h1 {...nameGlow}><span>Rui Pinho</span></h1>
-      <h2>Senior IT Project Manager</h2>
+      <h2>{headline}</h2>
       <p>{summary}</p>
       <Actions>
         <Link className="primary" to="/projects">Main projects</Link>
@@ -43,6 +43,7 @@ const Home: FC = () => (
           <div className="content">
             <h3>{job.role}</h3>
             <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
+            {job.facts && <ul className="scale">{job.facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</ul>}
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
             {job.clients && (
               <div className="clients">

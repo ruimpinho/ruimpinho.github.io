@@ -240,6 +240,18 @@ export const TimelineItem = styled.div`
       margin-top: 0;
     }
 
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+      margin: 1.25rem 0;
+      padding: 0;
+      list-style: none;
+
+      li { margin: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; line-height: 1.4; }
+      strong { display: block; color: ${props => props.theme.colors.text}; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.2; }
+    }
+
     .clients {
       margin-top: 1.25rem;
       color: ${props => props.theme.colors.textSecondary};

@@ -2,16 +2,15 @@
 // Counted from 2017, so it stays right as the years go by.
 export const yearsOfExperience = new Date().getFullYear() - 2017;
 
-export const summary =
-  `Senior IT Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology. Based in Portugal and working remotely with international teams since 2019.`;
+export const headline = 'Senior Technical Project Manager';
 
-// Kept approximate on purpose, so the site never states a birth date.
-const today = new Date();
-const age = today.getFullYear() - 1993 + (today.getMonth() === 11 ? 1 : 0);
+export const summary =
+  `I lead international technology projects from the first requirement to go-live, and I can talk to engineers and to management in the same day. ${yearsOfExperience} years in SaaS, cloud, e-invoicing, public digital platforms and medical technology, working remotely from Portugal with international teams since 2019.`;
 
 export const aboutMe = [
-  `I'm Rui, ${age} years old and based in the north of Portugal. I have always been passionate about technology, and what I enjoy most is using it to build things that make people's lives a little better.`,
-  'My path has gone from biomedical engineering and robotics to e-invoicing, cloud software and national education projects. Each change taught me to learn quickly, listen first and see problems from another angle.',
+  "I'm Rui, based in the north of Portugal. I started in biomedical engineering, robotics and software development, and then moved on to lead the projects themselves. That is why I like to understand how things work before I plan them.",
+  'Since then I have worked on cloud software, e-invoicing for large companies and national education platforms. Each change taught me to learn quickly, listen first and see problems from another angle.',
+  'One of my first projects was a robot that let doctors examine a patient from somewhere else. It was good training for leading teams across time zones.',
   'I love to travel and to work with people from other countries and cultures, so I am always open to new international collaborations.',
 ];
 
@@ -27,7 +26,17 @@ export const stats = [
 // Public tender document, hosted by the Directorate-General for Education.
 const RED_SPEC = 'https://www.dge.mec.pt/sites/default/files/Noticias_documentos/ce_clpq_01_2025_dge_red_prr.pdf';
 
-export const experience = [
+interface Job {
+  years: string; role: string; company: string; url: string; logo: string; bullets: string[];
+  facts?: [string, string][];
+  clients?: { name: string; logo: string; width: number; height: number; tone?: string }[];
+  media?: { label: string; image: string; url: string }[];
+  inlineLinks?: { label: string; url: string }[];
+  links?: { name: string; url: string }[];
+  tags?: string[];
+}
+
+export const experience: Job[] = [
   {
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
@@ -47,9 +56,10 @@ export const experience = [
   },
   {
     years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
+    facts: [['40+', 'projects managed in total'], ['30+', 'of them active at the same time'], ['10+', 'enterprise clients in parallel']],
     bullets: [
-      'Main point of contact for a portfolio of enterprise clients, with many subprojects active at the same time.',
-      'Led 40+ end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.',
+      'Main point of contact for a portfolio of enterprise clients.',
+      'Managed the scope, timelines, budget and risks of e-invoicing and tax compliance projects, from full implementations to service packages paid by the hour.',
       'Led steering committees and handled client escalations.',
       'Coordinated user acceptance testing (UAT), go-live and hypercare.',
       'Delivered ERP integrations in line with local and international regulatory requirements.',
@@ -400,14 +410,14 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
+    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
     moreLinks: [{ label: 'SmartX selection (in Portuguese)', url: 'https://portugaltextil.com/inovacao-lusa-distingue-se-na-europa/' }, { label: 'About SmartX', url: 'https://www.textile-platform.eu/news/smartx-the-european-smart-textiles-accelerator' }],
     details: {
-      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020'], ['Selection', 'One of 6 projects chosen, from 43 eligible']],
+      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['My period', '2021, the first year of the project'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020'], ['Selection', 'One of 6 projects chosen, from 43 eligible']],
       about: 'Patients who spend a long time in bed can develop pressure ulcers. BodyCare is a mattress cover for hospital beds with pressure sensors in the textile. It measures the critical parameters, and the software alerts the medical team when the patient needs to be moved. Sensing Future developed it with Nanopaint, a Portuguese company that makes functional inks and printed sensors.',
       did: [
         'Took part in defining the scope and wrote the funding proposal.',
@@ -420,7 +430,7 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
+    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2021', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: 'Funded by the European AAL Programme: €2.5M, with nine partners from the Netherlands, Switzerland and Portugal.',
     seals: [{ image: '/funding/aal.png', alt: 'AAL Programme', width: 263, height: 124 }],
@@ -433,7 +443,7 @@ export const projects: Project[] = [
       { name: 'Project Close', items: [['Trials', 'Planned in the Netherlands, Switzerland and Portugal.'], ['Route to market', 'Different for each country.']] },
     ],
     details: {
-      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Period', '2020 - 2023'], ['Budget', '€2.5M, of which €1.5M from public funding'], ['Funding', 'AAL, the European Active Assisted Living Programme']],
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Project period', '2020 - 2023'], ['My period', '2020 - 2021'], ['Budget', '€2.5M, of which €1.5M from public funding'], ['Funding', 'AAL, the European Active Assisted Living Programme']],
       about: 'Most older adults mourn for some time and then continue their lives. Others cannot process the loss of their partner, and prolonged grief can lead to loneliness, depression and heart problems. LEAVES combines an online grief programme, guided by a virtual agent, with support from care professionals when a person is not doing well.',
       did: [
         'Managed Sensing Future\'s part of the project, in line with the goals of the proposal.',
@@ -465,7 +475,7 @@ export const projects: Project[] = [
     photos: rsnaPhotos, logo: { image: '/logos/rose.png', background: '#fff' }, meaning: 'Robot Sensing for Tele-Ecography',
     seals: [{ image: '/funding/centro2020.png', alt: 'Centro 2020, Portugal 2020 and the European Regional Development Fund', width: 497, height: 40 }],
     phases: [
-      { name: 'Conception & Initiation', items: [['The scope', 'I took part in defining it.'], ['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
+      { name: 'Conception & Initiation', items: [['The requirements', 'I took part in the requirements analysis and the technical specifications.'], ['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
       { name: 'Definition & Planning', items: [['Budget', '€1M over the project, funded by Centro 2020 and the EU.'], ['Approach', 'Waterfall, one phase after another.']] },
       { name: 'Launch & Execution', items: [['Two stations', 'The doctor moves a probe, and a robot arm repeats the movement on the patient.'], ['The software', 'Web interface, backend and live video.']] },
       { name: 'Performance & Control', items: [['Four partners', 'I managed the project across all of them.'], ['Patient safety', 'Force limited by the hardware, and felt by the doctor.']] },
@@ -475,6 +485,7 @@ export const projects: Project[] = [
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies (lead), University of Coimbra, Luz Saúde and Instituto Pedro Nunes'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Approach', 'Waterfall'], ['Funding', 'Centro 2020, through Portugal 2020 and the EU (ERDF)']],
       about: 'Few doctors specialise in ultrasound, and many patients live far from one. With ROSE, the doctor moves a probe in one place, a robot arm repeats the movement on the patient in another, and the ultrasound image comes back live.',
       did: [
+        'Took part in the requirements analysis and the technical specifications.',
         'Managed the project across a company, a university, a healthcare group and a research institute.',
         'Kept the consortium aligned with the goals of the original proposal.',
         'Coordinated the stakeholders and wrote technical reports about the work carried out.',

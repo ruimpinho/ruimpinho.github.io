@@ -41,7 +41,7 @@ const Contact: FC = () => {
     <PageContainer>
       <ContactIntro>
         <h1>Let's connect</h1>
-        <p>For opportunities or questions, get in touch.</p>
+        <p>For opportunities or questions, get in touch. I read every message myself. I have worked with robots, but not for this.</p>
       </ContactIntro>
 
       <ContactForm email={EMAIL} />
