@@ -1330,10 +1330,16 @@ export const CaseStudy = styled.article`
   .stat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0 0 1.5rem; font-size: 1.25rem; }
   .stat strong { color: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; font-size: clamp(3.2rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 
-  .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin-top: 1rem; }
-  .brands-title { margin: 2.5rem 0 0; text-align: center; }
-  .brands a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; color: ${props => props.theme.colors.text}; font-weight: 600; }
-  .brands img { padding: 3px; border-radius: 7px; background: #fff; object-fit: contain; }
+  .integrations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .integrations > div { padding: 1.5rem; border-radius: 20px; background: ${props => props.theme.colors.panel}; }
+  .integrations h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+  .integrations ul { margin: 0; padding: 0; list-style: none; }
+  .integrations li { padding: 0; border: 0; }
+  .integrations a { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
+  .integrations a:hover strong { text-decoration: underline; }
+  .integrations strong { display: block; color: ${props => props.theme.colors.text}; }
+  .integrations .arrow { margin-left: 0.4rem; }
+  .integrations img { flex: none; padding: 4px; border: 1px solid ${props => props.theme.colors.border}; border-radius: 10px; background: #fff; object-fit: contain; }
 
   .project-logo { display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: 16px; background: #fff; }
 

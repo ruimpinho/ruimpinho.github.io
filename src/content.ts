@@ -233,7 +233,6 @@ export const certifications: { name: string; url?: string }[] = [
   { name: 'Generative AI for Project Management (MoOngy, 2026)' },
   { name: 'Entrepreneurship, 50-hour course (IEFP, 2025)' },
   { name: 'Cybersecurity and Digital Platforms (IEFP, 2021)' },
-  { name: 'Microsoft Innovative Educator (Microsoft, 2021)' },
 ];
 
 export interface Phase { name: string; items: [string, string][] }
@@ -508,14 +507,38 @@ export const smartHome = {
     { name: 'Performance & Control', items: [['Automate and measure', 'Automations checked against real energy data.'], ['Fine-tune', 'Limits and timings adjusted until everything ran smoothly.']] },
     { name: 'Project Close', items: [['Prove the result', 'A system tested in a real home.'], ['Do it again', 'The same process in a second house.']] },
   ] as Phase[],
-  // Name, logo and the public page of the integration.
-  brands: [
-    ['Home Assistant', 'home-assistant', 'https://www.home-assistant.io/'],
-    ['SolaX Inverter Modbus', 'solax', 'https://homeassistant-solax-modbus.readthedocs.io/'],
-    ['Shelly', 'shelly', 'https://www.home-assistant.io/integrations/shelly/'],
-    ['OMIE', 'omie', 'https://github.com/luuuis/hass_omie'],
-    ['Tesla Fleet', 'tesla', 'https://www.home-assistant.io/integrations/tesla_fleet/'],
-    ['IKEA TRÅDFRI', 'ikea', 'https://www.home-assistant.io/integrations/tradfri/'],
+  // Name, logo, public page and use of each integration. Cameras, network and backups are left out for security.
+  integrations: [
+    {
+      title: 'Solar and energy',
+      items: [
+        ['SolaX Inverter Modbus', 'solax', 'https://homeassistant-solax-modbus.readthedocs.io/', 'Live data from the solar inverter'],
+        ['Helios Forecast', 'helios', 'https://github.com/ReikanYsora/Helios-Forecast', 'Solar production for the next day'],
+        ['Forecast.Solar', 'forecast-solar', 'https://www.home-assistant.io/integrations/forecast_solar/', 'A second solar forecast'],
+        ['Tesla Fleet', 'tesla', 'https://www.home-assistant.io/integrations/tesla_fleet/', 'EV charging'],
+        ['Shelly', 'shelly', 'https://www.home-assistant.io/integrations/shelly/', 'Energy meters'],
+      ],
+    },
+    {
+      title: 'Prices and weather',
+      items: [
+        ['OMIE', 'omie', 'https://github.com/luuuis/hass_omie', 'Electricity market prices'],
+        ['DGEG Preços Combustíveis', 'dgeg', 'https://github.com/netsoft-ruidias/ha-custom-component-precoscombustiveis', 'Fuel prices in Portugal'],
+        ['IPMA', 'ipma', 'https://www.home-assistant.io/integrations/ipma/', 'Portuguese weather service'],
+        ['Met.no', 'met', 'https://www.home-assistant.io/integrations/met/', 'Norwegian weather service'],
+      ],
+    },
+    {
+      title: 'Devices and apps',
+      items: [
+        ['HomeKit Bridge', 'homekit', 'https://www.home-assistant.io/integrations/homekit/', 'Control from Apple Home'],
+        ['IKEA TRÅDFRI', 'ikea', 'https://www.home-assistant.io/integrations/tradfri/', 'Lights and remotes'],
+        ['Tuya', 'tuya', 'https://www.home-assistant.io/integrations/tuya/', 'Smart devices from several brands'],
+        ['Apple TV', 'apple-tv', 'https://www.home-assistant.io/integrations/apple_tv/', 'TV and media'],
+        ['Candy', 'candy', 'https://github.com/ofalvai/home-assistant-candy', 'Home appliances'],
+        ['Mobile App', 'mobile-app', 'https://www.home-assistant.io/integrations/mobile_app/', 'Alerts on my phone'],
+      ],
+    },
   ],
   rooms: [
     { name: 'Home', image: '/smart-home/home.jpg', text: 'Live energy figures, weather, solar forecast and a way into every room.' },
