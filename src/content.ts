@@ -169,7 +169,7 @@ export const skills: [string, number][] = [
 
 // Each icon is a symbol in public/tools.svg.
 export const tools = {
-  text: 'Technology changes fast, and I change with it. I follow the latest AI models closely, try them early in real project work and keep what improves the result. This habit of learning and adapting lets me lead senior-level projects with more speed, better information and full responsibility for each decision.',
+  text: 'Technology changes fast, and I adapt quickly. I follow the latest AI models closely, try them early in real project work and keep what improves the result. Being a fast learner allows me to lead senior-level projects with more efficiency and deliver solid, well-documented results.',
   rows: [
     [
       ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Miro', 'miro'], ['Trello', 'trello'],
