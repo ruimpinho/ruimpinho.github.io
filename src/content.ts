@@ -31,18 +31,18 @@ export const experience = [
   {
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
-      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (RED), its interactive resources.',
+      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
       'Working directly with the technical team and implementing changes on the website myself, so that it meets the public specification.',
       'Combining project management with IT and artificial intelligence to help build the future of education in Portugal.',
       'Reporting to the sales team, the software architecture team and the company\'s management.',
     ],
     media: [
       { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
-      { label: 'Recursos Educativos Digitais', image: '/gired.jpg', url: '/projects/recursos-educativos-digitais-red' },
+      { label: 'Recursos Educativos Digitais', image: '/gired.jpg', url: '/projects/recursos-educativos-digitais-reds' },
     ],
     inlineLinks: [
       { label: 'Ecossistema de Aprendizagem', url: '/projects/ecossistema-de-aprendizagem' },
-      { label: 'Recursos Educativos Digitais (RED)', url: '/projects/recursos-educativos-digitais-red' },
+      { label: 'Recursos Educativos Digitais (REDs)', url: '/projects/recursos-educativos-digitais-reds' },
     ],
   },
   {
@@ -103,7 +103,7 @@ export const experience = [
     bullets: [
       'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
       'Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
-      'Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).',
+      'Regularly searched for funding calls and wrote proposals for Horizon 2020 (H2020), AAL, PT2020 and other programmes, raising over €200k for R&D.',
       'Contributed to the company\'s official website, built project websites and developed features for PhysioSensing.',
       'Prepared medical certification documentation (ISO 13485 and ISO 9001).',
       'Made 30+ videos for the company\'s YouTube channel and managed marketing strategy, email campaigns, SEO and blog writing.',
@@ -123,7 +123,7 @@ export const experience = [
     ],
     links: [
       { name: 'Company video, with the team', url: 'https://sensingfuture.com/uploads/sensing-future-showcase-full-opt.mp4' },
-      { name: 'Horizon Europe', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en' },
+      { name: 'Horizon 2020', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-2020_en' },
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
       { name: 'Videos I made', url: '/projects/physiosensing#videos' },
     ],
@@ -266,7 +266,10 @@ interface Project {
   videoGroups?: { title: string; text: string; videos: { id: string; title: string }[] }[];
   image?: string;
   imageMode?: 'cover' | 'contain';
-  logo?: string;
+  // Shown small above the facts. With a background it is a plain logo, otherwise a picture that already includes it.
+  logo?: { image: string; background?: string };
+  // Logos of the funding programmes, clients and companies, below the facts.
+  seals?: { image: string; alt: string; width: number; height: number; background?: string }[];
   phases?: Phase[];
   diagram?: boolean;
   title?: string;
@@ -287,13 +290,15 @@ rsnaPhotos.unshift({ src: '/rsna/00.jpg', alt: 'Welcome to RSNA 2019' });
 export const projects: Project[] = [
   {
     name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/ea-resources.jpg',
+    logo: { image: '/logos/ea.svg', background: '#071A4D' },
+    seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }],
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
     details: {
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Period', '2026 - Today'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
-        'Manage the project alongside RED, its sister project with the interactive resources.',
+        'Manage the project alongside REDs, its sister project with the interactive resources.',
         'Turn the public specification into delivered features with the technical team, and implement changes on the platform myself.',
         'Implement the taxonomies behind search and discovery, by subject, school year and curriculum.',
         'Manage the content lifecycle, from planning and publication to data quality and consistency.',
@@ -318,7 +323,9 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/gired.jpg',
+    name: 'Recursos Educativos Digitais (REDs)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/gired.jpg',
+    logo: { image: '/logos/gired.png', background: '#fff' },
+    seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }],
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
@@ -352,7 +359,7 @@ export const projects: Project[] = [
     details: { facts: [], did: [] },
   },
   {
-    name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg',
+    name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg', logo: { image: '/twin-cover.svg' },
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
@@ -373,8 +380,9 @@ export const projects: Project[] = [
   },
   {
     name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
-    text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
+    text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'Funded by SmartX, the European Smart Textiles Accelerator.',
+    seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
     details: {
       facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator']],
@@ -389,9 +397,10 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
+    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
-    note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
+    note: 'Funded by the European AAL Programme: €2.5M, with nine partners from the Netherlands, Switzerland and Portugal.',
+    seals: [{ image: '/funding/aal.png', alt: 'AAL Programme', width: 263, height: 124 }],
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
     phases: [
       { name: 'Conception & Initiation', items: [['The scope', 'I took part in defining it.'], ['The need', 'Older adults who cannot process the loss of their spouse.'], ['The consortium', 'Nine partners from three countries.']] },
@@ -414,21 +423,22 @@ export const projects: Project[] = [
     name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     gallery: [
       { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
-      { src: '/rose-logo.png', alt: 'ROSE, Robot Sensing for Tele-Ecography', fit: 'contain' },
+      { src: '/rose-cover.jpg', alt: 'ROSE, Robot Sensing for Tele-Ecography' },
     ],
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
-    note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
+    note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, funded by Centro 2020. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
-    photos: rsnaPhotos, logo: '/rose-logo.png',
+    photos: rsnaPhotos, logo: { image: '/rose-cover.jpg' },
+    seals: [{ image: '/funding/centro2020.png', alt: 'Centro 2020, Portugal 2020 and the European Regional Development Fund', width: 497, height: 40 }],
     phases: [
       { name: 'Conception & Initiation', items: [['The scope', 'I took part in defining it.'], ['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
-      { name: 'Definition & Planning', items: [['Budget', '€1M over the project, co-funded by the EU.'], ['Approach', 'Waterfall, one phase after another.']] },
+      { name: 'Definition & Planning', items: [['Budget', '€1M over the project, funded by Centro 2020 and the EU.'], ['Approach', 'Waterfall, one phase after another.']] },
       { name: 'Launch & Execution', items: [['Two stations', 'The doctor moves a probe, and a robot arm repeats the movement on the patient.'], ['The software', 'Web interface, backend and live video.']] },
       { name: 'Performance & Control', items: [['Four partners', 'I managed the project across all of them.'], ['Patient safety', 'Force limited by the hardware, and felt by the doctor.']] },
       { name: 'Project Close', items: [['Working MVP', 'A complete remote exam, from one station to the other.'], ['RSNA 2019', 'Exhibited in Chicago, at the largest radiology congress.']] },
     ],
     details: {
-      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall']],
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall'], ['Funding', 'Centro 2020, through Portugal 2020 and the EU (ERDF)']],
       did: [
         'Managed the project across a company, a university, a healthcare group and a research institute.',
         'Co-developed the web interface and the backend.',
@@ -439,6 +449,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PhysioSensing', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
+    logo: { image: '/logos/physiosensing.svg', background: '#fff' },
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF, and made its protocol, app and virtual reality videos.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
     videoGroups: [
@@ -484,10 +495,11 @@ export const projects: Project[] = [
   },
   {
     name: 'ABB Ball Dealer', topics: ['IT', 'Robotics'], year: '2013 - 2014', video: 'tyQr7PQp8zw',
+    logo: { image: '/company-university-coimbra.png', background: '#fff' },
     text: 'University project: user interface in C# to control an ABB robot.',
     linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
     details: {
-      facts: [['Role', 'Student developer'], ['Where', 'University of Coimbra'], ['Period', '2013 - 2014'], ['Technology', 'C#']],
+      facts: [['Role', 'Student developer'], ['Where', 'Faculty of Sciences and Technology, University of Coimbra (FCTUC)'], ['Team', 'Three students of the MSc in Biomedical Engineering'], ['Support', 'Professor Norberto Pires'], ['Period', '2013 - 2014'], ['Technology', 'C#']],
       did: [
         'Built the visual interface that lets anyone control the robot, in C#.',
         'Worked with the software that moves the ABB robot.',
@@ -571,7 +583,7 @@ export const smartHome = {
 // Small things built to learn or to try an idea. The code is private, so they only show pictures.
 export const petProjects = {
   name: 'Small pet projects', year: '2021 - 2026',
-  text: 'Small things I built to learn or to try an idea: a car marketplace prototyped with AI (Next.js, Supabase and Stripe) and earlier personal websites (React, SCSS, HTML and CSS).',
+  text: 'Small things I built to learn or to try an idea: a car marketplace prototyped with AI (Next.js, Supabase and Stripe), earlier personal websites (React, SCSS, HTML and CSS), minigames, and some game mods and tweaks.',
   images: [
     { src: '/pets/cartuga.jpg', alt: 'Home page of Cartuga, a car marketplace prototype' },
     { src: '/pets/portfolio.jpg', alt: 'Home page of my previous portfolio' },

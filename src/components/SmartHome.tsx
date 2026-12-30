@@ -21,8 +21,8 @@ const SmartHome: FC = () => {
   return (
     <>
       <figure className="flow"><Flow /></figure>
-      {shot(rooms[0])}
       <ul className="numbers-row">{facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</ul>
+      {shot(rooms[0])}
 
       <section>
         <h2>Automated ROI for your solar installation</h2>
