@@ -5,7 +5,7 @@ import { Arrow } from './Icon';
 import Phases from './Phases';
 import { smartHome } from '../content';
 
-const { facts, returns, phases, integrations, rooms, together, cameras } = smartHome;
+const { facts, returns, phases, integrations, rooms, together } = smartHome;
 
 const SmartHome: FC = () => {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -44,14 +44,15 @@ const SmartHome: FC = () => {
             <div key={title}>
               <h3>{title}</h3>
               <ul>
-                {items.map(([name, logo, url, use]) => (
-                  <li key={name}>
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      <img src={`/integrations/${logo}.png`} alt="" width="40" height="40" loading="lazy" />
-                      <span><strong>{name}<Arrow /></strong>{use}</span>
-                    </a>
-                  </li>
-                ))}
+                {items.map(([name, logo, url, use]) => {
+                  const content = (
+                    <>
+                      <img src={`/integrations/${logo}.${url ? 'png' : 'svg'}`} alt="" width="40" height="40" loading="lazy" />
+                      <span><strong>{name}{url && <Arrow />}</strong>{use}</span>
+                    </>
+                  );
+                  return <li key={name}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{content}</a> : <div className="item">{content}</div>}</li>;
+                })}
               </ul>
             </div>
           ))}
@@ -72,11 +73,6 @@ const SmartHome: FC = () => {
         <h3>A summer day with passing clouds</h3>
         <DayChart />
         <p className="note">{smartHome.day.note}</p>
-      </section>
-
-      <section>
-        <h2>Cameras and AI</h2>
-        {cameras.map((text) => <p className="lead" key={text}>{text}</p>)}
       </section>
 
       <dialog ref={dialog} className="lightbox" aria-label={open.name} onClick={() => dialog.current?.close()}>

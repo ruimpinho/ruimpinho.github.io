@@ -1,6 +1,6 @@
 import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageContainer, TimelineSection, ProjectsGrid, ProjectCard, Chips } from '../styles/components';
+import { NextPage, PageContainer, TimelineSection, ProjectsGrid, ProjectCard, Chips } from '../styles/components';
 import { Arrow } from './Icon';
 import Flow from './Flow';
 import Gallery from './Gallery';
@@ -78,6 +78,7 @@ const Projects: FC = () => {
           {topic === 'All' && <PetProjects />}
         </ProjectsGrid>
       </TimelineSection>
+      <NextPage><Link to="/contact">Have a project in mind? Contact me<Arrow /></Link></NextPage>
     </PageContainer>
   );
 };

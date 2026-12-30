@@ -5,7 +5,7 @@ import { summerDay } from '../utils/summerDay';
 const HEIGHT = 255;
 const pixels = (watts: number) => (watts / 3500) * 230;
 const layers = [
-  { key: 'home', name: 'Fridge, lights and plugs' },
+  { key: 'home', name: 'Fridge, lights, plugs and residual consumption' },
   { key: 'oven', name: 'Oven' },
   { key: 'heat', name: 'Water heater' },
   { key: 'used', name: 'EV charging' },

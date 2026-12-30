@@ -1,7 +1,7 @@
 import React, { FC, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { SearchDialog } from '../styles/components';
 import useGoTo from '../utils/useGoTo';
-import { experience, projects, scrum, skills, tools, certifications, languages, strengths, slug } from '../content';
+import { education, experience, projects, scrum, skills, tools, certifications, languages, strengths, slug } from '../content';
 
 interface Entry { group: string; title: string; detail: string; text: string; path?: string; id?: string; url?: string }
 
@@ -22,7 +22,7 @@ const entries: Entry[] = [
   ...languages.map(([name, , note]) => ({ group: 'Languages', title: name, detail: note || '', path: '/about', id: 'languages', text: 'language' })),
   ...strengths.map(({ title, text }) => ({ group: 'Leadership', title, detail: '', path: '/about', id: 'leadership', text })),
   ...certifications.map(({ name, url }) => ({ group: 'Certifications', title: name, detail: '', ...(url ? { url } : { path: '/about', id: 'languages' }), text: 'certificate' })),
-  { group: 'Education', title: 'MSc in Biomedical Engineering', detail: '2010 - 2015', path: '/about', id: 'education', text: 'University of Coimbra degree' },
+  ...education.map(({ title, place, years, text, bullets = [] }) => ({ group: 'Education', title, detail: years, path: '/about', id: 'education', text: `degree thesis ${place} ${text || ''} ${bullets.join(' ')}` })),
   { group: 'Contact', title: 'Email, location and time zone', detail: '', path: '/contact', text: 'contact hire cv remote' },
   { group: 'Contact', title: 'Download CV', detail: 'PDF', url: '/Rui-Pinho-CV.pdf', text: 'resume curriculum' },
 ];

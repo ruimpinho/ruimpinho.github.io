@@ -12,14 +12,19 @@ const clouds: Record<number, number> = {
 // Both cases add up to 2 kWh of hot water.
 const heaterOn: Record<number, number> = { 10: 1000, 10.25: 550, 10.5: 500, 10.75: 1000, 11: 550, 11.25: 1000, 11.5: 700, 11.75: 700, 12: 1000, 12.25: 1000 };
 const ovenOn: Record<number, number> = { 13: 1950, 13.25: 1950, 13.5: 2050, 13.75: 2050 };
-const standby = [110, 135, 120, 150, 125, 140, 115];
+// Fridge, lights, plugs and what is always on. Nothing here repeats on a schedule, and it grows as the light fades.
+const base = [
+  240, 305, 160, 125, 285, 340, 190, 130, 115, 320, 205, 145, // 8:00
+  270, 155, 185, 260, 135, 110, 175, 330, 315, 140, 125, 230, // 11:00
+  300, 165, 120, 145, 335, 280, 130, 115, 205, 310, 150, 125, // 14:00
+  265, 325, 170, 140, 230, 345, 290, 260, 385, 350, 455, 495, // 17:00
+];
 
 export const summerDay: Period[] = Array.from({ length: 48 }, (_, i) => {
   const hour = 8 + i / 4;
   const clear = PEAK * Math.sin((Math.PI * (hour - 6.5)) / 14) ** 1.4;
   const solar = Math.round(clear * (clouds[hour] ?? 1));
-  // The fridge runs for half an hour in every hour; lamps, lights and the TV come on in the evening.
-  const home = standby[i % standby.length] + (i % 4 < 2 ? 200 : 0) + (hour < 18.5 ? 0 : 150);
+  const home = base[i];
   const heater = heaterOn[hour] ?? 0;
   const oven = ovenOn[hour] ?? 0;
   // The charger only accepts whole amps, so a little is always left over.

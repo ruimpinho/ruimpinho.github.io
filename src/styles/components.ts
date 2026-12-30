@@ -126,6 +126,16 @@ export const TimelineSection = styled.section`
   }
 `;
 
+// The way to the next page, at the end of each page.
+export const NextPage = styled.p`
+  margin: 4rem 0 1rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  text-align: center;
+
+  a { display: inline-flex; align-items: center; gap: 0.8rem; color: ${props => props.theme.colors.text}; }
+`;
+
 export const TimelineItem = styled.div`
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
@@ -1091,7 +1101,7 @@ export const RoadmapChart = styled.div`
   .lane {
     position: relative;
     height: 30px;
-    background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(100% / 7));
+    background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(200% / var(--years)));
   }
 
   .bar {
@@ -1368,7 +1378,7 @@ export const CaseStudy = styled.article`
   .integrations h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
   .integrations ul { margin: 0; padding: 0; list-style: none; }
   .integrations li { padding: 0; border: 0; }
-  .integrations a { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
+  .integrations a, .integrations .item { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
   .integrations a:hover strong { text-decoration: underline; }
   .integrations strong { display: block; color: ${props => props.theme.colors.text}; }
   .integrations .arrow { margin-left: 0.4rem; }

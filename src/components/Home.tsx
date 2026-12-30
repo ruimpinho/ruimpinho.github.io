@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
+import { NextPage, PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
 import ExperienceBullet from './ExperienceBullet';
 import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
@@ -87,6 +87,8 @@ const Home: FC = () => (
       <h2>Agile &amp; Scrum</h2>
       <Scrum />
     </TimelineSection>
+
+    <NextPage><Link to="/about">Find more about me<Arrow /></Link></NextPage>
   </PageContainer>
 );
 

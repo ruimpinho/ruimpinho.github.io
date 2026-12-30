@@ -124,13 +124,20 @@ export const experience = [
     ],
     tags: ['HTML', 'CSS', 'JavaScript', 'React', 'C#', 'WPF', 'Final Cut Pro X', 'ISO 13485', 'ISO 9001'],
   },
+];
+
+export const education: { years: string; title: string; place: string; url: string; logo: string; text?: string; bullets?: string[]; media?: { label: string; image: string; url: string }[] }[] = [
   {
-    years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', short: 'University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
+    years: '2014 - 2015', title: 'Research Fellow', place: 'Dept. of Chemical Engineering, University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
     bullets: [
       'Developed and extensively tested an innovative medical device for my Master\'s thesis: soft contact lenses with improved oxygen capacity.',
       'Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.',
     ],
     media: [{ label: 'Master\'s thesis', image: '/masters-thesis.jpg', url: 'https://estudogeral.uc.pt/handle/10316/36257' }],
+  },
+  {
+    years: '2010 - 2015', title: 'MSc in Biomedical Engineering', place: 'University of Coimbra', url: 'https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/', logo: '/company-university-coimbra.png',
+    text: 'Specialization in Biomedical Instrumentation and Biomaterials.',
   },
 ];
 
@@ -507,7 +514,7 @@ export const smartHome = {
     { name: 'Performance & Control', items: [['Automate and measure', 'Automations checked against real energy data.'], ['Fine-tune', 'Limits and timings adjusted until everything ran smoothly.']] },
     { name: 'Project Close', items: [['Prove the result', 'A system tested in a real home.'], ['Do it again', 'The same process in a second house.']] },
   ] as Phase[],
-  // Name, logo, public page and use of each integration. Cameras, network and backups are left out for security.
+  // Name, logo, public page and use of each integration. Brands and details of the security system, network and backups are left out on purpose.
   integrations: [
     {
       title: 'Solar and energy',
@@ -525,7 +532,7 @@ export const smartHome = {
         ['OMIE', 'omie', 'https://github.com/luuuis/hass_omie', 'Electricity market prices'],
         ['DGEG Preços Combustíveis', 'dgeg', 'https://github.com/netsoft-ruidias/ha-custom-component-precoscombustiveis', 'Fuel prices in Portugal'],
         ['IPMA', 'ipma', 'https://www.home-assistant.io/integrations/ipma/', 'Portuguese weather service'],
-        ['Met.no', 'met', 'https://www.home-assistant.io/integrations/met/', 'Norwegian weather service'],
+        ['Met.no', 'met', 'https://www.home-assistant.io/integrations/met/', 'Norwegian weather service. A second source to compare with IPMA, so I can use the better one and never rely on a single forecast'],
       ],
     },
     {
@@ -535,8 +542,9 @@ export const smartHome = {
         ['IKEA TRÅDFRI', 'ikea', 'https://www.home-assistant.io/integrations/tradfri/', 'Lights and remotes'],
         ['Tuya', 'tuya', 'https://www.home-assistant.io/integrations/tuya/', 'Smart devices from several brands'],
         ['Apple TV', 'apple-tv', 'https://www.home-assistant.io/integrations/apple_tv/', 'TV and media'],
-        ['Candy', 'candy', 'https://github.com/ofalvai/home-assistant-candy', 'Home appliances'],
+        ['Candy', 'candy', 'https://github.com/ofalvai/home-assistant-candy', 'Washing machine'],
         ['Mobile App', 'mobile-app', 'https://www.home-assistant.io/integrations/mobile_app/', 'Alerts on my phone'],
+        ['Home Security', 'home-security', '', 'Presence sensors, video surveillance cameras and the location of each person at home, working together'],
       ],
     },
   ],
@@ -552,11 +560,6 @@ export const smartHome = {
     { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption. The water heater comes first, and the EV takes the rest.' },
     { name: 'Messages that matter', text: 'My phone tells me when the water is hot, and warns me in the afternoon if it is not.' },
     { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time.' },
-  ],
-  cameras: [
-    'The cameras are connected to a home security system, with alerts customised to each situation.',
-    'I built automations that send images to LLMs, to classify possible threats and recognise familiar faces.',
-    'Video analysis needs a lot of memory, so I weigh each feature against what the server can handle.',
   ],
 };
 
