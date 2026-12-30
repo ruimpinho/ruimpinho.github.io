@@ -64,20 +64,24 @@ const PortfolioPrototype: FC<PortfolioPrototypeProps> = ({ toggleTheme }) => {
 
       <main id="top">
         <section className="portfolio-hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">Senior IT Project Manager <span /> Aveiro, Portugal</p>
-            <h1 id="hero-title">Rui Pinho<span className="accent-dot">.</span></h1>
-            <p className="hero-statement">Complex projects,<br /><em>thoughtfully delivered.</em></p>
-            <p className="hero-summary">{summary}</p>
-            <div className="hero-actions">
-              <a className="action-primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
-              <a href="/Rui-Pinho-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+          <div className="hero-light" aria-hidden="true"><i /><i /><i /><i /></div>
+          <div className="hero-inner">
+            <h1 id="hero-title">Complex projects, <em>thoughtfully delivered.</em></h1>
+            <div className="hero-foot">
+              <div className="hero-person">
+                <img src={portrait} alt="Portrait of Rui Pinho" />
+                <div>
+                  <p className="hero-name">Rui Pinho</p>
+                  <p className="hero-role">Senior IT Project Manager<br />Aveiro, Portugal</p>
+                </div>
+              </div>
+              <p className="hero-summary">{summary}</p>
+              <div className="hero-actions">
+                <a className="action-primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
+                <a href="/Rui-Pinho-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+              </div>
             </div>
           </div>
-          <figure className="hero-portrait">
-            <img src={portrait} alt="Portrait of Rui Pinho" />
-            <figcaption><span>01 / 04</span><span>People · products · progress</span></figcaption>
-          </figure>
         </section>
 
         <section className="impact-strip" aria-label="Selected impact">
