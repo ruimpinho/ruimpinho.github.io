@@ -13,6 +13,7 @@ declare module 'styled-components' {
       text: string;
       textSecondary: string;
       border: string;
+      dots: string;
       accent: string;
     }
   }

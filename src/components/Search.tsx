@@ -10,7 +10,7 @@ const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036
 // Everything on the site, as one searchable index.
 const entries: Entry[] = [
   ...experience.map((job) => ({
-    group: 'Experience', title: `${job.role}, ${job.company}`, detail: job.years, path: '/home', id: slug(job.company),
+    group: 'Experience', title: `${job.role}, ${job.company}`, detail: job.years, path: '/', id: slug(job.company),
     text: [...job.bullets, ...(job.tags || []), ...(job.clients || []).map(({ name }) => name)].join(' '),
   })),
   ...projects.map((p) => ({

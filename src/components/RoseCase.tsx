@@ -1,4 +1,5 @@
 import React, { FC, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const VIDEO_ID = 'b-PXUVOqjZY';
 
@@ -8,7 +9,7 @@ const RoseCase: FC = () => {
 
   return (
     <article className="case">
-      <p className="back"><a href="#/projects">All projects</a></p>
+      <p className="back"><Link to="/projects">All projects</Link></p>
       <header>
         <h1>ROSE: ultrasound exams by robot, over the internet</h1>
         <p className="intro">

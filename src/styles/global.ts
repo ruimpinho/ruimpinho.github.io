@@ -32,7 +32,7 @@ export default createGlobalStyle`
 
   /* A faint planning grid behind the panels. */
   body {
-    background-image: radial-gradient(${props => props.theme.colors.border} 1.2px, transparent 1.2px);
+    background-image: radial-gradient(${props => props.theme.colors.dots} 1.2px, transparent 1.2px);
     background-size: 26px 26px;
   }
 

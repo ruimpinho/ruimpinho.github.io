@@ -22,7 +22,7 @@ export const ExperienceBullet: FC<{ text: string; links?: { label: string; url: 
 const Job: FC = () => {
   const { id } = useParams<{ id: string }>();
   const index = experience.findIndex(({ company }) => slug(company) === id);
-  if (index < 0) return <PageContainer className="job-page"><h1>Page not found</h1><Link to="/home">Back to the start</Link></PageContainer>;
+  if (index < 0) return <PageContainer className="job-page"><h1>Page not found</h1><Link to="/">Back to the start</Link></PageContainer>;
 
   const job = experience[index];
   const next = experience[(index + 1) % experience.length];

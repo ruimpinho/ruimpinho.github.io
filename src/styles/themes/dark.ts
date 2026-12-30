@@ -9,6 +9,7 @@ const dark = {
     text: '#EEF2FC',
     textSecondary: '#A3B0CE',
     border: '#2A3658',
+    dots: '#2A3658',
     accent: '#8FA5FF',
   },
 };

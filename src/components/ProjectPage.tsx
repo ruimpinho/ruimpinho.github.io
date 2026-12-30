@@ -11,7 +11,7 @@ const back = '/projects';
 // One page per project, opened from its card.
 const ProjectPage: FC = () => {
   const { id } = useParams<{ id: string }>();
-  const index = projects.findIndex(({ name }) => slug(name) === id);
+  const index = projects.findIndex(({ name }) => slug(name) === slug(id));
   if (index < 0) return <CaseStudy><h1>Page not found</h1><Link to={back}>All projects</Link></CaseStudy>;
 
   const project = projects[index];
