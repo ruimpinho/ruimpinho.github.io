@@ -6,9 +6,14 @@ type Point = [number, number, number];
 
 const HOME: [number, number] = [-8.39, 40.85];
 const VIEW = { lon: -12, lat: 32 };
+// The globe opens on Portugal and western Europe and moves away. Once it shows in full, it sways gently from side to side.
+const CLOSE = 2.2;
+const HOLD = 1000;
+const AWAY = 4500;
+const SWAY = { angle: 32, period: 40000 };
 // Places Rui works with or can work with remotely.
 const PLACES: [string, number, number][] = [
-  ['New York', -74, 40.7], ['Florida', -81.5, 28.1], ['Texas', -97.7, 30.3], ['California', -119.4, 36.5],
+  ['New York', -74, 40.7], ['Florida', -81.5, 28.1], ['Texas', -97.7, 30.3], ['California', -119.4, 36.5], ['Seattle', -122.3, 47.6],
   ['Colombia', -74.1, 4.7], ['Brazil', -46.6, -23.6], ['Morocco', -7.6, 33.6], ['Spain', -3.7, 40.4], ['France', 2.4, 48.9], ['Italy', 12.5, 41.9],
   ['Ireland', -6.3, 53.3], ['United Kingdom', -0.1, 51.5],
   ['Netherlands', 4.9, 52.4], ['Germany', 13.4, 52.5], ['Switzerland', 8.5, 47.4], ['Finland', 24.9, 60.2], ['United Arab Emirates', 55.3, 25.2], ['India', 77.6, 13],
@@ -61,7 +66,7 @@ const Globe: FC = () => {
   const { title } = useContext(ThemeContext);
   const palette = useRef(PALETTES.light);
   palette.current = PALETTES[title === 'dark' ? 'dark' : 'light'];
-  const view = useRef({ ...VIEW, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false });
+  const view = useRef({ ...VIEW, zoom: 1, intro: -1, sway: 0, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false });
   const redraw = useRef<() => void>(() => undefined);
 
   useEffect(() => {
@@ -69,6 +74,7 @@ const Globe: FC = () => {
     const ctx = el?.getContext('2d');
     if (!el || !ctx) return undefined;
     const still = reducedMotion();
+    if (!still) Object.assign(view.current, { lat: HOME[1], zoom: CLOSE, intro: 0 });
     let frame = 0;
     let last = 0;
     let visible = false;
@@ -81,9 +87,10 @@ const Globe: FC = () => {
         el.height = el.width;
       }
       const { sea, land: tones, border } = palette.current;
-      const { lon, lat } = view.current;
+      const { lon, lat, zoom } = view.current;
       const c = size / 2;
-      const r = c * 0.832; // the margin leaves room for the raised routes
+      const base = c * 0.832; // the margin leaves room for the raised routes
+      const r = base * zoom;
       const [sinLon, cosLon, sinLat, cosLat] = [Math.sin(lon * rad), Math.cos(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad)];
       const project = ([x, y, z]: Point): Point => {
         const east = x * cosLon - z * sinLon;
@@ -98,6 +105,10 @@ const Globe: FC = () => {
 
       ctx.setTransform(density, 0, 0, density, 0, 0);
       ctx.clearRect(0, 0, size, size);
+      // Up close the globe is seen through a circle, which opens for the routes at the end.
+      const open = Math.min(Math.max((1.04 - zoom) / 0.04, 0), 1);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(c, c, base * 1.04 + (c - base * 1.04) * open, 0, 7); ctx.clip();
       const ocean = ctx.createRadialGradient(c - r * 0.35, c - r * 0.4, r * 0.1, c, c, r);
       sea.forEach((color, i) => ocean.addColorStop(i / 2, color));
       ctx.fillStyle = ocean;
@@ -160,21 +171,41 @@ const Globe: FC = () => {
           ctx.beginPath(); ctx.arc(px(home), py(home), 4 + beat * 13, 0, 7); ctx.stroke();
         }
       }
+      ctx.restore();
+    };
+
+    // The opening waits until the middle of the globe is in the part of the screen being read.
+    const inView = () => {
+      const { top, height } = el.getBoundingClientRect();
+      const middle = top + height / 2;
+      return middle > 0 && middle < window.innerHeight * 0.75;
     };
 
     const step = (time: number) => {
       const elapsed = Math.min(time - last, 50);
       last = time;
       const v = view.current;
-      if (!v.drag) {
+      if (v.intro >= 0) {
+        if (land && !v.drag && (v.intro > 0 || inView())) v.intro += elapsed;
+        const t = Math.min(Math.max((v.intro - HOLD) / AWAY, 0), 1);
+        v.zoom = CLOSE ** (1 - t * t * (3 - 2 * t));
+        if (t === 1) v.intro = -1;
+      } else if (!v.drag) {
         v.lon += v.speed * elapsed;
         v.speed *= 0.94;
+        if (!v.touched && !still) {
+          v.sway += elapsed;
+          const ease = Math.min(v.sway / 4000, 1) ** 2;
+          v.lon = VIEW.lon - SWAY.angle * ease * Math.sin((2 * Math.PI * v.sway) / SWAY.period);
+          v.lat += (VIEW.lat - v.lat) * ease * Math.min(elapsed / 900, 1);
+        }
         // Some seconds after the last touch, Portugal comes back to the front.
         if (v.touched && time - v.touched > 5000) {
           const gap = ((VIEW.lon - v.lon + 540) % 360 + 360) % 360 - 180;
           v.lon += gap * 0.04;
           v.lat += (VIEW.lat - v.lat) * 0.04;
-          if (Math.abs(gap) < 0.05) v.touched = 0;
+          v.zoom += (1 - v.zoom) * 0.04;
+          if (Math.abs(gap) < 0.05 && v.zoom < 1.002) Object.assign(v, { touched: 0, zoom: 1, speed: 0, sway: 0 });
         }
       }
       draw(time);
@@ -206,6 +237,7 @@ const Globe: FC = () => {
     const v = view.current;
     v.lon += lon;
     v.lat = Math.max(-60, Math.min(75, v.lat + lat));
+    v.intro = -1; // turning it by hand ends the opening
     v.touched = performance.now();
     redraw.current();
   };
@@ -218,7 +250,9 @@ const Globe: FC = () => {
     const now = place(event);
     if (!v.drag) return;
     if (v.pointer) {
-      const scale = 133 / event.currentTarget.clientWidth;
+      // A page scroll that starts on the globe must not end the opening.
+      if (v.intro >= 0 && Math.abs(now.x - v.pointer.x) < 5) return;
+      const scale = 133 / event.currentTarget.clientWidth / v.zoom;
       const lon = (v.pointer.x - now.x) * scale;
       turn(lon, (now.y - v.pointer.y) * scale);
       v.speed = Math.max(-0.12, Math.min(0.12, lon / 16));
