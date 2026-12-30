@@ -24,9 +24,13 @@
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://ruimpinho.github.io/" />
     <!-- The built pages include their text; it stays hidden until the app draws them. -->
-    <script>document.documentElement.classList.add('js')</script>
-    <style>.js #root:not(.ready){visibility:hidden}</style>
-    <script type="module" crossorigin src="/assets/index-CTHp8khC.js"></script>
+    <!-- Until then the background already follows the visitor's theme, so a dark screen doesn't flash white. -->
+    <script>
+      document.documentElement.classList.add('js');
+      try { document.documentElement.dataset.start = localStorage.getItem('theme-choice') || ''; } catch { /* follow the system */ }
+    </script>
+    <style>.js #root:not(.ready){visibility:hidden}.js:has(#root:not(.ready)){background:#eef1f5}.js:has(#root:not(.ready)) body{background:#eef1f5}.js[data-start=dark]:has(#root:not(.ready)){background:#0e1116}.js[data-start=dark]:has(#root:not(.ready)) body{background:#0e1116}@media (prefers-color-scheme:dark){.js:not([data-start=light]):has(#root:not(.ready)){background:#0e1116}.js:not([data-start=light]):has(#root:not(.ready)) body{background:#0e1116}}</style>
+    <script type="module" crossorigin src="/assets/index-DXuVZ7fH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-i8sJOQU5.css">
   </head>
   <body>
