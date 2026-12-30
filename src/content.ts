@@ -223,7 +223,7 @@ export const tools = {
 };
 
 export const languages: [string, number, string][] = [
-  ['Portuguese', 5, 'C2, Native'],
+  ['Portuguese', 5, 'Native (C2)'],
   ['English', 5, 'Fluent (C1)'],
   ['Spanish', 2, 'Basic'],
   ['French', 2, 'Basic'],
