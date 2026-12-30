@@ -1,8 +1,8 @@
 import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageContainer, ProjectsGrid, ProjectCard, Chips, TimelineSection } from '../styles/components';
+import { PageContainer, ProjectsGrid, ProjectCard, Chips } from '../styles/components';
 import { Arrow } from './Icon';
-import Personal from './Personal';
+import Flow from './Flow';
 import Video from './Video';
 import { withTransition } from '../utils/motion';
 import { projects, slug } from '../content';
@@ -29,13 +29,15 @@ const Projects: FC = () => {
       </Chips>
       <ProjectsGrid className={topic === 'All' ? 'bento' : ''}>
         {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
-          <ProjectCard key={p.name} id={slug(p.name)} className="project reveal" style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
+          <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram ? 'wide' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
             {p.image ? (
               <a className={`project-preview ${p.imageMode || ''}`} href={p.url} target="_blank" rel="noopener noreferrer">
                 <img src={p.image} alt={`${p.name} preview`} />
               </a>
             ) : p.video ? (
               <Video id={p.video} title={p.name} />
+            ) : p.diagram ? (
+              <Flow />
             ) : null}
             <div className="project-info">
               <h4>{p.name}<small className="project-year">{p.year}</small></h4>
@@ -43,17 +45,13 @@ const Projects: FC = () => {
               {p.note && <p className="project-note">{p.note}</p>}
               <div className="project-links">
                 {p.name === 'ROSE' && <Link to="/projects/rose">Read the case study</Link>}
-                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>
+                {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>}
                 {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
             </div>
           </ProjectCard>
         ))}
       </ProjectsGrid>
-      <TimelineSection>
-        <h2>Personal project</h2>
-        <Personal />
-      </TimelineSection>
     </PageContainer>
   );
 };

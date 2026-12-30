@@ -175,35 +175,42 @@ export const certifications = [
 
 interface Project {
   name: string;
+  short?: string;
   year: string;
   text: string;
   note?: string;
   topics: string[];
-  linkLabel: string;
-  url: string;
+  linkLabel?: string;
+  url?: string;
   moreLinks?: { label: string; url: string }[];
   video?: string;
   image?: string;
   imageMode?: 'cover' | 'contain';
+  diagram?: boolean;
 }
 
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', topics: ['Education', 'AI'], year: '2026', image: '/ea-project-preview.jpg',
+    name: 'Ecossistema de Aprendizagem', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/ea-project-preview.jpg',
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
   },
   {
-    name: 'Recursos Educativos Digitais (RED)', topics: ['Education', 'AI'], year: '2026', image: '/red-resources.jpg',
+    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/red-resources.jpg',
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
     moreLinks: [{ label: 'Public specification', url: RED_SPEC }],
   },
   {
-    name: 'TWIN', topics: ['R&D', 'Cloud'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home', 'AI'], year: '2022 - 2026', diagram: true,
+    text: 'My own smart home. Solar panels charge the car through Tesla Fleet, with adaptive load balancing. Shelly EM meters and OMIE market prices guide energy use and contracts, and camera automations use LLMs to classify threats and recognise familiar faces.',
+    note: 'Personal project.',
+  },
+  {
+    name: 'TWIN', topics: ['IT', 'Cloud', 'R&D'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
@@ -216,13 +223,13 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', topics: ['Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
+    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
   },
   {
-    name: 'PhysioSensing', topics: ['Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
+    name: 'PhysioSensing', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF, and made its protocol, app and virtual reality videos.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
     moreLinks: [
@@ -231,7 +238,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: 'ROSE', topics: ['Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    name: 'ROSE', topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
@@ -241,18 +248,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: 'ABB Ball Dealer', topics: ['Robotics'], year: '2013 - 2014', video: 'tyQr7PQp8zw',
+    name: 'ABB Ball Dealer', topics: ['IT', 'Robotics'], year: '2013 - 2014', video: 'tyQr7PQp8zw',
     text: 'University project: user interface in C# to control an ABB robot.',
     linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
   },
 ];
-
-export const personal = {
-  name: 'Smart home with Home Assistant', short: 'Home Assistant', year: '2022 - 2026',
-  text: 'My own home is where I test ideas: many devices, one system and a lot of automation.',
-  parts: [
-    { name: 'Solar car charging', text: 'I connected the solar panels to Tesla Fleet, so the car charges from the sun.' },
-    { name: 'Energy costs', text: 'Shelly EM meters, net metering control and electricity contract optimisation, with frequent reports based on OMIE market prices.' },
-    { name: 'Security with AI', text: 'Automations that start from camera images and use LLMs to classify the type of threat and recognise familiar faces.' },
-  ],
-};

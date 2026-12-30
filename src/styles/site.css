@@ -122,6 +122,10 @@ main.page > div { padding-top: 7.5rem; }
   .bento { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .bento > * { grid-column: span 2; }
   .bento > :nth-child(-n + 2) { grid-column: span 3; }
+  .bento > .wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  .bento > .wide .project-info { padding: 2rem 3rem; }
+  .bento > .wide h4 { flex-wrap: wrap; font-size: 2rem; line-height: 1.1; }
+  .bento > .wide p { font-size: 1.08rem; }
 }
 
 /* Case study */
