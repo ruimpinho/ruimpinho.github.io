@@ -1028,3 +1028,30 @@ export const ScrumBoard = styled.div`
     grid-template-columns: minmax(0, 1fr);
   }
 `;
+
+export const PersonalCard = styled(ScrumBoard)`
+  scroll-margin-top: 84px;
+  border-radius: 20px;
+
+  .when {
+    margin: 0.4rem 0 1rem;
+    color: ${props => props.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  svg {
+    width: 100%;
+    fill: none;
+  }
+
+  .node { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
+  text { fill: ${props => props.theme.colors.text}; font-size: 15px; font-weight: 600; text-anchor: middle; }
+  .hub { fill: ${props => props.theme.colors.accent}; }
+  .house { stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .wire { stroke: ${props => props.theme.colors.accent}; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .wire.out { stroke: #1C8A4B; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wire { animation: flow 1.2s linear infinite; }
+  }
+`;

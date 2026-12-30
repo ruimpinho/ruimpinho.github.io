@@ -164,6 +164,10 @@ export const certifications = [
     url: 'https://www.scrum-institute.org/badges/11521747165825',
   },
   {
+    name: 'Responsive Web Design (freeCodeCamp)',
+    url: 'https://www.freecodecamp.org/certification/ruimpinho/responsive-web-design',
+  },
+  {
     name: 'Learning GDPR (LinkedIn Learning)',
     url: 'https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/',
   },
@@ -242,3 +246,13 @@ export const projects: Project[] = [
     linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
   },
 ];
+
+export const personal = {
+  name: 'Smart home with Home Assistant', short: 'Home Assistant', year: '2022 - 2026',
+  text: 'My own home is where I test ideas: many devices, one system and a lot of automation.',
+  parts: [
+    { name: 'Solar car charging', text: 'I connected the solar panels to Tesla Fleet, so the car charges from the sun.' },
+    { name: 'Energy costs', text: 'Shelly EM meters, net metering control and electricity contract optimisation, with frequent reports based on OMIE market prices.' },
+    { name: 'Security with AI', text: 'Automations that start from camera images and use LLMs to classify the type of threat and recognise familiar faces.' },
+  ],
+};

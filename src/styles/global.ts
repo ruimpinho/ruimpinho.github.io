@@ -243,6 +243,10 @@ export default createGlobalStyle`
     from { transform: scaleX(0); }
   }
 
+  @keyframes flow {
+    to { stroke-dashoffset: -12; }
+  }
+
   @keyframes turn {
     to { transform: rotate(360deg); }
   }

@@ -1,6 +1,7 @@
 import React, { FC, useState } from 'react';
 import { PageContainer, Panel, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar, Chips, StrengthsGrid } from '../styles/components';
 import { Arrow } from './Icon';
+import Personal from './Personal';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Video from './Video';
@@ -98,6 +99,11 @@ const About: FC = () => {
       <TimelineSection id="projects">
         <h2>Projects</h2>
         <Projects topic={topic} setTopic={setTopic} />
+      </TimelineSection>
+
+      <TimelineSection>
+        <h2>Personal project</h2>
+        <Personal />
       </TimelineSection>
 
       <TimelineSection id="education" className="compact">
