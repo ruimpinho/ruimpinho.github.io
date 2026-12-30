@@ -18,7 +18,7 @@ const entries: Entry[] = [
   })),
   { group: 'Agile', title: scrum.title, detail: '2021 - 2024', path: '/about', id: 'scrum', text: `agile ${scrum.text} ${scrum.events.map(({ name }) => name).join(' ')}` },
   ...skills.map(([name]) => ({ group: 'Skills', title: name, detail: '', path: '/about', id: 'skills', text: '' })),
-  ...tools.items.map(([name]) => ({ group: 'Tools', title: name, detail: '', path: '/about', id: 'tools', text: 'technology' })),
+  ...tools.rows.flat().map(([name]) => ({ group: 'Tools', title: name, detail: '', path: '/about', id: 'tools', text: 'technology' })),
   ...languages.map(([name, , note]) => ({ group: 'Languages', title: name, detail: note || '', path: '/about', id: 'languages', text: 'language' })),
   ...strengths.map(({ title, text }) => ({ group: 'Leadership', title, detail: '', path: '/about', id: 'leadership', text })),
   ...certifications.map(({ name, url }) => ({ group: 'Certifications', title: name, detail: '', url, text: 'certificate' })),
