@@ -6,7 +6,7 @@ const light = {
     background: '#FFFFFF',
     surface: '#F5F5F7',
     text: '#1D1D1F',
-    textSecondary: '#86868B',
+    textSecondary: '#6E6E73',
     border: '#E5E5E7',
     accent: '#0071E3',
   },

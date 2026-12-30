@@ -2,13 +2,22 @@
 export const summary =
   'Senior IT Project Manager and Scrum Master with around 9 years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to medical technology.';
 
+export const slug = (name: string) => name.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+
+export const stats = [
+  { prefix: '', value: 9, suffix: '', label: 'years of experience' },
+  { prefix: '', value: 40, suffix: '+', label: 'compliance projects led at Sovos' },
+  { prefix: '€', value: 200, suffix: 'k+', label: 'raised through R&D proposals' },
+  { prefix: '€', value: 1, suffix: 'M', label: 'robotics R&D project led' },
+];
+
 export const experience = [
   {
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
       'Leading the development of Ecossistema de Aprendizagem, an e-learning initiative designed to transform digital education in Portugal.',
     ],
-    media: [{ label: 'Ecossistema de Aprendizagem', image: '/ea-project-preview.png', url: 'https://ea.eduqa.pt/' }],
+    media: [{ label: 'Ecossistema de Aprendizagem', image: '/ea-project-preview.jpg', url: 'https://ea.eduqa.pt/' }],
     inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
   },
   {
@@ -72,7 +81,7 @@ export const experience = [
     ],
   },
   {
-    years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
+    years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', short: 'University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
     bullets: [
       'Developed and extensively tested an innovative medical device for my Master\'s thesis: soft contact lenses with improved oxygen capacity.',
       'Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.',
@@ -130,6 +139,7 @@ interface Project {
   year: string;
   text: string;
   note?: string;
+  topics: string[];
   linkLabel: string;
   url: string;
   moreLinks?: { label: string; url: string }[];
@@ -141,37 +151,37 @@ interface Project {
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png',
+    name: 'Ecossistema de Aprendizagem', topics: ['Education'], year: '2026', image: '/ea-project-preview.jpg',
     text: 'Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.',
     note: 'Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
   },
   {
-    name: 'TWIN', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    name: 'TWIN', topics: ['R&D', 'Cloud'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
   },
   {
-    name: 'BodyCare', year: '2021 - 2022', image: '/bodycare-project.jpg',
+    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'Funded by SmartX, the European Smart Textiles Accelerator.',
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', year: '2020 - 2023', image: '/leaves-project.jpg',
+    name: 'LEAVES', topics: ['Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
   },
   {
-    name: 'PhysioSensing', year: '2017 - 2021', video: 'mAHisGCOYgw',
+    name: 'PhysioSensing', topics: ['Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
   },
   {
-    name: 'ROSE', year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    name: 'ROSE', topics: ['Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
@@ -181,7 +191,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: 'ABB Ball Dealer', year: '2013 - 2014', video: 'tyQr7PQp8zw',
+    name: 'ABB Ball Dealer', topics: ['Robotics'], year: '2013 - 2014', video: 'tyQr7PQp8zw',
     text: 'University project: user interface in C# to control an ABB robot.',
     linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
   },

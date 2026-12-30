@@ -6,7 +6,7 @@ const dark = {
     background: '#000000',
     surface: '#1D1D1F',
     text: '#F5F5F7',
-    textSecondary: '#86868B',
+    textSecondary: '#A1A1A6',
     border: '#424245',
     accent: '#0A84FF',
   },

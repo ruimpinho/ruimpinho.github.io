@@ -14,6 +14,24 @@ export const HeroSection = styled.section`
   text-align: center;
   padding: 2rem 0;
 
+  @media (prefers-reduced-motion: no-preference) {
+    > * {
+      animation: rise 0.9s cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+    }
+
+    > :nth-child(2) { animation-delay: 0.08s; }
+    > :nth-child(3) { animation-delay: 0.14s; }
+    > :nth-child(4) { animation-delay: 0.2s; }
+    > :nth-child(5) { animation-delay: 0.26s; }
+
+    /* The hero steps back as the page scrolls. */
+    @supports (animation-timeline: scroll()) {
+      animation: recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 120px 640px;
+    }
+  }
+
   h2 {
     font-size: 1.5rem;
     margin: 0 0 1rem;
@@ -247,12 +265,16 @@ export const ProjectCard = styled.div`
   overflow: hidden;
   background: ${props => props.theme.colors.surface};
   border: 1px solid ${props => props.theme.colors.border};
-  transition: all 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s ease, border-color 0.3s ease;
 
   &:hover {
-    border-color: ${props => props.theme.colors.accent};
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-    transform: translateY(-8px);
+    border-color: ${props => props.theme.colors.textSecondary};
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    transform: translateY(-6px);
+
+    .project-preview img {
+      transform: scale(1.04);
+    }
   }
 
   iframe {
@@ -274,6 +296,39 @@ export const ProjectCard = styled.div`
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.video {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: auto;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    &.video:hover .play {
+      transform: scale(1.12);
     }
 
     &.contain img {
@@ -520,5 +575,304 @@ export const Bar = styled.div<{ level: number }>`
     height: 100%;
     width: ${props => props.level * 20}%;
     background: ${props => props.theme.colors.accent};
+    border-radius: 4px;
+    transform-origin: left;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fill 1.1s cubic-bezier(0.05, 0.7, 0.1, 1) 0.2s backwards;
+    }
+  }
+`;
+
+export const StatsGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 960px;
+  margin: 2.5rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+
+  li {
+    margin: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  li > span {
+    display: block;
+    max-width: 180px;
+    margin: 0.4rem auto 0;
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+`;
+
+export const Chips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+
+  button {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 999px;
+    background: transparent;
+    color: ${props => props.theme.colors.text};
+    font-size: 0.95rem;
+
+    &:hover {
+      background: ${props => props.theme.colors.surface};
+    }
+
+    &[aria-pressed='true'] {
+      border-color: ${props => props.theme.colors.text};
+      background: ${props => props.theme.colors.text};
+      color: ${props => props.theme.colors.background};
+    }
+  }
+`;
+
+export const SearchDialog = styled.dialog`
+  width: min(640px, calc(100vw - 2rem));
+  margin: 14vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 18px;
+  background: ${props => props.theme.colors.background};
+  color: ${props => props.theme.colors.text};
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: rise 0.35s cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+  }
+
+  input {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    border: 0;
+    border-bottom: 1px solid ${props => props.theme.colors.border};
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.15rem;
+  }
+
+  ul {
+    max-height: 52vh;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    cursor: pointer;
+
+    &[aria-selected='true'] {
+      background: ${props => props.theme.colors.surface};
+    }
+  }
+
+  b {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  small {
+    color: ${props => props.theme.colors.textSecondary};
+    white-space: nowrap;
+  }
+
+  .panel > p {
+    margin: 0;
+    padding: 0.75rem 1.4rem 1.5rem;
+  }
+`;
+
+export const StrengthsGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 1.75rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 16px;
+    background: ${props => props.theme.colors.surface};
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+  }
+`;
+
+export const RoadmapChart = styled.div`
+  --name: 230px;
+  position: relative;
+  padding: 1.5rem 2rem 2rem;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 16px;
+  background: ${props => props.theme.colors.surface};
+
+  .axis {
+    position: relative;
+    height: 1.75rem;
+    margin-left: var(--name);
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      position: absolute;
+      transform: translateX(-50%);
+    }
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.4rem;
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    padding: 0.2rem 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: ${props => props.theme.colors.text};
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .name {
+    padding-right: 1rem;
+    line-height: 1.3;
+  }
+
+  /* Vertical rules every two years, matching the axis. */
+  .lane {
+    position: relative;
+    height: 30px;
+    background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(100% / 7));
+  }
+
+  .bar {
+    position: absolute;
+    inset-block: 3px;
+    display: flex;
+    align-items: center;
+    padding: 0 0.6rem;
+    border-radius: 7px;
+    background: ${props => props.theme.colors.textSecondary};
+    color: ${props => props.theme.colors.background};
+    transform-origin: left;
+    transition: filter 0.2s ease;
+  }
+
+  .roles .bar {
+    background: ${props => props.theme.colors.accent};
+    color: #fff;
+  }
+
+  .bar small {
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .before small, .after small {
+    position: absolute;
+    left: calc(100% + 0.5rem);
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  .before small {
+    right: calc(100% + 0.5rem);
+    left: auto;
+  }
+
+  button:hover .bar {
+    filter: brightness(1.15);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar {
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 260px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    --name: 0px;
+    padding: 1.25rem 1.25rem 1.5rem;
+
+    .axis span:nth-child(even) {
+      display: none;
+    }
+
+    button {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0.35rem 0;
+    }
+
+    .lane {
+      height: 24px;
+    }
+
+    .bar small {
+      display: none;
+    }
   }
 `;

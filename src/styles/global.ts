@@ -102,4 +102,119 @@ export default createGlobalStyle`
   li {
     margin: 0.5rem 0;
   }
-`; 
+
+  /* Navigation: translucent, follows the theme. */
+  .navbar {
+    background: ${props => props.theme.title === 'dark' ? 'rgba(22, 22, 23, 0.8)' : 'rgba(255, 255, 255, 0.8)'};
+    border-bottom: 1px solid ${props => props.theme.colors.border};
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .navbar .nav-link {
+    margin: 0 0.15rem;
+    padding: 0.3rem 0.9rem !important;
+    border-radius: 999px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      opacity: 1;
+      color: ${props => props.theme.colors.text} !important;
+    }
+
+    &.active {
+      background: ${props => props.theme.title === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.06)'};
+      color: ${props => props.theme.colors.text} !important;
+    }
+  }
+
+  .theme-toggle svg {
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  .search-button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: ${props => props.theme.colors.textSecondary};
+
+    &:hover {
+      background: ${props => props.theme.title === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.06)'};
+      color: ${props => props.theme.colors.text};
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid ${props => props.theme.colors.accent};
+    outline-offset: 3px;
+  }
+
+  /* Theme change: only the circular reveal moves, see App.tsx. */
+  .theme-change *, .theme-change body {
+    transition: none !important;
+  }
+
+  .theme-change::view-transition-old(root),
+  .theme-change::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  .filtering .project {
+    view-transition-name: var(--card);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .found {
+    animation: found 2.4s ease !important;
+  }
+
+  @keyframes found {
+    15%, 60% { box-shadow: 0 0 0 3px ${props => props.theme.colors.accent}; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 28px; }
+  }
+
+  @keyframes fill {
+    from { transform: scaleX(0); }
+  }
+
+  @keyframes recede {
+    to { opacity: 0.15; scale: 0.94; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page {
+      animation: rise 0.5s cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 200px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+`;

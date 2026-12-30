@@ -2,8 +2,9 @@ import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
 import { Icon, icons } from './Icon';
-import { summary, experience } from '../content';
-import ruipic from '../logo512.png';
+import Stats from './Stats';
+import { summary, experience, slug } from '../content';
+import ruipic from '../portrait.jpg';
 
 const ExperienceBullet: FC<{ text: string; links?: { label: string; url: string }[] }> = ({ text, links }) => {
   const phraseLink = links?.find(({ label }) => text.includes(label));
@@ -32,11 +33,12 @@ const Home: FC = () => (
         <Link to="/contact">Contact</Link>
       </Actions>
     </HeroSection>
+    <Stats />
 
     <TimelineSection>
       <h2>Experience</h2>
       {experience.map((job) => (
-        <TimelineItem key={job.company}>
+        <TimelineItem key={job.company} id={slug(job.company)} className="reveal">
           <div className="job-meta">
             <div className="year">{job.years}</div>
             <a href={job.url} target="_blank" rel="noopener noreferrer">
