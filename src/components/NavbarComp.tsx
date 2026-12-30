@@ -6,6 +6,7 @@ import { ThemeContext } from 'styled-components';
 import Home from './Home';
 import About from './About';
 import Job from './Job';
+import ProjectPage from './ProjectPage';
 import Projects from './Projects';
 import RoseCase from './RoseCase';
 import Contact from './Contact';
@@ -51,6 +52,7 @@ const Pages: FC = () => {
         <Route path="/home" component={Home} />
         <Route path="/experience/:id" component={Job} />
         <Route path="/projects/rose" component={RoseCase} />
+        <Route path="/projects/:id" component={ProjectPage} />
         <Route path="/projects" component={Projects} />
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />

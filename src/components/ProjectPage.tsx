@@ -1,0 +1,53 @@
+import React, { FC } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { CaseStudy } from '../styles/components';
+import { Arrow } from './Icon';
+import SmartHome from './SmartHome';
+import Video from './Video';
+import { projects, slug } from '../content';
+
+const back = '/projects';
+
+// One page per project, opened from its card.
+const ProjectPage: FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const index = projects.findIndex(({ name }) => slug(name) === id);
+  if (index < 0) return <CaseStudy><h1>Page not found</h1><Link to={back}>All projects</Link></CaseStudy>;
+
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+  const { facts, did, result } = project.details;
+
+  return (
+    <CaseStudy key={id}>
+      <p><Link to={back}>All projects</Link></p>
+      <p className="years">{project.year}</p>
+      <h1>{project.title || project.name}</h1>
+      <p className="intro">{project.text}</p>
+
+      {project.diagram ? <SmartHome /> : (
+        <>
+          <div className={`project-cover ${project.imageMode || ''}`}>
+            {project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
+          </div>
+          <div className="columns">
+            <dl>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            <div>
+              <h2>What I did</h2>
+              <ul>{did.map((item) => <li key={item}>{item}</li>)}</ul>
+              {result && <><h2>The result</h2><p>{result}</p></>}
+              <div className="project-links">
+                {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}<Arrow /></a>}
+                {project.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
+      <Link className="next" to={`/projects/${slug(next.name)}`}><small>Next project</small>{next.name}<Arrow /></Link>
+    </CaseStudy>
+  );
+};
+
+export default ProjectPage;

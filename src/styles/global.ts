@@ -76,6 +76,14 @@ export default createGlobalStyle`
     }
   }
 
+  .project-links a.main-link {
+    padding: 0.6rem 1.25rem;
+    border-color: ${props => props.theme.colors.accent};
+    background: ${props => props.theme.colors.accent};
+    color: ${props => props.theme.title === 'dark' ? '#0B1020' : '#FFFFFF'};
+    font-size: 0.95rem;
+  }
+
   .arrow {
     transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
   }

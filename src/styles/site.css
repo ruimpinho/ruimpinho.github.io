@@ -107,7 +107,7 @@ h1, h2, h3 { font-stretch: 116%; font-weight: 800; letter-spacing: -0.02em; text
 .latest a > span { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; background: var(--panel); font-size: 1.2rem; font-weight: 700; }
 
 /* Inner pages */
-main.page > div { padding-top: 7.5rem; }
+main.page > div, main.page > article { padding-top: 7.5rem; }
 .page-title { margin: 0 0 2rem; font-size: clamp(3rem, 10vw, 8rem); font-stretch: 125%; font-weight: 900; letter-spacing: -0.055em; line-height: 0.9; }
 .job-page .years { margin: 0; color: var(--link); font-weight: 700; }
 .job-page h1 { margin: 0.3rem 0 1.25rem; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 0.98; }

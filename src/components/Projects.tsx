@@ -44,7 +44,7 @@ const Projects: FC = () => {
               <p>{p.text}</p>
               {p.note && <p className="project-note">{p.note}</p>}
               <div className="project-links">
-                {p.name === 'ROSE' && <Link to="/projects/rose">Read the case study</Link>}
+                <Link className="main-link" to={`/projects/${slug(p.name)}`} aria-label={`Find more about ${p.name}`}>Find more<Arrow /></Link>
                 {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>}
                 {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
