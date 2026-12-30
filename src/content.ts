@@ -9,7 +9,7 @@ export const slug = (name: string) => name.normalize('NFD').replace(/[^a-zA-Z0-9
 
 export const stats = [
   { prefix: '', value: yearsOfExperience, suffix: '', label: 'years of experience' },
-  { prefix: '', value: 40, suffix: '+', label: 'compliance projects led at Sovos' },
+  { prefix: '', value: 50, suffix: '+', label: 'projects led' },
   { prefix: '€', value: 6, suffix: 'M+', label: 'combined budget of projects I have managed' },
   { prefix: '€', value: 200, suffix: 'k+', label: 'raised with funding proposals I wrote' },
 ];
@@ -45,11 +45,12 @@ export const experience = [
       'Mentored junior PMs and drove continuous process improvement initiatives.',
     ],
     // Logos are drawn as single-colour masks, so only their shape matters.
-    // By sector, and by size within each one.
+    // By sector, and by size within each one. The public entity goes last.
     clients: [
       { name: 'Volkswagen Group', logo: 'volkswagen.svg', width: 28, height: 28 },
       { name: 'Stellantis', logo: 'stellantis.svg', width: 95, height: 20 },
       { name: 'BMW Group', logo: 'bmw.svg', width: 30, height: 30 },
+      { name: 'Faurecia', logo: 'faurecia.svg', width: 78, height: 24 },
       { name: 'Adient', logo: 'adient.png', width: 70, height: 28 },
       { name: 'TMG Group', logo: 'tmg.png', width: 52, height: 24 },
       { name: 'Santander', logo: 'santander.png', width: 97, height: 17 },
@@ -59,11 +60,12 @@ export const experience = [
       { name: 'Galp', logo: 'galp.png', width: 52, height: 24 },
       { name: 'PRIO', logo: 'prio.png', width: 57, height: 20 },
       { name: 'Amer Sports', logo: 'amersports.svg', width: 113, height: 13 },
-      { name: 'eSPap', logo: 'espap.png', width: 69, height: 20 },
       { name: 'TMP - Transportes Metropolitanos do Porto', logo: 'tmp.svg', width: 63, height: 18 },
       { name: 'Lusomorango', logo: 'lusomorango.png', width: 98, height: 16 },
       { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
+      { name: 'eSPap', logo: 'espap.png', width: 69, height: 20 },
     ],
+    tags: ['Salesforce', 'E-invoicing', 'Tax compliance', 'ERP integrations'],
   },
   {
     years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
@@ -78,7 +80,7 @@ export const experience = [
       'Presented team performance to the leadership every quarter, compared with previous quarters and with other teams.',
     ],
     inlineLinks: [{ label: 'TWIN', url: 'https://www.it.pt/Projects/Index/4750' }],
-    tags: ['Node.js', 'Docker', 'Kubernetes', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
+    tags: ['Node.js', 'Docker', 'Kubernetes', 'Service orchestration', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
   },
   {
     years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
@@ -157,11 +159,26 @@ export const skills: [string, number][] = [
   ['Project & stakeholder management', 5],
   ['Agile, Scrum, SAFe, Waterfall', 5],
   ['Atlassian Jira, Confluence, Miro, Trello', 5],
-  ['Microsoft Project, SharePoint, Power BI, Salesforce', 4],
+  ['AI for productivity and automation: Claude, ChatGPT', 4],
+  ['Salesforce, Odoo and other CRMs', 4],
+  ['Microsoft Project, SharePoint, Power BI', 4],
   ['Git, GitHub, macOS, Windows, Linux', 3],
   ['HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React', 3],
   ['SQL, C#, WPF, Python, Arduino', 2],
 ];
+
+// Each icon is a symbol in public/tools.svg.
+export const tools = {
+  text: 'I run projects in Jira and Confluence, and use AI assistants every day. Connected to my project tools, they help me analyse information, build automations and take routine project work off my hands.',
+  items: [
+    ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Miro', 'miro'], ['Trello', 'trello'],
+    ['Microsoft 365', 'microsoft'], ['Power BI', 'powerbi'], ['Salesforce', 'salesforce'], ['Odoo', 'odoo'],
+    ['GitHub', 'github'], ['Git', 'git'], ['Docker', 'docker'], ['Kubernetes', 'kubernetes'], ['AWS', 'amazonaws'], ['Azure', 'microsoftazure'],
+    ['Grafana', 'grafana'], ['Node.js', 'nodedotjs'], ['React', 'react'], ['TypeScript', 'typescript'], ['JavaScript', 'javascript'],
+    ['HTML', 'html5'], ['CSS', 'css3'], ['Sass', 'sass'], ['Bootstrap', 'bootstrap'], ['SQL', 'sql'], ['C#', 'csharp'], ['Python', 'python'],
+    ['Arduino', 'arduino'], ['Home Assistant', 'homeassistant'], ['Linux', 'linux'], ['macOS', 'apple'],
+  ],
+};
 
 export const languages: [string, number, string][] = [
   ['Portuguese', 5, 'C2, Native'],
@@ -201,7 +218,7 @@ interface Project {
   diagram?: boolean;
   title?: string;
   details: { facts: [string, string][]; did: string[]; result?: string };
-  tour?: { title: string; text: string; image: string; alt: string; points: [string, string][] };
+  tour?: { title: string; text: string; image?: string; alt?: string; points: [string, string][] };
 }
 
 // Most recent first.
@@ -215,11 +232,11 @@ export const projects: Project[] = [
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Period', '2026 - Today'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Manage the project alongside RED, its sister project with the interactive resources.',
-        'Work directly with the technical team and implement changes on the website myself, so that it meets the public specification.',
-        'Implement the taxonomies that classify the resources, so that people can find them.',
-        'Add content, replace images and keep the data on the website up to date.',
-        'Coordinate the stakeholders behind the resources, until each one is on the platform.',
-        'Work with usability and accessibility test reports, and with load tests.',
+        'Turn the public specification into delivered features with the technical team, and implement changes on the platform myself.',
+        'Implement the taxonomies behind search and discovery, by subject, school year and curriculum.',
+        'Manage the content lifecycle, from planning and publication to data quality and consistency.',
+        'Coordinate the stakeholders who supply the resources, from delivery to publication.',
+        'Turn usability, accessibility and load test reports into improvements to the platform.',
         'Report to the sales team, the software architecture team and the company\'s management.',
       ],
       result: 'The platform is online and open to the public.',
@@ -252,6 +269,18 @@ export const projects: Project[] = [
         'Follow a Scrum-based approach, as the specification requires.',
       ],
       result: 'The resources can be browsed online.',
+    },
+    tour: {
+      title: 'What it takes to deliver',
+      text: 'Each resource combines teaching, design, technology and quality control. This is what the public specification asks for.',
+      points: [
+        ['Learning sequences', 'Connected activities and challenges, built around the national curriculum for each subject and school year.'],
+        ['Adaptive learning and AI', 'Activities that adjust to each student, in line with European rules on artificial intelligence.'],
+        ['Interactive by nature', 'Simulations and game elements that keep students involved and reward progress.'],
+        ['Accessible to everyone', 'WCAG at level AA, plus the Portuguese Silver Seal of digital usability and accessibility.'],
+        ['Independent validation', 'An external entity reviews and certifies the resources, with pilots in schools.'],
+        ['Tested and connected', 'Unit, load and security tests, with xAPI and cmi5 to exchange data with the platform.'],
+      ],
     },
   },
   {
