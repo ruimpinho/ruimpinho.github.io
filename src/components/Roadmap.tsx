@@ -1,4 +1,5 @@
 import React, { FC } from 'react';
+import { Link } from 'react-router-dom';
 import { RoadmapChart } from '../styles/components';
 import useGoTo from '../utils/useGoTo';
 import { experience, methods, projects, slug } from '../content';
@@ -43,6 +44,7 @@ const Roadmap: FC = () => {
           ))}
         </section>
       ))}
+      <Link className="stop" to="/contact"><span aria-hidden="true">☕</span> Next stop: your project?</Link>
     </RoadmapChart>
   );
 };

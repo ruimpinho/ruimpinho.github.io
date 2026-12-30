@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PageContainer, TimelineSection, ProjectsGrid, ProjectCard, Chips } from '../styles/components';
 import { Arrow } from './Icon';
 import Flow from './Flow';
+import Gallery from './Gallery';
 import PetProjects from './PetProjects';
 import Video from './Video';
 import { withTransition } from '../utils/motion';
@@ -34,11 +35,16 @@ const Projects: FC = () => {
         </Chips>
         <ProjectsGrid className={topic === 'All' ? 'bento' : ''}>
           {(topic === 'All' ? mainFirst : projects.filter((p) => p.topics.includes(topic))).map((p) => (
-            <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram ? 'wide' : p.featured ? 'big' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
+            <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram || p.featured ? 'wide' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
               {p.image ? (
                 <div className={`project-preview ${p.imageMode || ''}`}>
                   <img src={p.image} alt={`${p.name} preview`} />
                 </div>
+              ) : p.gallery && p.video ? (
+                <Gallery label={p.name}>
+                  <Video id={p.video} title={p.name} />
+                  {p.gallery.map(({ src, alt, fit }) => <img key={src} className={fit} src={src} alt={alt} loading="lazy" />)}
+                </Gallery>
               ) : p.video ? (
                 <Video id={p.video} title={p.name} />
               ) : p.diagram ? (

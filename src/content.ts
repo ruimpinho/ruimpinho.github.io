@@ -105,7 +105,7 @@ export const experience = [
     media: [
       { label: 'Company website', image: '/sensingfuture-website.jpg', url: 'https://sensingfuture.com/' },
       { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: 'https://youtu.be/b-PXUVOqjZY' },
-      { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
+      { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: '/projects/rose' },
       { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: 'http://www.physiosensing.net/' },
       { label: 'LEAVES', image: '/leaves-project.jpg', url: 'https://www.aal-europe.eu/projects/leaves/' },
       { label: 'BodyCare', image: '/bodycare-project.jpg', url: 'https://sensingfuture.com/en/innovation/' },
@@ -136,7 +136,7 @@ export const scrum = {
     { name: 'Sprint reviews', text: 'showed finished work to stakeholders and gathered feedback.' },
     { name: 'Retrospectives', text: 'turned what we learned into the next improvement.' },
   ],
-  today: 'I have carried that knowledge and experience with me to this day. I treat each iteration as a step up in value, and keep Return on Investment (ROI) among my priorities.',
+  today: 'I have carried that knowledge and experience with me to this day. I treat each iteration as a step up in value, and keep Return on Investment (ROI) and stakeholder satisfaction as my priorities.',
 };
 
 // How the work was delivered over the years, for the roadmap.
@@ -173,17 +173,9 @@ export const strengths = [
 ];
 
 // Levels go from 1 to 5.
-export const phases = [
-  { name: 'Initiation', text: 'Goals, stakeholders and business case' },
-  { name: 'Planning', text: 'Requirements, specifications, budget and risks' },
-  { name: 'Execution', text: 'Teams, suppliers and deliverables' },
-  { name: 'Monitoring', text: 'Progress, quality, cost and changes' },
-  { name: 'Closure', text: 'Acceptance, handover and lessons learned' },
-];
-export const safeNote = 'I also have exposure to the SAFe (Scaled Agile Framework) mindset, which aligns several Agile teams around shared goals.';
 export const skills: [string, number][] = [
   ['Project & stakeholder management', 5],
-  ['Agile, Scrum, Waterfall', 5],
+  ['Agile, Scrum, Waterfall and the SAFe mindset', 5],
   ['Risk and budget management', 4],
   ['Functional analysis, requirements and specifications', 4],
   ['Atlassian Jira, Confluence, Miro, Trello', 5],
@@ -219,7 +211,7 @@ export const languages: [string, number, string][] = [
   ['French', 2, 'Basic'],
 ];
 
-export const certifications = [
+export const certifications: { name: string; url?: string }[] = [
   {
     name: 'Scrum Master Accredited Certification™',
     url: 'https://www.scrum-institute.org/badges/11521747165825',
@@ -232,6 +224,8 @@ export const certifications = [
     name: 'Learning GDPR (LinkedIn Learning)',
     url: 'https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/',
   },
+  { name: 'Cybersecurity and Digital Platforms (IEFP, 2021)' },
+  { name: 'Microsoft Innovative Educator (Microsoft, 2021)' },
 ];
 
 interface Project {
@@ -246,6 +240,7 @@ interface Project {
   url?: string;
   moreLinks?: { label: string; url: string }[];
   video?: string;
+  gallery?: { src: string; alt: string; fit?: 'contain' }[];
   image?: string;
   imageMode?: 'cover' | 'contain';
   diagram?: boolean;
@@ -352,7 +347,7 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', featured: true, topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
+    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
@@ -384,12 +379,15 @@ export const projects: Project[] = [
   },
   {
     name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    gallery: [
+      { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
+      { src: '/rose-logo.png', alt: 'ROSE, Robot Sensing for Tele-Ecography', fit: 'contain' },
+    ],
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
     moreLinks: [
       { label: 'Video', url: 'https://youtu.be/b-PXUVOqjZY' },
-      { label: 'RSNA photos', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
     ],
     details: {
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall']],
@@ -417,13 +415,12 @@ export const projects: Project[] = [
 ];
 
 export const smartHome = {
-  // 2026: 2,882 kWh produced and 733 kWh exported, so 75% was used at home.
-  roi: 'I estimate that the automation raised the yearly Return on Investment (ROI) of the solar panels from about 5% to about 13%. They pay for themselves in about 8 years, instead of 20.',
-  roiNote: 'Estimate based on the energy produced and used at home in 2026 and the current price per kWh, assuming that 30% would be used at home without the automation.',
+  roi: { value: '3x', text: 'Estimated improvement in the ROI of solar panels' },
+  roiNote: 'Estimate for a home that buys a lot of energy from the grid and charges the EV and heats the water at night. The share of solar energy used at home goes from about 25% to about 75%.',
   day: {
-    before: 'The water heater and the EV ran at other times, so most of the solar production was wasted.',
-    after: 'While the water is heating, the EV charges with fewer amps. It also slows down when the oven is on or a cloud passes, and speeds up again afterwards. How much depends on the day.',
-    note: 'Both charts simulate the same day with the rules of my automation, in watts. On a real December morning, seven 15-minute net metering periods in a row closed between 0 and 22 Wh.',
+    before: 'The EV charges at a fixed 5 A. When a cloud passes, it buys energy from the grid, shown above the line. Around lunchtime, it leaves part of the solar peak unused.',
+    after: 'The EV follows the sun. It charges with fewer amps while the water is heating, when the oven is on or when a cloud passes, and speeds up again afterwards.',
+    note: 'Both charts simulate the same day with the rules of my automation, in watts.',
   },
   facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   returns: [
@@ -432,14 +429,14 @@ export const smartHome = {
     { name: 'Easy and fun to use', text: 'One clear interface replaces a separate app for each brand, so everyone at home can use it.' },
     { name: 'Investment in stages', text: 'A test in a virtual machine came first, at no extra cost. Dedicated hardware came only once the idea had proved useful.' },
   ],
-  steps: [
-    { name: 'Prove it works', text: 'I started with Home Assistant in a virtual machine, using UTM on macOS, to test the idea at no extra cost.' },
-    { name: 'Give it a home', text: 'Once it proved useful, I moved everything to a dedicated home server that runs day and night.' },
-    { name: 'Connect everything', text: 'I integrated solar panels, energy meters, the electric vehicle (EV), lights, plugs, appliances, media and electricity market prices.' },
-    { name: 'Design the interface', text: 'I built the dashboards room by room, with custom backgrounds, live figures and charts.' },
-    { name: 'Automate and measure', text: 'I wrote the automations, with AI assistants helping me refine them, and corrected them against real energy data.' },
-    { name: 'Do it again', text: 'I have set up smart homes in two houses, so this is a repeatable process and not a one-off.' },
-  ],
+  phases: [
+    { name: 'Conception & Initiation', items: [['Prove it works', 'Home Assistant in a virtual machine (UTM on macOS), at no extra cost.'], ['Set the goals', 'Lower energy costs and one simple interface.']] },
+    { name: 'Definition & Planning', items: [['Collect the specifications', 'Technical details of each device and how it connects.'], ['Plan the time', 'The order and duration of each integration.']] },
+    { name: 'Launch & Execution', items: [['Give it a home', 'A dedicated server that runs day and night.'], ['Connect everything', 'One component at a time.'], ['Design the interface', 'Dashboards built room by room.']] },
+    { name: 'Performance & Control', items: [['Automate and measure', 'Automations checked against real energy data.'], ['Fine-tune', 'Limits and timings adjusted until everything ran smoothly.']] },
+    { name: 'Project Close', items: [['Prove the result', 'A system tested in a real home.'], ['Do it again', 'The same process in a second house.']] },
+  ] as { name: string; items: [string, string][] }[],
+  brands: [['Home Assistant', 'home-assistant'], ['SolaX', 'solax'], ['Shelly', 'shelly'], ['OMIE', 'omie'], ['Tesla', 'tesla'], ['IKEA', 'ikea']],
   rooms: [
     { name: 'Home', image: '/smart-home/home.jpg', text: 'Live energy figures, weather, solar forecast and a way into every room.' },
     { name: 'Pantry', image: '/smart-home/pantry.jpg', text: 'The energy centre: water heater, net metering and market price.' },
