@@ -10,7 +10,7 @@ const SiteFooter: FC = () => (
         <li><a href="https://github.com/ruimpinho/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="/Rui-Pinho-CV.pdf" download>CV (PDF)</a></li>
       </ul>
-      <p>Aveiro, Portugal. 2027</p>
+      <p>Vale de Cambra, Aveiro, Portugal. 2027</p>
     </div>
   </footer>
 );

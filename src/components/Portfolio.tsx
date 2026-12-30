@@ -67,6 +67,9 @@ const Portfolio: FC = () => {
                 <p>{project.text}{project.note && ` ${project.note}`}</p>
                 <p className="project-links">
                   <a href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}</a>
+                  {project.moreLinks?.filter((link) => !link.url.includes(project.video || ' ')).map((link) => (
+                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                  ))}
                   {project.video && !project.url.includes(project.video) && (
                     <a href={`https://youtu.be/${project.video}`} target="_blank" rel="noopener noreferrer">Watch the video</a>
                   )}
@@ -91,9 +94,10 @@ const Portfolio: FC = () => {
                 <h3>{job.role}</h3>
                 <p className="company"><a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a></p>
                 <ul>{job.bullets.map((bullet) => <li key={bullet}><LinkedBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
-                {job.links && (
+                {(job.media || job.links) && (
                   <p className="project-links">
-                    {job.links.map((link) => <a href={link.url} key={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>)}
+                    {job.media?.map(({ label, url }) => <a href={url} key={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+                    {job.links?.map((link) => <a href={link.url} key={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>)}
                   </p>
                 )}
               </div>

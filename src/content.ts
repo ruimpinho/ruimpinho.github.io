@@ -8,6 +8,7 @@ export const experience = [
     bullets: [
       'Leading the development of EA (Ecossistema de Aprendizagem), an e-learning initiative designed to transform digital education in Portugal.',
     ],
+    media: [{ label: 'EA platform', image: '/ea-project-preview.png', url: 'https://ea.eduqa.pt/' }],
     inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
   },
   {
@@ -38,8 +39,14 @@ export const experience = [
       'Prepared medical certification documentation (ISO 13485 and ISO 9001).',
       'Managed marketing strategy, email campaigns, SEO, video editing (Final Cut Pro X) and blog writing.',
     ],
+    media: [
+      { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: 'https://youtu.be/b-PXUVOqjZY' },
+      { label: 'ROSE at RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
+      { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: 'http://www.physiosensing.net/' },
+      { label: 'LEAVES', image: '/leaves-project.jpg', url: 'https://www.aal-europe.eu/projects/leaves/' },
+      { label: 'BodyCare', image: '/bodycare-project.jpg', url: 'https://sensingfuture.com/en/innovation/' },
+    ],
     links: [
-      { name: 'PhysioSensing', url: 'http://www.physiosensing.net/' },
       { name: 'Horizon Europe', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en' },
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
       { name: 'Sensing Future videos', url: 'https://www.youtube.com/c/SensingfuturePtCoimbra/videos' },
@@ -51,7 +58,7 @@ export const experience = [
       'Developed and extensively tested an innovative medical device for my Master\'s thesis: soft contact lenses with improved oxygen capacity.',
       'Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.',
     ],
-    links: [{ name: 'Read the thesis', url: 'https://estudogeral.uc.pt/handle/10316/36257' }],
+    media: [{ label: 'Master\'s thesis', image: '/masters-thesis.jpg', url: 'https://estudogeral.uc.pt/handle/10316/36257' }],
   },
 ];
 
@@ -106,6 +113,7 @@ interface Project {
   note?: string;
   linkLabel: string;
   url: string;
+  moreLinks?: { label: string; url: string }[];
   video?: string;
   image?: string;
   imageMode?: 'cover' | 'contain';
@@ -117,6 +125,7 @@ export const projects: Project[] = [
   {
     name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png',
     text: 'Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.',
+    note: 'Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/',
   },
   {
@@ -126,11 +135,17 @@ export const projects: Project[] = [
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
   },
   {
+    name: 'BodyCare', year: '2021 - 2022', image: '/bodycare-project.jpg',
+    text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
+    note: 'Funded by SmartX, the European Smart Textiles Accelerator.',
+    linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
+  },
+  {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
     name: 'LEAVES', year: '2020 - 2023', image: '/leaves-project.jpg',
-    text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I built the project website.',
-    note: 'European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
-    linkLabel: 'About LEAVES', url: 'https://www.era-learn.eu/network-information/networks/aal-2/sustainable-smart-solutions-for-ageing-well/optimizing-the-mental-health-and-resilience-of-older-adults-that-have-lost-their-spouse-via-blended-online-therapy',
+    text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
+    note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
+    linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
   },
   {
     name: 'PhysioSensing', year: '2017 - 2021', video: 'mAHisGCOYgw',
@@ -140,9 +155,13 @@ export const projects: Project[] = [
   {
     caseStudy: true,
     name: 'ROSE', year: '2017 - 2020', video: 'b-PXUVOqjZY',
-    text: 'Robotic system for remote ultrasound exams over the internet. I managed the project and co-developed its software.',
+    text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
+    moreLinks: [
+      { label: 'Video', url: 'https://youtu.be/b-PXUVOqjZY' },
+      { label: 'RSNA photos', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
+    ],
   },
   {
     name: 'ABB Ball Dealer', year: '2013 - 2014', video: 'tyQr7PQp8zw',
