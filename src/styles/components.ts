@@ -96,9 +96,18 @@ export const HeroSection = styled.section`
     }
 
     @media (max-width: 480px) {
-      width: 180px;
-      height: 180px;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1.25rem;
     }
+  }
+
+  /* On a phone, the buttons fit on the first screen. */
+  @media (max-width: 480px) {
+    padding: 0 0 1.5rem;
+    h1 { margin-bottom: 0.75rem; }
+    h2 { margin-bottom: 0.75rem; }
+    p { margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.6; }
   }
 `;
 
@@ -1354,8 +1363,9 @@ export const CaseStudy = styled.article`
   .stat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0 0 1.5rem; font-size: 1.25rem; }
   .stat strong { color: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; font-size: clamp(3.2rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 
-  .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; margin-top: 2rem; }
-  .brands li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+  .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin-top: 1rem; }
+  .brands-title { margin: 2.5rem 0 0; text-align: center; }
+  .brands a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; color: ${props => props.theme.colors.text}; font-weight: 600; }
   .brands img { padding: 3px; border-radius: 7px; background: #fff; object-fit: contain; }
 
   .project-logo { display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: 16px; background: #fff; }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
 import ExperienceBullet from './ExperienceBullet';
 import SiteLink from './SiteLink';
-import { Arrow, Icon, icons } from './Icon';
+import { Arrow } from './Icon';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Stats from './Stats';
@@ -19,9 +19,8 @@ const Home: FC = () => (
       <h2>Senior IT Project Manager</h2>
       <p>{summary}</p>
       <Actions>
-        <a className="primary" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
-        <a className="quiet" href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
-        <Link className="quiet" to="/contact">Contact</Link>
+        <Link className="primary" to="/projects">Main projects</Link>
+        <a className="quiet" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
       </Actions>
     </HeroSection>
     <Stats />
@@ -82,9 +81,6 @@ const Home: FC = () => (
           </div>
         </TimelineItem>
       ))}
-      <Actions>
-        <Link className="primary" to="/projects">Find more about the projects I was involved in<Arrow /></Link>
-      </Actions>
     </TimelineSection>
 
     <TimelineSection id="scrum">

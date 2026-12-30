@@ -346,11 +346,11 @@ export const projects: Project[] = [
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
     phases: [
-      { name: 'Conception & Initiation', items: [['The need', 'Contact center services in the cloud, with calls that cannot suffer delays.'], ['The consortium', 'The company and Instituto de Telecomunicações.']] },
-      { name: 'Definition & Planning', items: [['Requirements', 'Service levels with clear limits for latency and jitter.'], ['Work packages', 'Tasks and deliverables shared by the two partners.']] },
-      { name: 'Launch & Execution', items: [['One way to manage it all', 'Local resources and remote data centers in the same solution.'], ['Distributed teams', 'IT teams in several time zones, working with the researchers.']] },
-      { name: 'Performance & Control', items: [['Service levels', 'Availability, capacity and latency as the measures that matter.'], ['Partners aligned', 'Regular communication between the company and the institute.']] },
-      { name: 'Project Close', items: [['Completed in 2023', 'Two and a half years of research and development.'], ['The outcome', 'Knowledge to improve the current product and prepare a new one.']] },
+      { name: 'Conception & Initiation', items: [['Before I joined', 'The project began before I joined the team.']] },
+      { name: 'Definition & Planning', items: [['Before I joined', 'I came in during the next phase.']] },
+      { name: 'Launch & Execution', items: [['I joined here', 'As IT project manager, with the work already under way.'], ['Distributed teams', 'I coordinated IT teams across several time zones.']] },
+      { name: 'Performance & Control', items: [['Two partners', 'I managed the project between the company and Instituto de Telecomunicações.'], ['Service levels', 'Clear limits for latency and jitter.']] },
+      { name: 'Project Close', items: [['Completed in 2023', 'Two and a half years of research and development.'], ['The aim', 'Improve an existing product and prepare a new one.']] },
     ],
     details: {
       facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Period', '2021 - 2023'], ['Budget', '€950k'], ['Partner', 'Instituto de Telecomunicações'], ['Funding', 'COMPETE 2020'], ['Approach', 'Waterfall']],
@@ -368,6 +368,7 @@ export const projects: Project[] = [
     details: {
       facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator']],
       did: [
+        'Took part in defining the scope.',
         'Wrote the funding proposal.',
         'Managed the project.',
         'Coordinated its stakeholders.',
@@ -382,11 +383,11 @@ export const projects: Project[] = [
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
     phases: [
-      { name: 'Conception & Initiation', items: [['The need', 'Older adults who cannot process the loss of their spouse.'], ['The consortium', 'Nine partners from three countries.']] },
+      { name: 'Conception & Initiation', items: [['The scope', 'I took part in defining it.'], ['The need', 'Older adults who cannot process the loss of their spouse.'], ['The consortium', 'Nine partners from three countries.']] },
       { name: 'Definition & Planning', items: [['Work packages', 'I wrote the ones for our part of the project.'], ['Service model', 'Designed with older adults and care professionals.']] },
       { name: 'Launch & Execution', items: [['The website', 'I built the full website of the project.'], ['The service', 'An online grief programme, guided by a virtual agent.']] },
-      { name: 'Performance & Control', items: [['Everyone aligned', 'I handled our communication with partners and final users.'], ['Progress', 'Plenary meetings and deliverables for the consortium.']] },
-      { name: 'Project Close', items: [['Trials', 'Prepared for the Netherlands, Switzerland and Portugal.'], ['Route to market', 'A plan for each country.']] },
+      { name: 'Performance & Control', items: [['Everyone aligned', 'I handled our communication with partners and final users.']] },
+      { name: 'Project Close', items: [['Trials', 'Planned in the Netherlands, Switzerland and Portugal.'], ['Route to market', 'Different for each country.']] },
     ],
     details: {
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2020 - 2023'], ['Budget', '€2.5M'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Funding', 'AAL Programme']],
@@ -409,10 +410,10 @@ export const projects: Project[] = [
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
     photos: rsnaPhotos, logo: '/rose-logo.png',
     phases: [
-      { name: 'Conception & Initiation', items: [['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
-      { name: 'Definition & Planning', items: [['Work packages', 'Tasks, deliverables and dates for each partner.'], ['Budget', '€1M over the project, co-funded by the EU.']] },
+      { name: 'Conception & Initiation', items: [['The scope', 'I took part in defining it.'], ['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
+      { name: 'Definition & Planning', items: [['Budget', '€1M over the project, co-funded by the EU.'], ['Approach', 'Waterfall, one phase after another.']] },
       { name: 'Launch & Execution', items: [['Two stations', 'The doctor moves a probe, and a robot arm repeats the movement on the patient.'], ['The software', 'Web interface, backend and live video.']] },
-      { name: 'Performance & Control', items: [['Partners aligned', 'Regular communication with the partners and the final users.'], ['Patient safety', 'Force limited by the hardware, and felt by the doctor.']] },
+      { name: 'Performance & Control', items: [['Four partners', 'I managed the project across all of them.'], ['Patient safety', 'Force limited by the hardware, and felt by the doctor.']] },
       { name: 'Project Close', items: [['Working MVP', 'A complete remote exam, from one station to the other.'], ['RSNA 2019', 'Exhibited in Chicago, at the largest radiology congress.']] },
     ],
     details: {
@@ -490,7 +491,7 @@ export const smartHome = {
   roiNote: 'Estimate for a home that buys a lot of energy from the grid and charges the EV and heats the water at night. The share of solar energy used at home goes from about 25% to about 75%.',
   day: {
     before: 'The EV charges at a fixed 5 A and the water heater starts at 10:00, whatever the sun does. Everything above the line is bought from the grid.',
-    after: 'The water heater works when the sun allows it, and the EV takes what is left. It charges with fewer amps when a cloud passes or the oven is on, and speeds up again afterwards.',
+    after: 'The water heater works when the sun allows it, and the EV takes what is left. It charges with fewer amps when a cloud passes, pauses while the oven is on, and speeds up again afterwards.',
     note: 'A simulation of the same day with the rules of my automation, in watts. The water needs the same energy in both cases, about 2 kWh.',
   },
   facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
@@ -501,13 +502,21 @@ export const smartHome = {
     { name: 'Investment in stages', text: 'A test in a virtual machine came first, at no extra cost. Dedicated hardware came only once the idea had proved useful.' },
   ],
   phases: [
-    { name: 'Conception & Initiation', items: [['Prove it works', 'Home Assistant in a virtual machine (UTM on macOS), at no extra cost.'], ['Set the goals', 'Lower energy costs and one simple interface.']] },
+    { name: 'Conception & Initiation', items: [['Prove it works', 'Home Assistant in a virtual machine (UTM on macOS), at no extra cost.'], ['Define the scope', 'Lower energy costs and one simple interface.']] },
     { name: 'Definition & Planning', items: [['Collect the specifications', 'Technical details of each device and how it connects.'], ['Plan the time', 'The order and duration of each integration.']] },
     { name: 'Launch & Execution', items: [['Give it a home', 'A dedicated server that runs day and night.'], ['Connect everything', 'One component at a time.'], ['Design the interface', 'Dashboards built room by room.']] },
     { name: 'Performance & Control', items: [['Automate and measure', 'Automations checked against real energy data.'], ['Fine-tune', 'Limits and timings adjusted until everything ran smoothly.']] },
     { name: 'Project Close', items: [['Prove the result', 'A system tested in a real home.'], ['Do it again', 'The same process in a second house.']] },
   ] as Phase[],
-  brands: [['Home Assistant', 'home-assistant'], ['SolaX', 'solax'], ['Shelly', 'shelly'], ['OMIE', 'omie'], ['Tesla', 'tesla'], ['IKEA', 'ikea']],
+  // Name, logo and the public page of the integration.
+  brands: [
+    ['Home Assistant', 'home-assistant', 'https://www.home-assistant.io/'],
+    ['SolaX Inverter Modbus', 'solax', 'https://homeassistant-solax-modbus.readthedocs.io/'],
+    ['Shelly', 'shelly', 'https://www.home-assistant.io/integrations/shelly/'],
+    ['OMIE', 'omie', 'https://github.com/luuuis/hass_omie'],
+    ['Tesla Fleet', 'tesla', 'https://www.home-assistant.io/integrations/tesla_fleet/'],
+    ['IKEA TRÅDFRI', 'ikea', 'https://www.home-assistant.io/integrations/tradfri/'],
+  ],
   rooms: [
     { name: 'Home', image: '/smart-home/home.jpg', text: 'Live energy figures, weather, solar forecast and a way into every room.' },
     { name: 'Pantry', image: '/smart-home/pantry.jpg', text: 'The energy centre: water heater, net metering and market price.' },

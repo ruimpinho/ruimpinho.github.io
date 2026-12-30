@@ -49,7 +49,7 @@ const ProjectPage: FC = () => {
               </div>
             </div>
           </div>
-          {project.phases && <section><h2>Steps I followed</h2><Phases phases={project.phases} /></section>}
+          {project.phases && <section><h2>Project phases</h2><Phases phases={project.phases} /></section>}
           {project.videoGroups && <VideoWall groups={project.videoGroups} />}
           {project.tour && (
             <section className={`tour ${project.tour.image ? '' : 'wide'}`}>

@@ -1,6 +1,7 @@
 import React, { FC, useRef, useState } from 'react';
 import DayChart from './DayChart';
 import Flow from './Flow';
+import { Arrow } from './Icon';
 import Phases from './Phases';
 import { smartHome } from '../content';
 
@@ -31,10 +32,15 @@ const SmartHome: FC = () => {
       </section>
 
       <section>
-        <h2>Steps I followed</h2>
+        <h2>Project phases</h2>
         <Phases phases={phases} />
-        <ul className="brands" aria-label="Integrated technologies">
-          {brands.map(([name, logo]) => <li key={name}><img src={`/integrations/${logo}.png`} alt="" width="28" height="28" loading="lazy" />{name}</li>)}
+        <h3 className="brands-title">Integrations I use</h3>
+        <ul className="brands">
+          {brands.map(([name, logo, url]) => (
+            <li key={name}>
+              <a href={url} target="_blank" rel="noopener noreferrer"><img src={`/integrations/${logo}.png`} alt="" width="28" height="28" loading="lazy" />{name}<Arrow /></a>
+            </li>
+          ))}
         </ul>
       </section>
 

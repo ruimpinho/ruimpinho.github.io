@@ -17,7 +17,7 @@ const About: FC = () => {
     <PageContainer>
       <h1 className="visually-hidden">Skills, tools and education</h1>
       <AboutMe id="me">
-        <h2>Who I am</h2>
+        <h2>Who am I?</h2>
         <div>
           <div>{aboutMe.map((text) => <p key={text}>{text}</p>)}</div>
           <img src="/rui-santorini.jpg" alt="Rui sitting on a terrace in Santorini, next to a Greek flag, looking at the sea" width="758" height="1265" />
