@@ -57,9 +57,9 @@ const About: FC = () => (
             <iframe src={`https://www.youtube.com/embed/${p.video}`} title={p.name} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
           ) : null}
           <div className="project-info">
-            <h4>{p.name}{p.year && <small className="project-year">{p.year}</small>}</h4>
+            <h4>{p.name}<small className="project-year">{p.year}</small></h4>
             <p>{p.text}</p>
-            {p.details && <ul className="project-details">{p.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
+            {p.note && <p className="project-note">{p.note}</p>}
             <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
           </div>
         </ProjectCard>

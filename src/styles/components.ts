@@ -206,20 +206,19 @@ export const ProjectCard = styled.div`
       font-weight: 500;
     }
 
-    .project-details {
-      margin: 0.75rem 0 0;
-      padding-left: 1.1rem;
-      color: ${props => props.theme.colors.textSecondary};
-      font-size: 0.875rem;
-
-      li + li {
-        margin-top: 0.3rem;
-      }
-    }
-
     p {
       font-size: 0.95rem;
       margin: 0;
+    }
+
+    .project-note {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    > a {
+      display: inline-block;
+      margin-top: 0.9rem;
     }
   }
 `;

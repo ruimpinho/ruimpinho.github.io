@@ -64,7 +64,7 @@ const Portfolio: FC = () => {
               />
               <div>
                 <h3>{project.name}</h3>
-                <p>{project.text}{project.funding && ` ${project.funding}`}</p>
+                <p>{project.text}{project.note && ` ${project.note}`}</p>
                 <p className="project-links">
                   <a href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}</a>
                   {project.video && !project.url.includes(project.video) && (
@@ -72,7 +72,7 @@ const Portfolio: FC = () => {
                   )}
                 </p>
               </div>
-              {project.year && <span className="meta">{project.year}</span>}
+              <span className="meta">{project.year}</span>
             </li>
           ))}
         </ul>
