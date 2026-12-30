@@ -1,7 +1,5 @@
 import React, { FC } from 'react';
 import { PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
-import Roadmap from './Roadmap';
-import Scrum from './Scrum';
 import Tools from './Tools';
 import { skills, languages, certifications, strengths } from '../content';
 
@@ -42,17 +40,6 @@ const About: FC = () => {
           {strengths.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
         </StrengthsGrid>
       </TimelineSection>
-
-      <TimelineSection id="scrum">
-        <h2>Agile &amp; Scrum</h2>
-        <Scrum />
-      </TimelineSection>
-
-      <TimelineSection id="roadmap">
-        <h2>Career roadmap</h2>
-        <Roadmap />
-      </TimelineSection>
-
 
       <TimelineSection id="education" className="compact">
         <h2>Education</h2>

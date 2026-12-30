@@ -14,7 +14,7 @@ const SWAY = { angle: 32, period: 40000 };
 // Places Rui works with or can work with remotely.
 const PLACES: [string, number, number][] = [
   ['New York', -74, 40.7], ['Florida', -81.5, 28.1], ['Texas', -97.7, 30.3], ['California', -119.4, 36.5], ['Seattle', -122.3, 47.6],
-  ['Colombia', -74.1, 4.7], ['Brazil', -46.6, -23.6], ['Morocco', -7.6, 33.6], ['Spain', -3.7, 40.4], ['France', 2.4, 48.9], ['Italy', 12.5, 41.9],
+  ['Colombia', -74.1, 4.7], ['Brazil', -46.6, -23.6], ['Morocco', -7.6, 33.6], ['Angola', 13.2, -8.8], ['Spain', -3.7, 40.4], ['France', 2.4, 48.9], ['Italy', 12.5, 41.9],
   ['Ireland', -6.3, 53.3], ['United Kingdom', -0.1, 51.5],
   ['Netherlands', 4.9, 52.4], ['Germany', 13.4, 52.5], ['Switzerland', 8.5, 47.4], ['Finland', 24.9, 60.2], ['United Arab Emirates', 55.3, 25.2], ['India', 77.6, 13],
 ];

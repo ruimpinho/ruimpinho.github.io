@@ -3,33 +3,25 @@ import Flow from './Flow';
 import { smartHome } from '../content';
 import { summerDay } from '../utils/summerDay';
 
-const { facts, steps, rooms, together, months, cameras } = smartHome;
-const MAX = 400;
-const height = (kwh: number) => (kwh / MAX) * 200;
+const { facts, steps, rooms, together, cameras } = smartHome;
 
-// Solar energy per month, split between what stayed at home and what went to the grid.
-const SolarChart: FC = () => (
+// Solar energy left over on the same simulated day, with nothing to use it and with the automation, in kWh.
+const kWh = (watts: number[]) => watts.reduce((sum, value) => sum + Math.max(value, 0), 0) / 4000;
+const before = kWh(summerDay.map(({ solar, home, oven }) => solar - home - oven));
+const now = kWh(summerDay.map(({ solar, home, oven, heater, car }) => solar - home - oven - heater - car));
+const saved = Math.floor((1 - now / before) * 100);
+
+const SurplusChart: FC = () => (
   <figure className="chart">
-    <figcaption>
-      <strong>Solar energy in 2026, kWh per month</strong>
-      <span className="used">Used at home</span><span className="sent">Sent to the grid</span>
-    </figcaption>
-    <svg viewBox="0 0 640 250" role="img" aria-label="Monthly solar energy in 2026. About three quarters of it was used at home.">
-      {[0, 100, 200, 300, 400].map((tick) => (
-        <g key={tick}><line x1="38" x2="640" y1={215 - height(tick)} y2={215 - height(tick)} /><text x="30" y={219 - height(tick)} textAnchor="end">{tick}</text></g>
+    <figcaption><strong>Wasted solar surplus on that day, before and after (simulated example)</strong></figcaption>
+    <dl className="compare">
+      {[['Before', 'Nobody home, no automation', before], ['After', 'Water heater and car follow the sun', now]].map(([label, text, value]) => (
+        <div key={label} className={label === 'After' ? 'now' : ''}>
+          <dt>{label}: {text}</dt><dd>{(value as number).toFixed(1)} kWh</dd>
+          <i style={{ width: `${((value as number) / before) * 100}%` }} aria-hidden="true" />
+        </div>
       ))}
-      {months.map(([name, solar, sent], i) => {
-        const x = 50 + i * 49;
-        return (
-          <g key={name}>
-            <title>{`${name}: ${solar} kWh produced, ${solar - sent} used at home, ${sent} sent to the grid`}</title>
-            <rect className="used" x={x} y={215 - height(solar - sent)} width="32" height={height(solar - sent)} />
-            <rect className="sent" x={x} y={213 - height(solar)} width="32" height={height(sent)} />
-            <text x={x + 16} y="238" textAnchor="middle">{name}</text>
-          </g>
-        );
-      })}
-    </svg>
+    </dl>
   </figure>
 );
 
@@ -77,17 +69,6 @@ const SummerChart: FC = () => (
     </svg>
     <p className="note">Hot water is ready by 11:30. At lunchtime the oven needs the solar power, so the car pauses instead of drawing from the grid. When a cloud passes, the car charges with fewer amps, and it speeds up again when the sun comes back.</p>
     <p className="note">This day is simulated with the rules of my automation. On a real December morning, seven 15-minute net metering periods in a row closed between 0 and 22 Wh.</p>
-    <details>
-      <summary>Show the figures</summary>
-      <div className="figures">
-        <table>
-          <thead><tr>{['Time', 'Solar', 'Car', 'Water heater', 'Oven', 'Rest of the home'].map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
-          <tbody>{summerDay.filter((_, i) => i % 2 === 0).map(({ time, solar, car, amps, heater, oven, home }) => (
-            <tr key={time}><th scope="row">{time}</th><td>{solar} W</td><td>{car} W ({amps} A)</td><td>{heater} W</td><td>{oven} W</td><td>{home} W</td></tr>
-          ))}</tbody>
-        </table>
-      </div>
-    </details>
   </figure>
 );
 
@@ -106,7 +87,7 @@ const SmartHome: FC = () => {
     <>
       <figure className="flow"><Flow /></figure>
       {shot(rooms[0])}
-      <ul className="numbers-row">{facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</ul>
+      <ul className="numbers-row">{[...facts, [`${saved}%`, 'less solar surplus wasted, in a simulated summer day']].map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</ul>
 
       <section>
         <h2>From A to Z, on my own</h2>
@@ -115,7 +96,7 @@ const SmartHome: FC = () => {
 
       <section>
         <h2>An interface for every room</h2>
-        <p className="lead">I designed the dashboards myself. Each room has its own illustrated background and only the controls it needs. Select a screen to enlarge it.</p>
+        <p className="lead">I designed the dashboards myself. Each area has its own illustrated background and only the controls it needs. Select a screen to enlarge it.</p>
         <div className="shots-grid">{rooms.slice(1).map(shot)}</div>
         <p className="note">Security, people and location details are blurred or left out on purpose.</p>
       </section>
@@ -126,7 +107,7 @@ const SmartHome: FC = () => {
         <ul className="split">{together.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
         <h3>Energy as an example</h3>
         <SummerChart />
-        <SolarChart />
+        <SurplusChart />
       </section>
 
       <section>

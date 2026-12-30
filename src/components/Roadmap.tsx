@@ -19,7 +19,7 @@ const span = (years: string) => {
 
 const groups = [
   { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.short || job.company, years: job.years, id: slug(job.company) })) },
-  { label: 'Delivery', path: '/about', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
+  { label: 'Delivery', path: '/', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
   { label: 'Projects', path: '/projects', items: projects.map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
 ];
 const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);

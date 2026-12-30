@@ -1,8 +1,9 @@
 import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageContainer, ProjectsGrid, ProjectCard, Chips } from '../styles/components';
+import { PageContainer, TimelineSection, ProjectsGrid, ProjectCard, Chips } from '../styles/components';
 import { Arrow } from './Icon';
 import Flow from './Flow';
+import PetProjects from './PetProjects';
 import Video from './Video';
 import { withTransition } from '../utils/motion';
 import { projects, slug } from '../content';
@@ -31,9 +32,9 @@ const Projects: FC = () => {
         {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
           <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram ? 'wide' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
             {p.image ? (
-              <a className={`project-preview ${p.imageMode || ''}`} href={p.url} target="_blank" rel="noopener noreferrer">
+              <div className={`project-preview ${p.imageMode || ''}`}>
                 <img src={p.image} alt={`${p.name} preview`} />
-              </a>
+              </div>
             ) : p.video ? (
               <Video id={p.video} title={p.name} />
             ) : p.diagram ? (
@@ -52,6 +53,10 @@ const Projects: FC = () => {
           </ProjectCard>
         ))}
       </ProjectsGrid>
+      <TimelineSection id="pet-projects">
+        <h2>Small pet projects</h2>
+        <PetProjects />
+      </TimelineSection>
     </PageContainer>
   );
 };
