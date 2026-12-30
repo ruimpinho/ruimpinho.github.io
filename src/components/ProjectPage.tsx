@@ -42,6 +42,16 @@ const ProjectPage: FC = () => {
               </div>
             </div>
           </div>
+          {project.tour && (
+            <section className="tour">
+              <div>
+                <h2>{project.tour.title}</h2>
+                <p className="lead">{project.tour.text}</p>
+                <ul>{project.tour.points.map(([name, text]) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
+              </div>
+              <a href={project.tour.image} target="_blank" rel="noopener noreferrer" title="Open the full image"><img src={project.tour.image} alt={project.tour.alt} loading="lazy" /></a>
+            </section>
+          )}
         </>
       )}
 

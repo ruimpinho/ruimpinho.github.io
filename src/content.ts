@@ -30,7 +30,7 @@ export const experience = [
       'Reporting to the sales team, the software architecture team and the company\'s management.',
     ],
     media: [
-      { label: 'Ecossistema de Aprendizagem', image: '/ea-project-preview.jpg', url: 'https://ea.eduqa.pt/' },
+      { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: 'https://ea.eduqa.pt/' },
       { label: 'Recursos Educativos Digitais', image: '/red-resources.jpg', url: 'https://lms.gired.pt/' },
     ],
     inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
@@ -38,27 +38,31 @@ export const experience = [
   {
     years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
     bullets: [
-      'Led 40+ end-to-end e-invoicing and tax compliance projects, managing scope, timelines, budget and risks across clients, internal teams and external partners.',
-      'Managed the project lifecycle from kick-off to closure, focusing on quality, predictability and customer satisfaction.',
+      'Represented Sovos in front of its clients, in an extremely client-facing role built on trust, clear communication and customer satisfaction.',
+      'Managed a portfolio of clients with many subprojects active at the same time, setting priorities across clients, internal teams and external partners.',
+      'Led 40+ end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.',
       'Delivered ERP integrations and ensured compliance with local and international regulatory requirements.',
       'Mentored junior PMs and drove continuous process improvement initiatives.',
     ],
     // Logos are drawn as single-colour masks, so only their shape matters.
+    // By sector, and by size within each one.
     clients: [
-      { name: 'Galp', logo: 'galp.png', width: 52, height: 24 },
       { name: 'Volkswagen Group', logo: 'volkswagen.svg', width: 28, height: 28 },
+      { name: 'Stellantis', logo: 'stellantis.svg', width: 95, height: 20 },
       { name: 'BMW Group', logo: 'bmw.svg', width: 30, height: 30 },
+      { name: 'Adient', logo: 'adient.png', width: 70, height: 28 },
+      { name: 'TMG Group', logo: 'tmg.png', width: 52, height: 24 },
       { name: 'Santander', logo: 'santander.png', width: 97, height: 17 },
       { name: 'Millennium bcp', logo: 'millennium.png', width: 95, height: 22 },
+      { name: 'Jerónimo Martins', logo: 'jeronimomartins.svg', width: 85, height: 30 },
+      { name: 'Sonae', logo: 'sonae.png', width: 72, height: 20 },
+      { name: 'Galp', logo: 'galp.png', width: 52, height: 24 },
       { name: 'PRIO', logo: 'prio.png', width: 57, height: 20 },
-      { name: 'Sonae Financial Services' },
       { name: 'Amer Sports', logo: 'amersports.svg', width: 113, height: 13 },
       { name: 'eSPap', logo: 'espap.png', width: 69, height: 20 },
       { name: 'TMP - Transportes Metropolitanos do Porto', logo: 'tmp.svg', width: 63, height: 18 },
-      { name: 'TMG Group', logo: 'tmg.png', width: 52, height: 24 },
-      { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
       { name: 'Lusomorango', logo: 'lusomorango.png', width: 98, height: 16 },
-      { name: 'Outro Chão' },
+      { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
     ],
   },
   {
@@ -66,11 +70,15 @@ export const experience = [
     bullets: [
       'Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).',
       'Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.',
-      'Scrum Master of the DevOps team in a global, fully remote SaaS company, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.',
-      'Led internal development initiatives and external collaborations with significant business and productivity impact.',
+      'Scrum Master of the DevOps team and of the architecture sprints in a global, fully remote SaaS company, with daily stand-ups, sprint reviews, retrospectives and Agile Poker to prioritise tickets.',
+      'Lead PM of a release automation project: fewer manual steps and team dependencies, automated QA tests, and deployments connected to GitHub and Jira. Customer clusters on several clouds moved to the new stable and latest releases.',
+      'Managed an operational cost reduction project, with databases and pods that scale up or down to what each client needs.',
+      'Coordinated external development with outsourcing partners and wrote requests for proposals (RFPs).',
+      'Wrote product requirements (PRDs), development notes and other PMO documents, and helped the whole company adopt one simple Confluence structure of initiatives, epics and stories.',
+      'Presented team performance to the leadership every quarter, compared with previous quarters and with other teams.',
     ],
     inlineLinks: [{ label: 'TWIN', url: 'https://www.it.pt/Projects/Index/4750' }],
-    tags: ['Kubernetes', 'AWS', 'Microsoft Azure', 'Grafana', 'GitHub', 'Jira', 'Confluence'],
+    tags: ['Node.js', 'Docker', 'Kubernetes', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
   },
   {
     years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
@@ -94,7 +102,7 @@ export const experience = [
       { name: 'Company video, with the team', url: 'https://sensingfuture.com/uploads/sensing-future-showcase-full-opt.mp4' },
       { name: 'Horizon Europe', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en' },
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
-      { name: 'YouTube playlists', url: 'https://www.youtube.com/@sensingfuture/playlists' },
+      { name: 'Videos I made', url: 'https://www.youtube.com/@sensingfuture/playlists' },
     ],
   },
   {
@@ -193,12 +201,13 @@ interface Project {
   diagram?: boolean;
   title?: string;
   details: { facts: [string, string][]; did: string[]; result?: string };
+  tour?: { title: string; text: string; image: string; alt: string; points: [string, string][] };
 }
 
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/ea-project-preview.jpg',
+    name: 'Ecossistema de Aprendizagem', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/ea-resources.jpg',
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
@@ -207,9 +216,26 @@ export const projects: Project[] = [
       did: [
         'Manage the project alongside RED, its sister project with the interactive resources.',
         'Work directly with the technical team and implement changes on the website myself, so that it meets the public specification.',
+        'Implement the taxonomies that classify the resources, so that people can find them.',
+        'Add content, replace images and keep the data on the website up to date.',
+        'Coordinate the stakeholders behind the resources, until each one is on the platform.',
+        'Work with usability and accessibility test reports, and with load tests.',
         'Report to the sales team, the software architecture team and the company\'s management.',
       ],
       result: 'The platform is online and open to the public.',
+    },
+    tour: {
+      title: 'Inside the platform',
+      text: 'The home page after signing in, from top to bottom, and what the public specification asks for.',
+      image: '/ea-home-full.jpg', alt: 'Home page of Ecossistema de Aprendizagem after signing in, with resources for each school level',
+      points: [
+        ['One place for every school level', 'Students, teachers and families sign in to the same platform, from primary to secondary education.'],
+        ['Resources that are easy to find', 'Classified by subject, school year, topic and national curriculum, with search and filters.'],
+        ['Open standards', 'SCORM, xAPI, cmi5 and LTI, so that content from different providers works together.'],
+        ['Accessible by design', 'Usability and accessibility at the level of the Portuguese Silver Seal, tested with real users.'],
+        ['Learning that adapts', 'Adaptive learning and AI adjust the activities to the level of each student.'],
+        ['Ready for growth', 'Regular performance tests check response times as more people join.'],
+      ],
     },
   },
   {
