@@ -19,22 +19,20 @@ const ExperienceBullet: FC<{ text: string; links?: { label: string; url: string 
 };
 
 const Home: FC = () => (
-  <PageContainer className="home">
+  <PageContainer>
     <HeroSection>
       <img src={ruipic} alt="Rui Pinho" />
-      <div>
-        <h1>Rui Pinho</h1>
-        <h2>Senior IT Project Manager</h2>
-        <p>{summary}</p>
-        <Actions>
-          <a className="primary" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
-          <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <Link to="/contact">Contact</Link>
-        </Actions>
-      </div>
+      <h1>Rui Pinho</h1>
+      <h2>Senior IT Project Manager</h2>
+      <p>{summary}</p>
+      <Actions>
+        <a className="primary" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
+        <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <Link to="/contact">Contact</Link>
+      </Actions>
     </HeroSection>
 
-    <TimelineSection className="lead">
+    <TimelineSection>
       <h2>Experience</h2>
       {experience.map((job) => (
         <TimelineItem key={job.company}>
