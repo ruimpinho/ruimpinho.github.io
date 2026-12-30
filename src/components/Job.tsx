@@ -62,7 +62,7 @@ const Job: FC = () => {
         )}
       </div>
       </TimelineItem>
-      <Link className="next" to={`/experience/${slug(next.company)}`}><small>{next.years}</small>{next.role}, {next.short || next.company}<Arrow /></Link>
+      <Link className="next" to={`/experience/${slug(next.company)}`}><small>{next.years}</small>{next.role}, {next.company}<Arrow /></Link>
     </PageContainer>
   );
 };

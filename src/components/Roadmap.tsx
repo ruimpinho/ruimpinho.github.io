@@ -4,7 +4,7 @@ import { RoadmapChart } from '../styles/components';
 import useGoTo from '../utils/useGoTo';
 import { experience, methods, projects, slug } from '../content';
 
-const FIRST = 2013;
+const FIRST = 2017;
 const LAST = 2027;
 const position = (year: number) => ((year - FIRST) / (LAST - FIRST)) * 100;
 
@@ -19,9 +19,9 @@ const span = (years: string) => {
 };
 
 const groups = [
-  { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.short || job.company, years: job.years, id: slug(job.company) })) },
+  { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.company, years: job.years, id: slug(job.company) })) },
   { label: 'Delivery', path: '/', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
-  { label: 'Projects', path: '/projects', items: projects.map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
+  { label: 'Projects', path: '/projects', items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST).map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
 ];
 const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);
 
@@ -29,7 +29,7 @@ const Roadmap: FC = () => {
   const goTo = useGoTo();
 
   return (
-    <RoadmapChart>
+    <RoadmapChart style={{ '--years': LAST - FIRST } as React.CSSProperties}>
       <div className="axis" aria-hidden="true">
         {ticks.map((year) => <span key={year} style={{ left: `${position(year)}%` }}>{year}</span>)}
       </div>

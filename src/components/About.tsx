@@ -1,7 +1,9 @@
 import React, { FC } from 'react';
-import { AboutMe, PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
+import { Link } from 'react-router-dom';
+import { AboutMe, NextPage, PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
+import { Arrow } from './Icon';
 import Tools from './Tools';
-import { aboutMe, skills, languages, certifications, strengths } from '../content';
+import { aboutMe, education, skills, languages, certifications, strengths } from '../content';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
   <Bar level={level}>
@@ -51,20 +53,30 @@ const About: FC = () => {
 
       <TimelineSection id="education" className="compact">
         <h2>Education</h2>
-        <TimelineItem>
-          <div className="job-meta">
-            <div className="year">2010 - 2015</div>
-            <a href="https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/" target="_blank" rel="noopener noreferrer">
-              <img src="/company-university-coimbra.png" alt="University of Coimbra" />
-            </a>
-          </div>
-          <div className="content">
-            <h3>MSc in Biomedical Engineering</h3>
-            <a href="https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/" target="_blank" rel="noopener noreferrer">University of Coimbra</a>
-            <p>Specialization in Biomedical Instrumentation and Biomaterials.</p>
-          </div>
-        </TimelineItem>
+        {education.map(({ years, title, place, url, logo, text, bullets, media }) => (
+          <TimelineItem key={title}>
+            <div className="job-meta">
+              <div className="year">{years}</div>
+              <a href={url} target="_blank" rel="noopener noreferrer"><img src={logo} alt="University of Coimbra" /></a>
+            </div>
+            <div className="content">
+              <h3>{title}</h3>
+              <a href={url} target="_blank" rel="noopener noreferrer">{place}</a>
+              {text && <p>{text}</p>}
+              {bullets && <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+              {media && (
+                <div className="media">
+                  {media.map(({ label, image, url: link }) => (
+                    <a key={link} href={link} target="_blank" rel="noopener noreferrer"><img src={image} alt="" loading="lazy" /><span>{label}<Arrow /></span></a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </TimelineItem>
+        ))}
       </TimelineSection>
+
+      <NextPage><Link to="/projects">Projects I've worked on<Arrow /></Link></NextPage>
     </PageContainer>
   );
 };

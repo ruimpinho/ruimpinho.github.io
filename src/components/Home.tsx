@@ -5,7 +5,7 @@ import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Stats from './Stats';
 import { Arrow } from './Icon';
-import { PageContainer, TimelineSection } from '../styles/components';
+import { NextPage, PageContainer, TimelineSection } from '../styles/components';
 import nameGlow from '../utils/nameGlow';
 import { summary, projects } from '../content';
 
@@ -53,6 +53,7 @@ const Home: FC = () => (
           </Link>
         ))}
       </div>
+      <NextPage><Link to="/about">Find more about me<Arrow /></Link></NextPage>
     </section>
   </>
 );
