@@ -109,6 +109,8 @@ interface Project {
   image?: string;
   imageMode?: 'cover' | 'contain';
   details?: string[];
+  funding?: string;
+  caseStudy?: boolean;
 }
 
 export const projects: Project[] = [
@@ -116,6 +118,7 @@ export const projects: Project[] = [
   {
     name: 'GoContact Twin', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid provisioning of services and orchestrated communications for stateful applications with latency and jitter requirements.',
+    funding: 'A €950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'Official TWIN project details', url: 'https://www.it.pt/Projects/Index/4750',
     details: [
       'Funding programme: Portugal 2020 / COMPETE 2020.',
@@ -125,6 +128,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    caseStudy: true,
     name: 'ROSE | Robot Sensing for Tele-Ecography', year: '2017 - 2020', video: 'b-PXUVOqjZY',
     text: 'Robotic tele-ecography enabling remote ultrasound exams through robotic tele-manipulation, with lightweight patient-side robotics and haptic feedback.',
     linkLabel: 'Official ROSE project site', url: 'https://rose.las.ipn.pt/',
