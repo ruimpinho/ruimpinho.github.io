@@ -572,6 +572,12 @@ export const ContactCard = styled.form`
   @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
 `;
 
+export const AboutMe = styled(TimelineSection)`
+  > p { max-width: 46rem; margin: 0 auto 1rem; font-size: 1.1rem; line-height: 1.7; }
+  > p:last-child { margin-bottom: 0; }
+  > h2 { margin-bottom: 1.5rem; }
+`;
+
 export const PetGrid = styled.div`
   > p { max-width: 46rem; }
 

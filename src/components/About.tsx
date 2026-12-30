@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
-import { PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
+import { AboutMe, PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
 import Tools from './Tools';
-import { skills, languages, certifications, strengths } from '../content';
+import { aboutMe, skills, languages, certifications, strengths } from '../content';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
   <Bar level={level}>
@@ -16,6 +16,11 @@ const About: FC = () => {
   return (
     <PageContainer>
       <h1 className="page-title">How I work</h1>
+      <AboutMe id="me">
+        <h2>Who I am</h2>
+        {aboutMe.map((text) => <p key={text}>{text}</p>)}
+      </AboutMe>
+
       <TimelineSection id="tools">
         <h2>Tools and technologies</h2>
         <Tools />
