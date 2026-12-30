@@ -16,7 +16,7 @@ const Home: FC = () => (
       <h1 {...nameGlow}><span>Rui</span><span>Pinho</span></h1>
       <img className="cover-portrait" src="/portrait.avif" alt="Rui Pinho" width="1000" height="1000" />
       <div className="cover-text">
-        <h2>Senior IT Project Manager</h2>
+        <h2>Senior Technical Project Manager</h2>
         <p>{summary}</p>
         <div className="cover-links">
           <Link className="solid" to="/projects">Main projects</Link>

@@ -3,14 +3,10 @@
 export const yearsOfExperience = new Date().getFullYear() - 2017;
 
 export const summary =
-  `Senior IT Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology. Based in Portugal and working remotely with international teams since 2019.`;
-
-// Kept approximate on purpose, so the site never states a birth date.
-const today = new Date();
-const age = today.getFullYear() - 1993 + (today.getMonth() === 11 ? 1 : 0);
+  `Senior Technical Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology. Based in Portugal and working remotely with international teams since 2019.`;
 
 export const aboutMe = [
-  `I'm Rui, ${age} years old and based in the north of Portugal. I have always been passionate about technology, and what I enjoy most is using it to build things that make people's lives a little better.`,
+  "I'm Rui, based in the north of Portugal. I have always been passionate about technology, and what I enjoy most is using it to build things that make people's lives a little better.",
   'My path has gone from biomedical engineering and robotics to e-invoicing, cloud software and national education projects. Each change taught me to learn quickly, listen first and see problems from another angle.',
   'I love to travel and to work with people from other countries and cultures, so I am always open to new international collaborations.',
 ];

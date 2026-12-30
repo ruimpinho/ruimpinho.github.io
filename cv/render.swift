@@ -17,7 +17,7 @@ class Renderer: NSObject, WKNavigationDelegate {
     }
     func render(_ index: Int) {
         if index == 2 {
-            output.documentAttributes = [PDFDocumentAttribute.titleAttribute: "Rui Pinho - Senior IT Project Manager", PDFDocumentAttribute.authorAttribute: "Rui Pinho"]
+            output.documentAttributes = [PDFDocumentAttribute.titleAttribute: "Rui Pinho - Senior Technical Project Manager", PDFDocumentAttribute.authorAttribute: "Rui Pinho"]
             print(output.write(to: root.appendingPathComponent("public/Rui-Pinho-CV.pdf")) ? "written" : "failed")
             exit(0)
         }

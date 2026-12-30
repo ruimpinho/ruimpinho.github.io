@@ -38,9 +38,10 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
     const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
     event.preventDefault();
 
-    // The number travels inside the message, so the script needs no change. It goes only to Rui's inbox.
-    const whatsapp = field('whatsapp');
-    const text = whatsapp ? `${field('message')}\n\nPlease reply on WhatsApp: ${whatsapp}` : field('message');
+    // Sent inside the message as a link that opens the chat, so the script needs no change. It goes only to Rui's inbox.
+    // wa.me takes digits only, without the national zero that some people write as +44 (0)7700.
+    const whatsapp = field('whatsapp').replace(/\(0\)|\D/g, '');
+    const text = whatsapp ? `${field('message')}\n\nPlease reply on WhatsApp (+${whatsapp}):\nhttps://wa.me/${whatsapp}` : field('message');
 
     if (ENDPOINT) {
       setStatus('sending');
