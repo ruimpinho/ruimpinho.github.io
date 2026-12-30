@@ -62,7 +62,9 @@ const About: FC = () => (
       <TimelineItem>
         <div className="job-meta">
           <div className="year">2010 - 2015</div>
-          <img src="/company-university-coimbra.png" alt="" />
+          <a href="https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/" target="_blank" rel="noopener noreferrer">
+            <img src="/company-university-coimbra.png" alt="University of Coimbra" />
+          </a>
         </div>
         <div className="content">
           <h3>MSc in Biomedical Engineering</h3>

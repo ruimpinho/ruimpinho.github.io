@@ -6,9 +6,9 @@ export const experience = [
   {
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
-      'Leading the development of EA (Ecossistema de Aprendizagem), an e-learning initiative designed to transform digital education in Portugal.',
+      'Leading the development of Ecossistema de Aprendizagem, an e-learning initiative designed to transform digital education in Portugal.',
     ],
-    media: [{ label: 'EA platform', image: '/ea-project-preview.png', url: 'https://ea.eduqa.pt/' }],
+    media: [{ label: 'Ecossistema de Aprendizagem', image: '/ea-project-preview.png', url: 'https://ea.eduqa.pt/' }],
     inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
   },
   {
@@ -23,11 +23,13 @@ export const experience = [
   {
     years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
     bullets: [
-      'Coordinated globally distributed IT teams across multiple time zones for GoContact (CCaaS).',
+      'Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).',
+      'Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.',
       'Scrum Master in the DevOps team, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.',
-      'Led development initiatives, external collaborations and R&D projects with significant business and productivity impact.',
+      'Led internal development initiatives and external collaborations with significant business and productivity impact.',
     ],
-    links: [{ name: 'GoContact', url: 'https://www.gocontact.com/' }],
+    inlineLinks: [{ label: 'TWIN', url: 'https://www.it.pt/Projects/Index/4750' }],
+    tags: ['Kubernetes', 'AWS', 'Microsoft Azure', 'Grafana', 'GitHub', 'Jira', 'Confluence'],
   },
   {
     years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
@@ -41,7 +43,7 @@ export const experience = [
     ],
     media: [
       { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: 'https://youtu.be/b-PXUVOqjZY' },
-      { label: 'ROSE at RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
+      { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
       { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: 'http://www.physiosensing.net/' },
       { label: 'LEAVES', image: '/leaves-project.jpg', url: 'https://www.aal-europe.eu/projects/leaves/' },
       { label: 'BodyCare', image: '/bodycare-project.jpg', url: 'https://sensingfuture.com/en/innovation/' },
@@ -122,10 +124,10 @@ interface Project {
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png',
+    name: 'Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png',
     text: 'Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.',
     note: 'Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
-    linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/',
+    linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
   },
   {
     name: 'TWIN', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
@@ -149,7 +151,7 @@ export const projects: Project[] = [
   {
     name: 'PhysioSensing', year: '2017 - 2021', video: 'mAHisGCOYgw',
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
-    linkLabel: 'About PhysioSensing', url: 'http://www.physiosensing.net/',
+    linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
   },
   {
     name: 'ROSE', year: '2017 - 2020', video: 'b-PXUVOqjZY',

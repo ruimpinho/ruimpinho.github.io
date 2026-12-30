@@ -38,12 +38,19 @@ const Home: FC = () => (
         <TimelineItem key={job.company}>
           <div className="job-meta">
             <div className="year">{job.years}</div>
-            <img src={job.logo} alt="" />
+            <a href={job.url} target="_blank" rel="noopener noreferrer">
+              <img src={job.logo} alt={job.company} />
+            </a>
           </div>
           <div className="content">
             <h3>{job.role}</h3>
             <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
+            {job.tags && (
+              <ul className="tags" aria-label="Tools and technologies">
+                {job.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            )}
             {job.media && (
               <div className="media">
                 {job.media.map(({ label, image, url }) => (

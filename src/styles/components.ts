@@ -73,13 +73,13 @@ export const TimelineItem = styled.div`
   margin-bottom: 3rem;
   padding: 2rem;
   background: ${props => props.theme.colors.surface};
-  border-left: 3px solid ${props => props.theme.colors.accent};
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    background: ${props => props.theme.colors.background};
-    border-left-color: ${props => props.theme.colors.text};
+    border-color: ${props => props.theme.colors.textSecondary};
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 
   @media (max-width: 768px) {
@@ -135,6 +135,30 @@ export const TimelineItem = styled.div`
     a {
       display: inline-block;
       margin-top: 0.5rem;
+    }
+
+    li a {
+      display: inline;
+      margin-top: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      margin: 0;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid ${props => props.theme.colors.border};
+      border-radius: 6px;
+      background: ${props => props.theme.colors.background};
+      color: ${props => props.theme.colors.textSecondary};
+      font-size: 0.85rem;
     }
 
     .media {
