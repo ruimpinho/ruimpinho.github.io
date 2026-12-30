@@ -5,7 +5,7 @@ import Phases from './Phases';
 import ProjectEnd from './ProjectEnd';
 import { projects, roseArticle, rosePictures, rsnaPhotos } from '../content';
 
-const { phases = [] } = projects.find(({ name }) => name === 'ROSE')!;
+const { phases = [], details } = projects.find(({ name }) => name === 'ROSE')!;
 
 const VIDEO_ID = 'b-PXUVOqjZY';
 
@@ -67,9 +67,7 @@ const RoseCase: FC = () => {
 
           <h2>What I did</h2>
           <ul>
-            <li>Managed the project across a company, a university, a healthcare group and a research institute.</li>
-            <li>Co-developed the web interface and the backend.</li>
-            <li>Worked on the video transmission, using a medical-device SDK.</li>
+            {details.did.map((item) => <li key={item}>{item}</li>)}
           </ul>
 
           <h2>The result</h2>

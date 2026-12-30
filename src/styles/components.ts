@@ -1326,6 +1326,7 @@ export const CaseStudy = styled.article`
     .play { position: absolute; inset: 0; display: grid; place-items: center; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
   }
 
+  .columns p + h2 { margin-top: 2.25rem; }
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
