@@ -135,6 +135,10 @@ export const strengths = [
     text: 'Strategic planning, public speaking and management of complex stakeholder ecosystems.',
   },
   {
+    title: 'Autonomy from A to Z',
+    text: 'I take projects from idea to result with little supervision, within the agreed timeline.',
+  },
+  {
     title: 'Business development',
     text: 'Startup experience with hands-on business development and B2B sales to accelerate revenue growth.',
   },
@@ -187,6 +191,8 @@ interface Project {
   image?: string;
   imageMode?: 'cover' | 'contain';
   diagram?: boolean;
+  title?: string;
+  details: { facts: [string, string][]; did: string[]; result?: string };
 }
 
 // Most recent first.
@@ -196,6 +202,15 @@ export const projects: Project[] = [
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
+    details: {
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Period', '2026 - Today'], ['Funding', 'PRR and NextGenerationEU']],
+      did: [
+        'Manage the project alongside RED, its sister project with the interactive resources.',
+        'Work directly with the technical team and implement changes on the website myself, so that it meets the public specification.',
+        'Report to the sales team, the software architecture team and the company\'s management.',
+      ],
+      result: 'The platform is online and open to the public.',
+    },
   },
   {
     name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/red-resources.jpg',
@@ -203,23 +218,49 @@ export const projects: Project[] = [
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
     moreLinks: [{ label: 'Public specification', url: RED_SPEC }],
+    details: {
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Period', '2026 - Today'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
+      did: [
+        'Manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
+        'Work directly with the technical team to meet the public specification.',
+        'Follow a Scrum-based approach, as the specification requires.',
+      ],
+      result: 'The resources can be browsed online.',
+    },
   },
   {
-    name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home', 'AI'], year: '2022 - 2026', diagram: true,
-    text: 'My own smart home, with 100+ devices and services and 28 automations. Surplus solar power is shared between the water heater and the car, with adaptive load balancing. Shelly EM meters and OMIE market prices guide energy use and contracts, and camera automations use LLMs to classify threats and recognise familiar faces.',
+    name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home', 'AI'], year: '2022 - 2026', diagram: true, title: 'A smart home platform, built from A to Z',
+    text: 'A custom smart home platform that I planned, built and run on my own, in two homes. I designed the interface, with an illustrated background for each room and energy dashboards. Surplus solar power is shared between the water heater and the car, with adaptive load balancing.',
     note: 'Personal project.',
+    details: { facts: [], did: [] },
   },
   {
     name: 'TWIN', topics: ['IT', 'Cloud', 'R&D'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
+    details: {
+      facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Period', '2021 - 2023'], ['Budget', '€950k'], ['Partner', 'Instituto de Telecomunicações'], ['Funding', 'COMPETE 2020']],
+      did: [
+        'Managed the project between the company and the research institute.',
+        'Coordinated distributed IT teams across several time zones.',
+      ],
+    },
   },
   {
     name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'Funded by SmartX, the European Smart Textiles Accelerator.',
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
+    details: {
+      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator']],
+      did: [
+        'Wrote the funding proposal.',
+        'Managed the project.',
+        'Coordinated its stakeholders.',
+      ],
+      result: 'The proposal I wrote was funded by SmartX.',
+    },
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
@@ -227,6 +268,14 @@ export const projects: Project[] = [
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
+    details: {
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2020 - 2023'], ['Budget', '€2.5M'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Funding', 'AAL Programme']],
+      did: [
+        'Managed Sensing Future\'s part of the project.',
+        'Built the project\'s full website.',
+        'Worked with partners from three countries.',
+      ],
+    },
   },
   {
     name: 'PhysioSensing', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
@@ -236,6 +285,14 @@ export const projects: Project[] = [
       { label: 'Videos I made', url: PHYSIOSENSING_VIDEOS },
       { label: 'All playlists', url: 'https://www.youtube.com/@sensingfuture/playlists' },
     ],
+    details: {
+      facts: [['Role', 'Junior Frontend Developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2021'], ['Technology', 'C# and WPF']],
+      did: [
+        'Developed new evaluation protocols in C# and WPF.',
+        'Made the videos that explain its protocols, app and virtual reality exercises.',
+        'Prepared medical certification documentation at the company (ISO 13485 and ISO 9001).',
+      ],
+    },
   },
   {
     name: 'ROSE', topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
@@ -246,10 +303,67 @@ export const projects: Project[] = [
       { label: 'Video', url: 'https://youtu.be/b-PXUVOqjZY' },
       { label: 'RSNA photos', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
     ],
+    details: {
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall']],
+      did: [
+        'Managed the project across a company, a university, a healthcare group and a research institute.',
+        'Co-developed the web interface and the backend.',
+        'Worked on the video transmission, using a medical-device SDK.',
+      ],
+      result: 'We finished a working MVP and exhibited it in Chicago at RSNA 2019, the world\'s largest radiology congress.',
+    },
   },
   {
     name: 'ABB Ball Dealer', topics: ['IT', 'Robotics'], year: '2013 - 2014', video: 'tyQr7PQp8zw',
     text: 'University project: user interface in C# to control an ABB robot.',
     linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
+    details: {
+      facts: [['Role', 'Student developer'], ['Where', 'University of Coimbra'], ['Period', '2013 - 2014'], ['Technology', 'C#']],
+      did: [
+        'Built the visual interface that lets anyone control the robot, in C#.',
+        'Worked with the software that moves the ABB robot.',
+      ],
+      result: 'A working demonstration, recorded on video.',
+    },
   },
 ];
+
+export const smartHome = {
+  facts: [['2', 'homes set up'], ['100+', 'devices and services in the current one'], ['28', 'automations written'], ['~75%', 'of the solar energy produced in 2026 used at home']],
+  steps: [
+    { name: 'Prove it works', text: 'I started with Home Assistant in a virtual machine, using UTM on macOS, to test the idea at no extra cost.' },
+    { name: 'Give it a home', text: 'Once it proved useful, I moved everything to a dedicated home server that runs day and night.' },
+    { name: 'Connect everything', text: 'I integrated solar panels, energy meters, the car, lights, plugs, appliances, media and electricity market prices.' },
+    { name: 'Design the interface', text: 'I built the dashboards room by room, with custom backgrounds, live figures and charts.' },
+    { name: 'Automate and measure', text: 'I wrote the automations, with AI assistants helping me refine them, and corrected them against real energy data.' },
+    { name: 'Do it again', text: 'I have set up smart homes in two houses, so this is a repeatable process and not a one-off.' },
+  ],
+  rooms: [
+    { name: 'Home', image: '/smart-home/home.jpg', text: 'Live energy figures, weather, solar forecast and a way into every room.' },
+    { name: 'Pantry', image: '/smart-home/pantry.jpg', text: 'The energy centre: water heater, net metering and market price.' },
+    { name: 'Energy charts', image: '/smart-home/charts.jpg', text: 'Production, consumption and net metering through the day.' },
+    { name: 'Kitchen', image: '/smart-home/kitchen.jpg', text: 'Lights, heating and music.' },
+    { name: 'Living room', image: '/smart-home/living-room.jpg', text: 'Lamp brightness and colour temperature.' },
+    { name: 'Bedroom', image: '/smart-home/bedroom.jpg', text: 'Three light groups, each with its own dimmer.' },
+    { name: 'Halls and stairs', image: '/smart-home/stairs.jpg', text: 'Lighting for the areas people pass through.' },
+    { name: 'Outdoors', image: '/smart-home/outdoors.jpg', text: 'Outdoor lights and local fuel prices.' },
+  ],
+  energy: [
+    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption and decides where the surplus goes.' },
+    { name: 'Hot water first, then the car', text: 'The water heater has priority. The car takes the rest, with its charging current adjusted between 0 and 13 A.' },
+    { name: 'Net metering close to zero', text: 'It aims to end each 15-minute period without drawing power from the grid on purpose.' },
+    { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time, and my phone gets a message when the water is hot.' },
+  ],
+  // Solar produced and energy sent to the grid, in kWh, from the Home Assistant statistics (December until the 30th).
+  months: [['Jan', 84, 13], ['Feb', 125, 17], ['Mar', 294, 40], ['Apr', 317, 53], ['May', 358, 69], ['Jun', 365, 109], ['Jul', 269, 116], ['Aug', 214, 110], ['Sep', 294, 54], ['Oct', 276, 79], ['Nov', 121, 37], ['Dec', 165, 36]] as [string, number, number][],
+  // A real December 2026 morning, 10:00 to 11:45, in watts every two minutes. The car is its charging current at 230 V.
+  morning: {
+    solar: [966, 1006, 992, 961, 986, 985, 995, 1011, 996, 1020, 1044, 1061, 1064, 1063, 1078, 1098, 1097, 1098, 1124, 1146, 1155, 1161, 1167, 1165, 1171, 1164, 1156, 1142, 1118, 1137, 1153, 1165, 1176, 1172, 1156, 1152, 1120, 1131, 1140, 1165, 1184, 1175, 1183, 1195, 1198, 1178, 1187, 1187, 1169, 1155, 1155, 1146],
+    heater: [138, 0, 282, 1120, 1119, 1119, 1123, 697, 0, 847, 1131, 1110, 1125, 1128, 1127, 142, 998, 1138, 409, 0, 0, 856, 715, 701, 276, 1010, 1159, 1155, 1154, 1155, 145, 1012, 1153, 1151, 1151, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    car: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 437, 1150, 1150, 1150, 1150, 1058, 920, 920, 920, 920, 828, 690, 690, 690, 690, 782, 920],
+  },
+  cameras: [
+    'I integrated the cameras and built automations that send images to LLMs, to classify possible threats and recognise familiar faces.',
+    'Video analysis needs a lot of memory, so I weigh each feature against what the server can handle.',
+  ],
+};
