@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import { PageContainer, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar } from '../styles/components';
-import { skills, languages, certifications, projects } from '../content';
+import { skills, languages, certifications, projects, strengths } from '../content';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
   <Bar level={level}>
@@ -22,9 +22,16 @@ const About: FC = () => (
         <h2>Languages</h2>
         {languages.map(([name, level, note]) => <Level key={name} name={name} level={level} note={note} />)}
         <h2>Certifications</h2>
-        <ul>{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+        <ul>{certifications.map(({ name, url }) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
       </section>
     </Columns>
+
+    <TimelineSection>
+      <h2>Leadership &amp; Business</h2>
+      <ul>
+        {strengths.map(({ title, text }) => <li key={title}><strong>{title}:</strong> {text}</li>)}
+      </ul>
+    </TimelineSection>
 
     <TimelineSection>
       <h2>Education</h2>
@@ -42,10 +49,18 @@ const About: FC = () => (
     <ProjectsGrid>
       {projects.map((p) => (
         <ProjectCard key={p.name}>
-          <iframe src={`https://www.youtube.com/embed/${p.video}`} title={p.name} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+          {p.image ? (
+            <a className={`project-preview ${p.imageMode || ''}`} href={p.url} target="_blank" rel="noopener noreferrer">
+              <img src={p.image} alt={`${p.name} preview`} />
+            </a>
+          ) : p.video ? (
+            <iframe src={`https://www.youtube.com/embed/${p.video}`} title={p.name} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+          ) : null}
           <div className="project-info">
-            <h4>{p.name}</h4>
+            <h4>{p.name}{p.year && <small className="project-year">{p.year}</small>}</h4>
             <p>{p.text}</p>
+            {p.details && <ul className="project-details">{p.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
+            <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
           </div>
         </ProjectCard>
       ))}

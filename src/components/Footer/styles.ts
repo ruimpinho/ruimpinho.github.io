@@ -24,15 +24,4 @@ export const Container = styled.div`
     font-weight: 500;
   }
 
-  .switch-container {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .theme-label {
-    font-size: 13px;
-    color: ${props => props.theme.colors.textSecondary};
-    font-weight: 500;
-  }
 `;

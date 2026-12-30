@@ -4,9 +4,8 @@ html, body, #root {
 
 .App {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding-top: 56px;
+  display: block;
+  padding-top: 0;
 }
 
 body {

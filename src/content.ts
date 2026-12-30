@@ -1,41 +1,71 @@
 // All the text of the site lives here.
 export const summary =
-  'Senior IT Project Manager and Scrum Master with around 9 years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to medical technology.';
+  'I help product, engineering and operations teams turn complex goals into clear plans, dependable delivery and real outcomes.';
 
 export const experience = [
   {
-    years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/',
+    years: '2026 - Today', role: 'Senior IT Project Manager', company: 'SkillUp.tech', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
-      'Led 40+ end-to-end e-invoicing and tax compliance projects, managing scope, timelines, budget, risks and stakeholder alignment.',
+      'Leading the development of EA (Ecossistema de Aprendizagem), an e-learning initiative designed to transform digital education in Portugal.',
+    ],
+    inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
+  },
+  {
+    years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
+    bullets: [
+      'Led 40+ end-to-end e-invoicing and tax compliance projects, managing scope, timelines, budget and risks across clients, internal teams and external partners.',
       'Managed the project lifecycle from kick-off to closure, focusing on quality, predictability and customer satisfaction.',
       'Delivered ERP integrations and ensured compliance with local and international regulatory requirements.',
       'Mentored junior PMs and drove continuous process improvement initiatives.',
     ],
   },
   {
-    years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/',
+    years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
     bullets: [
       'Coordinated globally distributed IT teams across multiple time zones for GoContact (CCaaS).',
       'Scrum Master in the DevOps team, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.',
       'Led development initiatives, external collaborations and R&D projects with significant business and productivity impact.',
     ],
+    links: [{ name: 'GoContact', url: 'https://www.gocontact.com/' }],
   },
   {
-    years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/',
+    years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
     bullets: [
-      'Managed and co-developed ROSE, a €1M, 4-year co-funded robotics and telemedicine project.',
+      'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
       'Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).',
       'Developed corporate and project websites and features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).',
       'Prepared medical certification documentation (ISO 13485 and ISO 9001).',
-      'Ran marketing: strategy, email campaigns, SEO, video editing and blog writing.',
+      'Managed marketing strategy, email campaigns, SEO, video editing (Final Cut Pro X) and blog writing.',
+    ],
+    links: [
+      { name: 'PhysioSensing', url: 'http://www.physiosensing.net/' },
+      { name: 'Horizon Europe', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en' },
+      { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
+      { name: 'Sensing Future videos', url: 'https://www.youtube.com/c/SensingfuturePtCoimbra/videos' },
     ],
   },
   {
-    years: '2014 - 2015', role: 'Research Fellow', company: 'University of Coimbra, Dept. of Chemical Engineering', url: 'https://estudogeral.uc.pt/handle/10316/36257',
+    years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
     bullets: [
       'Built and extensively tested an innovative medical device.',
       'Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.',
     ],
+    links: [{ name: 'Research record', url: 'https://estudogeral.sib.uc.pt/handle/10316/36257?locale=en' }],
+  },
+];
+
+export const strengths = [
+  {
+    title: 'Global remote leadership',
+    text: 'Led cross-functional teams in fully remote, distributed and asynchronous international environments since 2019.',
+  },
+  {
+    title: 'Stakeholder strategy',
+    text: 'Strategic planning, public speaking and management of complex stakeholder ecosystems.',
+  },
+  {
+    title: 'Business development',
+    text: 'Startup experience with hands-on business development and B2B sales to accelerate revenue growth.',
   },
 ];
 
@@ -43,23 +73,62 @@ export const experience = [
 export const skills: [string, number][] = [
   ['Project & stakeholder management', 5],
   ['Agile, Scrum, SAFe, Waterfall', 5],
-  ['Jira, Confluence, Miro, Trello', 5],
+  ['Atlassian Jira, Confluence, Miro, Trello', 5],
   ['Microsoft Project, SharePoint, Power BI, Salesforce', 4],
-  ['Git, GitHub', 3],
-  ['HTML, CSS, JavaScript, TypeScript, React', 3],
+  ['Git, GitHub, macOS, Windows, Linux', 3],
+  ['HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React', 3],
   ['SQL, C#, WPF, Python, Arduino', 2],
 ];
 
 export const languages: [string, number, string][] = [
-  ['Portuguese', 5, 'Native'],
+  ['Portuguese', 5, 'C2, Native'],
   ['English', 4, 'Fluent (C1)'],
   ['Spanish', 2, 'Basic'],
 ];
 
-export const certifications = ['Scrum Master Accredited Certification™'];
+export const certifications = [
+  {
+    name: 'Scrum Master Accredited Certification™',
+    url: 'https://www.scrum-institute.org/badges/11521747165825',
+  },
+];
 
-export const projects = [
-  { name: 'ROSE', video: 'b-PXUVOqjZY', text: 'Robotics and telemedicine project. Project management, web interface and video transmission using an ultrasound probe SDK (HTML, CSS, JavaScript, C#).' },
-  { name: 'PhysioSensing', video: 'mAHisGCOYgw', text: 'New features for medical device software used to assess balance and gait (WPF, SQL).' },
-  { name: 'ABB Ball Dealer', video: 'tyQr7PQp8zw', text: 'University side project: user interface in C# to control an ABB robot.' },
+interface Project {
+  name: string;
+  year?: string;
+  text: string;
+  linkLabel: string;
+  url: string;
+  video?: string;
+  image?: string;
+  imageMode?: 'cover' | 'contain';
+  details?: string[];
+}
+
+export const projects: Project[] = [
+  { name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png', text: 'Digital learning initiative by SkillUp.tech, bringing curriculum-aligned resources and interactive activities together for students, teachers and families in Portugal.', linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/' },
+  {
+    name: 'GoContact Twin', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    text: 'Hybrid provisioning of services and orchestrated communications for stateful applications with latency and jitter requirements.',
+    linkLabel: 'Official TWIN project details', url: 'https://www.it.pt/Projects/Index/4750',
+    details: [
+      'Timeline: 31 Jan 2021 - 30 Jun 2023. Funding programme: Portugal 2020 / COMPETE 2020.',
+      'Eligible costs: €950,340.16 total; €195,024.89 for Instituto de Telecomunicações.',
+      'FEDER / COMPETE 2020 funding: €565,397.97 total; €146,268.67 for Instituto de Telecomunicações.',
+      'Reference: POCI-01-0247-FEDER-069557. Partners: GOTELECOM, LDA (lead) and Instituto de Telecomunicações.',
+    ],
+  },
+  {
+    name: 'ROSE | Robot Sensing for Tele-Ecography', year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    text: 'Robotic tele-ecography enabling remote ultrasound exams through robotic tele-manipulation, with lightweight patient-side robotics and haptic feedback.',
+    linkLabel: 'Official ROSE project site', url: 'https://rose.las.ipn.pt/',
+    details: [
+      'Timeline: 1 Jan 2017 - 30 Jun 2020 (approved 16 Nov 2016).',
+      'Eligible cost: €1,045,439.94. EU FEDER funding: €746,979.55.',
+      'Reference: CENTRO-01-0247-FEDER-017958. Beneficiary: Sensing Future Technologies.',
+      'Consortium: Sensing Future Technologies, University of Coimbra, Luz Saúde and Instituto Pedro Nunes.',
+    ],
+  },
+  { name: 'PhysioSensing', video: 'mAHisGCOYgw', text: 'New features for medical device software used to assess balance and gait (WPF, SQL).', linkLabel: 'PhysioSensing website', url: 'http://www.physiosensing.net/' },
+  { name: 'ABB Ball Dealer', video: 'tyQr7PQp8zw', text: 'University side project: user interface in C# to control an ABB robot.', linkLabel: 'Watch ABB Ball Dealer video', url: 'https://youtu.be/tyQr7PQp8zw' },
 ];

@@ -1,7 +1,5 @@
-import 'bootstrap/dist/css/bootstrap.css';
 import { ThemeProvider, DefaultTheme } from 'styled-components';
-import NavbarComp from './components/NavbarComp';
-import Footer from './components/Footer';
+import PortfolioPrototype from './components/PortfolioPrototype';
 import GlobalStyle from './styles/global';
 import usePeristedState from './utils/usePersistedState';
 import light from './styles/themes/light';
@@ -18,8 +16,7 @@ const App = () => {
     <ThemeProvider theme={theme}>
       <div className="App">
         <GlobalStyle />
-        <NavbarComp toggleTheme={toggleTheme} />
-        <Footer toggleTheme={toggleTheme} />
+        <PortfolioPrototype toggleTheme={toggleTheme} />
       </div>
     </ThemeProvider>
   );

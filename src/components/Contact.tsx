@@ -1,31 +1,24 @@
 import React, { FC } from 'react';
-import { Button } from 'react-bootstrap';
 import { PageContainer, ContactButtons } from '../styles/components';
 
 const Contact: FC = () => {
   return (
     <PageContainer>
       <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
-        <h1>Let's Connect</h1>
+        <h1>Let's connect</h1>
         <p style={{ fontSize: '1.1rem', marginTop: '1rem' }}>
-          Based in Aveiro, Portugal. For opportunities or questions, get in touch.
+          Based in <a href="https://goo.gl/maps/LWAGQDsFuaKpWZyu6" target="_blank" rel="noopener noreferrer">Aveiro, Portugal</a>. For opportunities or questions, get in touch.
         </p>
 
         <ContactButtons>
-          <a href="mailto:rmapinho@gmail.com">
-            <Button variant="primary" style={{ width: '100%' }}>
-              ✉️ rmapinho@gmail.com
-            </Button>
+          <a href="mailto:rmapinho@gmail.com" aria-label="Email rmapinho@gmail.com">
+            <span aria-hidden="true">✉️</span>{' '}<span>Email</span>
           </a>
           <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer">
-            <Button variant="primary" style={{ width: '100%' }}>
-              💼 LinkedIn Profile
-            </Button>
+            <span aria-hidden="true">💼</span>{' '}<span>LinkedIn Profile</span>
           </a>
-          <a href="https://github.com/ruimpinho/" target="_blank" rel="noopener noreferrer">
-            <Button variant="dark" style={{ width: '100%' }}>
-              🐙 GitHub Profile
-            </Button>
+          <a className="dark" href="https://github.com/ruimpinho/" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">💻</span>{' '}<span>GitHub Profile</span>
           </a>
         </ContactButtons>
       </div>
