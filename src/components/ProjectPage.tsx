@@ -56,7 +56,7 @@ const ProjectPage: FC = () => {
               {/* The large picture or video comes after the text. When it is only the logo, it is already next to the facts. */}
               {project.image !== project.logo?.image && (
                 <div className={`project-cover ${project.imageMode || ''}`}>
-                  {project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
+                  {project.cover ? <img src={project.cover.src} alt={project.cover.alt} /> : project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
                 </div>
               )}
             </div>
@@ -64,13 +64,14 @@ const ProjectPage: FC = () => {
           {project.phases && <section><h2>Project phases</h2><Phases phases={project.phases} /></section>}
           {project.videoGroups && <VideoWall groups={project.videoGroups} />}
           {project.tour && (
-            <section className={`tour ${project.tour.image ? '' : 'wide'}`}>
+            <section className={`tour ${project.tour.image || project.tour.pictures ? '' : 'wide'}`}>
               <div>
                 <h2>{project.tour.title}</h2>
                 <p className="lead">{project.tour.text}</p>
                 <ul>{project.tour.points.map(([name, text]) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
               </div>
               {project.tour.image && <a href={project.tour.image} target="_blank" rel="noopener noreferrer" title="Open the full image"><img src={project.tour.image} alt={project.tour.alt} loading="lazy" /></a>}
+              {project.tour.pictures && <div className="pictures">{project.tour.pictures.map(({ src, alt, width, height }) => <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" />)}</div>}
             </section>
           )}
         </>

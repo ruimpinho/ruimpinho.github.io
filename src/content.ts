@@ -266,6 +266,8 @@ interface Project {
   videoGroups?: { title: string; text: string; videos: { id: string; title: string }[] }[];
   image?: string;
   imageMode?: 'cover' | 'contain';
+  // Large picture of the project page, when it is not the one on the card.
+  cover?: { src: string; alt: string };
   // Shown small above the facts. With a background it is a plain logo, otherwise a picture that already includes it.
   logo?: { image: string; background?: string };
   // Logos of the funding programmes, clients and companies, below the facts.
@@ -278,7 +280,7 @@ interface Project {
   // Words in "What I did" that link to another project page.
   mention?: { words: string; project: string };
   details: { facts: [string, string][]; did: string[]; result?: string };
-  tour?: { title: string; text: string; image?: string; alt?: string; points: [string, string][] };
+  tour?: { title: string; text: string; image?: string; alt?: string; pictures?: { src: string; alt: string; width: number; height: number }[]; points: [string, string][] };
 }
 
 // From the company's public album of the congress.
@@ -290,6 +292,13 @@ export const rsnaPhotos = [
 ].map((alt, i) => ({ src: `/rsna/${String(i + 1).padStart(2, '0')}.jpg`, alt }));
 rsnaPhotos.unshift({ src: '/rsna/00.jpg', alt: 'Welcome to RSNA 2019' });
 
+// From the article Rui wrote on the company's blog.
+export const roseArticle = 'https://sensingfuture.com/en/blog/covid-19-and-telemedicine-the-future-of-global-healthcare/';
+export const rosePictures = [
+  { src: '/rose-stations.jpg', alt: 'The medical station and the patient station, linked over the internet, with force and force feedback between them', width: 658, height: 615 },
+  { src: '/rose-network.png', alt: 'Hospitals and clinics around the world, connected to each other', width: 320, height: 301 },
+];
+
 // Most recent first.
 export const projects: Project[] = [
   {
@@ -300,8 +309,9 @@ export const projects: Project[] = [
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
+    moreLinks: [{ label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/244023-2025' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Period', '2026 - Today'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Manage the project alongside REDs, its sister project with the interactive resources.',
         'Turn the public specification into delivered features with the technical team, and implement changes on the platform myself.',
@@ -437,6 +447,16 @@ export const projects: Project[] = [
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, funded by Centro 2020. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
+    moreLinks: [{ label: 'My article on telemedicine', url: roseArticle }],
+    tour: {
+      title: 'How it works', text: 'Doctor and patient can be in different places, linked over the internet.', pictures: rosePictures,
+      points: [
+        ['Two stations', 'One for the doctor and one for the patient, each with its own robotic equipment.'],
+        ['Touch at a distance', 'The doctor feels when and how the probe touches the patient.'],
+        ['Less travel', 'Hospitals and small clinics can reach a specialist without moving the patient.'],
+        ['Safer in an epidemic', 'An exam without physical contact protects patients and health professionals.'],
+      ],
+    },
     photos: rsnaPhotos, logo: { image: '/logos/rose.png', background: '#fff' }, meaning: 'Robot Sensing for Tele-Ecography',
     seals: [{ image: '/funding/centro2020.png', alt: 'Centro 2020, Portugal 2020 and the European Regional Development Fund', width: 497, height: 40 }],
     phases: [
@@ -461,10 +481,13 @@ export const projects: Project[] = [
     logo: { image: '/logos/physiosensing.svg', background: '#fff' },
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
+    moreLinks: [{ label: 'Product page', url: 'https://sensingfuture.com/en/products/physiosensing/' }],
+    cover: { src: '/physiosensing-software.jpg', alt: 'PhysioSensing software: the menu to evaluate, exercise and play, and its clinical reports' },
     videoGroups: [
       {
-        title: 'Balance protocols', text: 'Clinical tests of balance. The patient stands on the platform, and the software shows and records the result in real time.',
+        title: 'Balance protocols', text: 'Clinical tests of balance. The patient stands on the platform, and the software shows and records the result in real time. Several include normative data and a clinical report.',
         videos: [
+          { id: 'mAHisGCOYgw', title: 'Limits of Stability' },
           { id: 'FufLv_9wNtk', title: 'Fall Risk' },
           { id: '7eeCMfxcwlI', title: 'Sensory Interaction on Balance (mCTSIB)' },
           { id: 'XqyNens29ks', title: 'Romberg Test' },
@@ -493,7 +516,7 @@ export const projects: Project[] = [
       },
     ],
     details: {
-      facts: [['Role', 'Junior Frontend Developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2021'], ['Technology', 'C# and WPF']],
+      facts: [['Role', 'Junior Frontend Developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2021'], ['Technology', 'C# and WPF'], ['Measures', 'Plantar pressure, centre of pressure, sway and weight distribution'], ['Used in', 'Vestibular, neurological and orthopaedic rehabilitation, and sports medicine']],
       did: [
         'Coordinated the launch of new features with the sales team.',
         'Developed new evaluation protocols in C# and WPF.',
