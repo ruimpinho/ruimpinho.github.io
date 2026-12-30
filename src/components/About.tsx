@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { PageContainer, Panel, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar, Chips, StrengthsGrid } from '../styles/components';
 import { Arrow } from './Icon';
 import Flow from './Flow';
-import Roadmap from './Roadmap';
-import Scrum from './Scrum';
 import Tools from './Tools';
+import PetProjects from './PetProjects';
 import Video from './Video';
 import { withTransition } from '../utils/motion';
 import { skills, languages, certifications, projects, strengths, slug } from '../content';
@@ -41,9 +40,9 @@ const Projects: FC<{ topic: string; setTopic: (topic: string) => void }> = ({ to
         {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
           <ProjectCard key={p.name} id={slug(p.name)} className="project reveal" style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
             {p.image ? (
-              <a className={`project-preview ${p.imageMode || ''}`} href={p.url} target="_blank" rel="noopener noreferrer">
+              <div className={`project-preview ${p.imageMode || ''}`}>
                 <img src={p.image} alt={`${p.name} preview`} />
-              </a>
+              </div>
             ) : p.video ? (
               <Video id={p.video} title={p.name} />
             ) : p.diagram ? (
@@ -71,7 +70,7 @@ const About: FC = () => {
 
   return (
     <PageContainer>
-      <h1 className="visually-hidden">Skills, Agile, Scrum and projects</h1>
+      <h1 className="visually-hidden">Skills, tools and projects</h1>
       <TimelineSection id="tools">
         <h2>Tools and technologies</h2>
         <Tools />
@@ -97,19 +96,14 @@ const About: FC = () => {
         </StrengthsGrid>
       </TimelineSection>
 
-      <TimelineSection id="scrum">
-        <h2>Agile &amp; Scrum</h2>
-        <Scrum />
-      </TimelineSection>
-
-      <TimelineSection id="roadmap">
-        <h2>Career roadmap</h2>
-        <Roadmap onOpen={() => setTopic('All')} />
-      </TimelineSection>
-
       <TimelineSection id="projects">
         <h2>Projects</h2>
         <Projects topic={topic} setTopic={setTopic} />
+      </TimelineSection>
+
+      <TimelineSection id="pet-projects">
+        <h2>Small pet projects</h2>
+        <PetProjects />
       </TimelineSection>
 
       <TimelineSection id="education" className="compact">

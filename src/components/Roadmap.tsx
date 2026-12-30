@@ -19,12 +19,12 @@ const span = (years: string) => {
 
 const groups = [
   { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.short || job.company, years: job.years, id: slug(job.company) })) },
-  { label: 'Delivery', path: '/about', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
+  { label: 'Delivery', path: '/', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
   { label: 'Projects', path: '/about', items: projects.map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
 ];
 const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);
 
-const Roadmap: FC<{ onOpen: () => void }> = ({ onOpen }) => {
+const Roadmap: FC = () => {
   const goTo = useGoTo();
 
   return (
@@ -36,7 +36,7 @@ const Roadmap: FC<{ onOpen: () => void }> = ({ onOpen }) => {
         <section key={label} className={label.toLowerCase()} aria-label={label}>
           <h3>{label}</h3>
           {items.map(({ name, years, id }) => (
-            <button key={name} type="button" onClick={() => { onOpen(); goTo(path, id); }} aria-label={`${name}, ${years}`}>
+            <button key={name} type="button" onClick={() => goTo(path, id)} aria-label={`${name}, ${years}`}>
               <span className="name">{name}</span>
               <span className="lane">{years.split(', ').map((part) => <span key={part} {...span(part)}><small>{part}</small></span>)}</span>
             </button>

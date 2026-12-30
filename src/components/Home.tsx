@@ -2,8 +2,11 @@ import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
 import { Arrow, Icon, icons } from './Icon';
+import Roadmap from './Roadmap';
+import Scrum from './Scrum';
 import Stats from './Stats';
 import { summary, experience, slug } from '../content';
+import nameGlow from '../utils/nameGlow';
 import ruipic from '../portrait.jpg';
 
 const ExperienceBullet: FC<{ text: string; links?: { label: string; url: string }[] }> = ({ text, links }) => {
@@ -24,7 +27,7 @@ const Home: FC = () => (
   <PageContainer>
     <HeroSection>
       <img src={ruipic} alt="Rui Pinho" />
-      <h1>Rui Pinho</h1>
+      <h1 {...nameGlow}><span>Rui Pinho</span></h1>
       <h2>Senior IT Project Manager</h2>
       <p>{summary}</p>
       <Actions>
@@ -34,6 +37,11 @@ const Home: FC = () => (
       </Actions>
     </HeroSection>
     <Stats />
+
+    <TimelineSection id="roadmap">
+      <h2>Career roadmap</h2>
+      <Roadmap />
+    </TimelineSection>
 
     <TimelineSection>
       <h2>Experience</h2>
@@ -86,6 +94,11 @@ const Home: FC = () => (
           </div>
         </TimelineItem>
       ))}
+    </TimelineSection>
+
+    <TimelineSection id="scrum">
+      <h2>Agile &amp; Scrum</h2>
+      <Scrum />
     </TimelineSection>
   </PageContainer>
 );

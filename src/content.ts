@@ -88,9 +88,9 @@ export const experience = [
       'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
       'Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
       'Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).',
-      'Contributed to the company\'s official website, built project websites and developed features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).',
+      'Contributed to the company\'s official website, built project websites and developed features for PhysioSensing.',
       'Prepared medical certification documentation (ISO 13485 and ISO 9001).',
-      'Made 30+ videos for the company\'s YouTube channel (Final Cut Pro X), and managed marketing strategy, email campaigns, SEO and blog writing.',
+      'Made 30+ videos for the company\'s YouTube channel and managed marketing strategy, email campaigns, SEO and blog writing.',
     ],
     media: [
       { label: 'Company website', image: '/sensingfuture-website.jpg', url: 'https://sensingfuture.com/' },
@@ -106,7 +106,7 @@ export const experience = [
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
       { name: 'Videos I made', url: 'https://www.youtube.com/@sensingfuture/playlists' },
     ],
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'C#', 'WPF', 'Final Cut Pro X'],
+    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'C#', 'WPF', 'Final Cut Pro X', 'ISO 13485', 'ISO 9001'],
   },
   {
     years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', short: 'University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
@@ -195,7 +195,7 @@ export const tools = {
 
 export const languages: [string, number, string][] = [
   ['Portuguese', 5, 'C2, Native'],
-  ['English', 4, 'Fluent (C1)'],
+  ['English', 5, 'Fluent (C1)'],
   ['Spanish', 2, 'Basic'],
   ['French', 2, 'Basic'],
 ];
@@ -397,7 +397,7 @@ export const projects: Project[] = [
 ];
 
 export const smartHome = {
-  facts: [['2', 'homes set up'], ['100+', 'devices and services in the current one'], ['28', 'automations written'], ['~75%', 'of the solar energy produced in 2026 used at home']],
+  facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   steps: [
     { name: 'Prove it works', text: 'I started with Home Assistant in a virtual machine, using UTM on macOS, to test the idea at no extra cost.' },
     { name: 'Give it a home', text: 'Once it proved useful, I moved everything to a dedicated home server that runs day and night.' },
@@ -411,10 +411,6 @@ export const smartHome = {
     { name: 'Pantry', image: '/smart-home/pantry.jpg', text: 'The energy centre: water heater, net metering and market price.' },
     { name: 'Energy charts', image: '/smart-home/charts.jpg', text: 'Production, consumption and net metering through the day.' },
     { name: 'Kitchen', image: '/smart-home/kitchen.jpg', text: 'Lights, heating and music.' },
-    { name: 'Living room', image: '/smart-home/living-room.jpg', text: 'Lamp brightness and colour temperature.' },
-    { name: 'Bedroom', image: '/smart-home/bedroom.jpg', text: 'Three light groups, each with its own dimmer.' },
-    { name: 'Halls and stairs', image: '/smart-home/stairs.jpg', text: 'Lighting for the areas people pass through.' },
-    { name: 'Outdoors', image: '/smart-home/outdoors.jpg', text: 'Outdoor lights and local fuel prices.' },
   ],
   together: [
     { name: 'Many brands, one system', text: 'Lights, plugs, appliances, speakers, TV, energy meters, solar panels and the car all work from the same interface.' },
@@ -423,10 +419,17 @@ export const smartHome = {
     { name: 'Messages that matter', text: 'My phone tells me when the water is hot, and warns me in the afternoon if it is not.' },
     { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time.' },
   ],
-  // Solar produced and energy sent to the grid, in kWh, from the Home Assistant statistics (December until the 30th).
-  months: [['Jan', 84, 13], ['Feb', 125, 17], ['Mar', 294, 40], ['Apr', 317, 53], ['May', 358, 69], ['Jun', 365, 109], ['Jul', 269, 116], ['Aug', 214, 110], ['Sep', 294, 54], ['Oct', 276, 79], ['Nov', 121, 37], ['Dec', 165, 36]] as [string, number, number][],
   cameras: [
-    'I integrated the cameras and built automations that send images to LLMs, to classify possible threats and recognise familiar faces.',
+    'The cameras are connected to a home security system, with alerts customised to each situation.',
+    'I built automations that send images to LLMs, to classify possible threats and recognise familiar faces.',
     'Video analysis needs a lot of memory, so I weigh each feature against what the server can handle.',
   ],
 };
+
+// Small things built to learn or to try an idea. The code is private, so they only show a picture.
+export const petProjects = [
+  { name: 'Cartuga, a car marketplace', year: '2026', image: '/pets/cartuga.jpg', tags: ['Next.js', 'React', 'Supabase', 'Stripe'] },
+  { name: 'My previous portfolio', year: '2021', image: '/pets/portfolio.jpg', tags: ['React', 'SCSS', 'Material UI'] },
+  { name: 'Technical documentation page', year: '2021', image: '/pets/documentation.jpg', tags: ['HTML', 'CSS'] },
+  { name: 'Personal landing page', year: '2021', image: '/pets/landing.jpg', tags: ['HTML', 'CSS'] },
+];

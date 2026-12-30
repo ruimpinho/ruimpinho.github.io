@@ -1,11 +1,33 @@
 import React, { FC, FormEvent, useState } from 'react';
 import { ContactCard } from '../styles/components';
+import { Icon, icons } from './Icon';
 
 // Address of the Google Apps Script that delivers the message and sends the automatic reply. It is public by design:
 // the script only writes to Rui, with daily limits. If it is empty, the form opens the visitor's own email app.
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxO3BBOXUk1rqejWswHuKH4ulKS1MaPxlLVnG7FBW8A0EahbdgOx6ACFWIrdSnsKZmO6g/exec';
 
 type Status = 'idle' | 'sending' | 'sent' | 'opened' | 'failed';
+
+// What each field must look like. An empty message means the value is fine; required fields are checked by the browser.
+const link = /https?:|www\.|[<>{}[\]\\]/i;
+const repeated = /(.)\1{3,}/i;
+const checks: Record<string, (value: string) => string> = {
+  name: (value) => {
+    const valid = /^\p{L}[\p{L}\p{M}.'’ -]*$/u.test(value) && (value.match(/\p{L}/gu) || []).length >= 2;
+    const latin = value.normalize('NFD').replace(/[^a-z]/gi, '');
+    const noVowels = latin.length > 3 && !/[aeiouy]/i.test(latin);
+    return value && (!valid || noVowels || /(.)\1{2,}/i.test(value)) ? 'Please enter your name, using letters only.' : '';
+  },
+  email: (value) => {
+    const [local = '', domain = '', ...rest] = value.split('@');
+    const valid = !rest.length && local.length <= 64
+      && /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i.test(local)
+      && /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain);
+    return value && !valid ? 'Please enter a complete email address, like name@company.com.' : '';
+  },
+  company: (value) => (value && (!/\p{L}/u.test(value) || value.length < 2 || link.test(value) || repeated.test(value)) ? 'Please enter the name of your company, or leave this empty.' : ''),
+};
+const check = (input: HTMLInputElement) => input.setCustomValidity(checks[input.name]?.(input.value.trim()) || '');
 
 const ContactForm: FC<{ email: string }> = ({ email }) => {
   const [status, setStatus] = useState<Status>('idle');
@@ -41,7 +63,7 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
   };
 
   return (
-    <ContactCard onSubmit={submit}>
+    <ContactCard onSubmit={submit} onInput={(event) => check(event.target as HTMLInputElement)}>
       <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
       <label><span>Company <small>(optional)</small></span><input name="company" autoComplete="organization" maxLength={100} /></label>
@@ -57,14 +79,13 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
       </label>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="wide send">
-        <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending' : 'Send message'}</button>
+        <button type="submit" className={status === 'sending' ? 'leaving' : ''} disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending' : 'Send message'}<Icon path={icons.send} />
+        </button>
         <p role="status">
           {status === 'sent' && 'Thank you. Your message was sent, and I will reply as soon as possible.'}
           {status === 'opened' && 'Your email app should now be open, with the message ready to send.'}
           {status === 'failed' && <>The message was not sent. Please write to <a href={`mailto:${email}`}>{email}</a>.</>}
-          {(status === 'idle' || status === 'sending') && (
-            <>{ENDPOINT ? 'Your details are only used to reply to you. ' : 'Opens your email app with the message ready. '}Or write to <a href={`mailto:${email}`}>{email}</a>.</>
-          )}
         </p>
       </div>
     </ContactCard>

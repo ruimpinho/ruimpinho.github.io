@@ -58,13 +58,18 @@ export const HeroSection = styled.section`
     margin-bottom: 1.5rem;
     width: fit-content;
     margin-inline: auto;
-    background: linear-gradient(100deg, ${props => props.theme.colors.text}, ${props => props.theme.colors.accent} 34%, #0F9D8A 67%, #F59E0B) 0 0 / 300% 100%;
-    transition: background-position 0.8s cubic-bezier(0.2, 0, 0, 1);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 
-    &:hover { background-position: 100% 0; }
+    /* The text colour opens around the pointer (utils/nameGlow) and shows the colours behind it. */
+    span {
+      display: block;
+      background:
+        radial-gradient(circle at var(--x, 0px) var(--y, 0px), transparent calc(var(--r, 0px) * 0.3), ${props => props.theme.colors.text} var(--r, 0px)),
+        linear-gradient(90deg, #2F6BFF, #0FB5A0 50%, #F59E0B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: --x 0.18s ease-out, --y 0.18s ease-out, --r 0.5s cubic-bezier(0.2, 0, 0, 1);
+    }
   }
 
   p {
@@ -326,6 +331,7 @@ export const ProjectsGrid = styled.div`
 `;
 
 export const ProjectCard = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   border-radius: 20px;
@@ -343,6 +349,10 @@ export const ProjectCard = styled.div`
       transform: scale(1.04);
     }
   }
+
+  /* The whole card opens the project page; the video and the other links stay on top. */
+  .main-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .project-links a:not(.main-link), .project-preview.video, iframe { position: relative; z-index: 2; }
 
   iframe {
     width: 100%;
@@ -558,9 +568,53 @@ export const ContactCard = styled.form`
     color: ${props => props.theme.colors.background};
     font-weight: 600;
   }
+  button { display: inline-flex; align-items: center; gap: 0.6rem; }
+  button svg { transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1); }
+  button:hover svg { transform: translate(3px, -3px); }
+  button.leaving svg { transform: translate(14px, -14px); opacity: 0; transition: transform 0.6s ease-in, opacity 0.6s ease-in; }
   button:disabled { opacity: 0.6; }
 
   @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+`;
+
+export const PetGrid = styled.div`
+  > p { max-width: 46rem; }
+
+  .pets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 1.5rem;
+    margin: 1.75rem 0;
+    padding: 0;
+    list-style: none;
+
+    > li { margin: 0; }
+  }
+
+  .picture { overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 12px; }
+  .picture img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1); }
+  .picture:hover img { transform: scale(1.04); }
+  h3 { margin: 0.9rem 0 0; font-size: 1.05rem; }
+  h3 small { display: block; margin-top: 0.2rem; color: ${props => props.theme.colors.textSecondary}; font-size: 0.9rem; font-weight: 500; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    margin: 0;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 6px;
+    background: ${props => props.theme.colors.background};
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.85rem;
+  }
 `;
 
 export const ToolsBand = styled.div`
@@ -1303,11 +1357,12 @@ export const CaseStudy = styled.article`
     .on-fill { pointer-events: none; }
     .on-fill text { fill: #fff; font-weight: 700; }
     .callout text { fill: ${props => props.theme.colors.text}; font-weight: 700; }
-    details { margin-top: 1rem; }
-    summary { width: fit-content; font-weight: 600; cursor: pointer; }
-    .figures { overflow-x: auto; margin-top: 0.75rem; }
-    table { width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid ${props => props.theme.colors.border}; text-align: left; }
+    .compare { display: grid; gap: 1.1rem; margin: 0; }
+    .compare div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; }
+    .compare dt { color: ${props => props.theme.colors.text}; font-weight: 600; }
+    .compare dd { margin: 0; color: ${props => props.theme.colors.text}; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .compare i { grid-column: 1 / -1; height: 30px; border-radius: 4px; background: #E09600; }
+    .compare .now i { background: ${props => props.theme.colors.accent}; }
     polyline { fill: none; stroke: #E09600; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   }
 

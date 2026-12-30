@@ -17,8 +17,8 @@ export const pages: Page[] = [
   },
   {
     path: '/about',
-    title: `Skills, Agile, Scrum and projects | ${name}`,
-    description: 'Agile, Scrum, SAFe and Waterfall delivery, stakeholder and budget management, AI tools and technical background of Rui Pinho, Senior IT Project Manager.',
+    title: `Skills, tools and projects | ${name}`,
+    description: 'Project, stakeholder and budget management skills, AI tools, certifications and technical background of Rui Pinho, Senior IT Project Manager.',
   },
   {
     path: '/contact',
