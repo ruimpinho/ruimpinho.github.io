@@ -48,10 +48,10 @@ const Home: FC = () => (
               <div className="clients">
                 <small>Companies I worked with</small>
                 <ul>
-                  {job.clients.map(({ name, logo, width, height }) => (
+                  {job.clients.map(({ name, logo, width, height, tone }) => (
                     <li key={name} title={name}>
                       {logo
-                        ? <span className="logo" role="img" aria-label={name} style={{ width, height, WebkitMaskImage: `url(/clients/${logo})`, maskImage: `url(/clients/${logo})` }} />
+                        ? <span className="logo" role="img" aria-label={name} style={{ width, height, WebkitMaskImage: `url(/clients/${logo})`, maskImage: `url(/clients/${logo})`, '--tone': tone } as React.CSSProperties} />
                         : name}
                     </li>
                   ))}

@@ -1,4 +1,4 @@
-import React, { FC, useContext, useLayoutEffect, useState } from 'react';
+import React, { FC, useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Switch, Route, Redirect, Link, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container } from 'react-bootstrap';
 import ReactSwitch from 'react-switch';
@@ -40,15 +40,19 @@ const ThemeToggle: FC<{ toggleTheme: () => void }> = ({ toggleTheme }) => {
 };
 
 const Pages: FC = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const lastPath = useRef('');
   // The braces matter: scrollTo returns a Promise in recent browsers, which React would treat as a cleanup.
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    const target = hash && document.getElementById(hash.slice(1));
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
+    if (!target || !samePage) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     const page = pages.find(({ path }) => path === pathname.replace(/(.)[-/]$/, '$1'));
     document.title = (page || pages[0]).title;
-    // A link such as /projects/rose#rsna opens at that part of the page.
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
-  }, [pathname, hash]);
+    // A link such as /projects/rose#rsna opens at that part of the page. On the same page, it scrolls there.
+    if (target) target.scrollIntoView({ behavior: (samePage ? 'auto' : 'instant') as ScrollBehavior });
+  }, [pathname, hash, key]);
 
   return (
     <main key={pathname} className="page">

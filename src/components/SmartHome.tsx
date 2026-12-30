@@ -70,7 +70,6 @@ const SmartHome: FC = () => {
         <h2>Everything works together</h2>
         <p className="lead">Home Assistant brings all the devices into one system that decides, acts and keeps me informed.</p>
         <ul className="split">{together.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
-        <h3>A summer day with passing clouds</h3>
         <DayChart />
         <p className="note">{smartHome.day.note}</p>
       </section>
