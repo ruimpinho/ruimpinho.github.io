@@ -1,9 +1,25 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+const panel = css`
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 28px;
+  background: ${props => props.theme.colors.panel};
+  scroll-margin-top: 84px;
+
+  @media (max-width: 768px) {
+    margin-inline: -0.75rem;
+    padding: 1.75rem 1rem;
+    border-radius: 22px;
+  }
+`;
+
+export const Panel = styled.section`${panel}`;
 
 export const PageContainer = styled.div`
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: 3rem 2rem;
 
   @media (max-width: 768px) {
     padding: 3rem 1.5rem;
@@ -13,6 +29,24 @@ export const PageContainer = styled.div`
 export const HeroSection = styled.section`
   text-align: center;
   padding: 2rem 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    > * {
+      animation: rise 0.9s cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+    }
+
+    > :nth-child(2) { animation-delay: 0.08s; }
+    > :nth-child(3) { animation-delay: 0.14s; }
+    > :nth-child(4) { animation-delay: 0.2s; }
+    > :nth-child(5) { animation-delay: 0.26s; }
+
+    /* The hero steps back as the page scrolls. */
+    @supports (animation-timeline: scroll()) {
+      animation: recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 120px 640px;
+    }
+  }
 
   h2 {
     font-size: 1.5rem;
@@ -52,11 +86,17 @@ export const HeroSection = styled.section`
 `;
 
 export const TimelineSection = styled.section`
-  margin: 4rem 0;
+  ${panel}
+  margin-block: 2.5rem;
 
-  h2 {
-    margin-bottom: 3rem;
+  > h2 {
+    margin: 0 0 2.5rem;
     text-align: center;
+  }
+
+  &.compact > h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
   }
 `;
 
@@ -65,16 +105,20 @@ export const TimelineItem = styled.div`
   grid-template-columns: 140px minmax(0, 1fr);
   align-items: start;
   gap: 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 1.75rem;
   padding: 2rem;
   background: ${props => props.theme.colors.surface};
-  border-left: 3px solid ${props => props.theme.colors.accent};
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   &:hover {
-    background: ${props => props.theme.colors.background};
-    border-left-color: ${props => props.theme.colors.text};
+    border-color: ${props => props.theme.colors.textSecondary};
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 
   @media (max-width: 768px) {
@@ -114,7 +158,8 @@ export const TimelineItem = styled.div`
     }
 
     ul {
-      margin: 0.75rem 0 0 1.1rem;
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
     }
 
     h4 {
@@ -131,32 +176,160 @@ export const TimelineItem = styled.div`
       display: inline-block;
       margin-top: 0.5rem;
     }
+
+    li a {
+      display: inline;
+      margin-top: 0;
+    }
+
+    .clients {
+      margin-top: 1.25rem;
+      color: ${props => props.theme.colors.textSecondary};
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.75rem;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        opacity: 0.8;
+      }
+
+      li {
+        display: flex;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .logo {
+        background: currentColor;
+        -webkit-mask: center / contain no-repeat;
+        mask: center / contain no-repeat;
+      }
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      margin: 0;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid ${props => props.theme.colors.border};
+      border-radius: 6px;
+      background: ${props => props.theme.colors.background};
+      color: ${props => props.theme.colors.textSecondary};
+      font-size: 0.85rem;
+    }
+
+    .media {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 0.25rem;
+    }
+
+    /* Tiles with the title over the picture. */
+    .media a {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid ${props => props.theme.colors.border};
+      border-radius: 14px;
+      aspect-ratio: 16 / 10;
+      color: #fff;
+    }
+
+    .media a:hover {
+      opacity: 1;
+    }
+
+    .media a:hover img {
+      transform: scale(1.05);
+    }
+
+    .media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .media span {
+      position: absolute;
+      inset: auto 0 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 2.75rem 0.9rem 0.75rem;
+      background: linear-gradient(transparent, rgba(10, 13, 18, 0.55) 45%, rgba(10, 13, 18, 0.88));
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .media .arrow {
+      flex: 0 0 auto;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Portrait cover: show the title rather than the top edge. */
+    .media img[src='/masters-thesis.jpg'] {
+      object-position: center 78%;
+    }
   }
 `;
 
 export const ProjectsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 2.5rem;
-  margin: 4rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.25rem 0 0;
+
+  > * {
+    flex: 0 1 calc((100% - 3rem) / 3);
+    min-width: min(300px, 100%);
+  }
 
   @media (max-width: 768px) {
-    grid-template-columns: 1fr;
     gap: 2rem;
+
+    > * {
+      flex-basis: 100%;
+    }
   }
 `;
 
 export const ProjectCard = styled.div`
-  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
   overflow: hidden;
   background: ${props => props.theme.colors.surface};
   border: 1px solid ${props => props.theme.colors.border};
-  transition: all 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s ease, border-color 0.3s ease;
 
   &:hover {
-    border-color: ${props => props.theme.colors.accent};
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-    transform: translateY(-8px);
+    border-color: ${props => props.theme.colors.textSecondary};
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    transform: translateY(-6px);
+
+    .project-preview img {
+      transform: scale(1.04);
+    }
   }
 
   iframe {
@@ -178,6 +351,39 @@ export const ProjectCard = styled.div`
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.video {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: auto;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    &.video:hover .play {
+      transform: scale(1.12);
     }
 
     &.contain img {
@@ -187,7 +393,10 @@ export const ProjectCard = styled.div`
   }
 
   .project-info {
-    padding: 2rem;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.6rem;
 
     h4 {
       margin-top: 0;
@@ -216,10 +425,68 @@ export const ProjectCard = styled.div`
       font-size: 0.85rem;
     }
 
-    > a {
-      display: inline-block;
-      margin-top: 0.9rem;
+    .project-links {
+      margin-top: auto;
+      padding-top: 1.25rem;
     }
+  }
+`;
+
+export const ContactIntro = styled.div`
+  text-align: center;
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    font-weight: 600;
+  }
+
+  button {
+    padding: 0.3rem 0.9rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 8px;
+    background: ${props => props.theme.colors.surface};
+    color: ${props => props.theme.colors.text};
+    font-size: 0.9rem;
+  }
+`;
+
+export const ContactDetails = styled.dl`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 3rem auto 0;
+
+  > div {
+    padding: 1.5rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 12px;
+    background: ${props => props.theme.colors.surface};
+  }
+
+  dt {
+    margin-bottom: 0.35rem;
+    color: ${props => props.theme.colors.text};
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
   }
 `;
 
@@ -228,7 +495,8 @@ export const ContactButtons = styled.div`
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 2rem;
+  max-width: 800px;
+  margin: 2rem auto 0;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -239,9 +507,10 @@ export const ContactButtons = styled.div`
     flex: 1 1 0;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.6rem;
     min-width: 0;
-    padding: 0.875rem 2rem;
+    padding: 0.875rem 1.25rem;
+    white-space: nowrap;
     background: ${props => props.theme.colors.accent};
     color: white;
     border: none;
@@ -260,6 +529,16 @@ export const ContactButtons = styled.div`
 
     &:active {
       transform: translateY(0);
+    }
+
+    &.outline {
+      background: transparent;
+      color: ${props => props.theme.colors.accent};
+      box-shadow: inset 0 0 0 1px ${props => props.theme.colors.accent};
+
+      &:hover {
+        color: ${props => props.theme.colors.accent};
+      }
     }
 
     &.dark {
@@ -305,6 +584,11 @@ export const Actions = styled.div`
     font-weight: 600;
   }
 
+  a svg {
+    margin-right: 0.6rem;
+    vertical-align: -0.15em;
+  }
+
   a.primary {
     background: ${props => props.theme.colors.accent};
     color: white;
@@ -347,5 +631,427 @@ export const Bar = styled.div<{ level: number }>`
     height: 100%;
     width: ${props => props.level * 20}%;
     background: ${props => props.theme.colors.accent};
+    border-radius: 4px;
+    transform-origin: left;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fill 1.1s cubic-bezier(0.05, 0.7, 0.1, 1) 0.2s backwards;
+    }
+  }
+`;
+
+export const StatsGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 960px;
+  margin: 2.5rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+
+  li {
+    margin: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  li > span {
+    display: block;
+    max-width: 180px;
+    margin: 0.4rem auto 0;
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+`;
+
+export const Chips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+
+  button {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 999px;
+    background: transparent;
+    color: ${props => props.theme.colors.text};
+    font-size: 0.95rem;
+
+    &:hover {
+      background: ${props => props.theme.colors.surface};
+    }
+
+    &[aria-pressed='true'] {
+      border-color: ${props => props.theme.colors.text};
+      background: ${props => props.theme.colors.text};
+      color: ${props => props.theme.colors.background};
+    }
+  }
+`;
+
+export const SearchDialog = styled.dialog`
+  width: min(640px, calc(100vw - 2rem));
+  margin: 14vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 18px;
+  background: ${props => props.theme.colors.background};
+  color: ${props => props.theme.colors.text};
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: rise 0.35s cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+  }
+
+  input {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    border: 0;
+    border-bottom: 1px solid ${props => props.theme.colors.border};
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.15rem;
+  }
+
+  ul {
+    max-height: 52vh;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    cursor: pointer;
+
+    &[aria-selected='true'] {
+      background: ${props => props.theme.colors.surface};
+    }
+  }
+
+  b {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  small {
+    color: ${props => props.theme.colors.textSecondary};
+    white-space: nowrap;
+  }
+
+  .panel > p {
+    margin: 0;
+    padding: 0.75rem 1.4rem 1.5rem;
+  }
+`;
+
+export const StrengthsGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 1.75rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 16px;
+    background: ${props => props.theme.colors.surface};
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+  }
+`;
+
+export const RoadmapChart = styled.div`
+  --name: 230px;
+  position: relative;
+  padding: 1.5rem 2rem 2rem;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 16px;
+  background: ${props => props.theme.colors.surface};
+
+  .axis {
+    position: relative;
+    height: 1.75rem;
+    margin-left: var(--name);
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      position: absolute;
+      transform: translateX(-50%);
+    }
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.4rem;
+    color: ${props => props.theme.colors.textSecondary};
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    padding: 0.2rem 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: ${props => props.theme.colors.text};
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .name {
+    padding-right: 1rem;
+    line-height: 1.3;
+  }
+
+  /* Vertical rules every two years, matching the axis. */
+  .lane {
+    position: relative;
+    height: 30px;
+    background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(100% / 7));
+  }
+
+  .bar {
+    position: absolute;
+    inset-block: 3px;
+    display: flex;
+    align-items: center;
+    padding: 0 0.6rem;
+    border-radius: 7px;
+    background: ${props => props.theme.colors.textSecondary};
+    color: ${props => props.theme.colors.background};
+    transform-origin: left;
+    transition: filter 0.2s ease;
+  }
+
+  .roles .bar {
+    background: ${props => props.theme.colors.accent};
+    color: #fff;
+  }
+
+  .delivery .bar {
+    background: #17708A;
+    color: #fff;
+  }
+
+  /* Agile work is drawn in short iterations. */
+  .delivery button:last-child .bar {
+    padding: 0;
+    overflow: visible;
+    background: repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px);
+  }
+
+  .delivery button:last-child .bar:not(.before):not(.after) small {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 0 0.6rem;
+    border-radius: 7px 0 0 7px;
+    background: #177A42;
+  }
+
+  .bar small {
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .before small, .after small {
+    position: absolute;
+    left: calc(100% + 0.5rem);
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  .before small {
+    right: calc(100% + 0.5rem);
+    left: auto;
+  }
+
+  .delivery .before small {
+    display: none;
+  }
+
+  button:hover .bar {
+    filter: brightness(1.15);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar {
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 260px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    --name: 0px;
+    padding: 1.25rem 1.25rem 1.5rem;
+
+    .axis span:nth-child(even) {
+      display: none;
+    }
+
+    button {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0.35rem 0;
+    }
+
+    .lane {
+      height: 24px;
+    }
+
+    .bar small, .delivery button:last-child .bar small {
+      display: none !important;
+    }
+  }
+`;
+
+export const ScrumBoard = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem 3.5rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .where {
+    margin: 0.4rem 0 1rem;
+    color: ${props => props.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    padding: 0.8rem 0;
+    border-top: 1px solid ${props => props.theme.colors.border};
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  li:last-child {
+    border-bottom: 1px solid ${props => props.theme.colors.border};
+  }
+
+  strong {
+    display: block;
+    color: ${props => props.theme.colors.text};
+  }
+
+  .cycle {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    .line { stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 2.5; }
+    .feedback { stroke-dasharray: 2 8; }
+    .card { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 2; }
+    .ring { stroke: ${props => props.theme.colors.border}; stroke-width: 15; }
+    .ring.small { stroke-width: 8; }
+    .run { stroke: ${props => props.theme.colors.accent}; stroke-width: 15; stroke-dasharray: 32 68; transform-box: fill-box; transform-origin: center; }
+    .run.daily { stroke: #1C8A4B; stroke-width: 8; }
+    .done { fill: #1C8A4B; }
+    .tick { stroke: #fff; stroke-width: 5; }
+    marker path { stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 1.8; }
+    .label { fill: ${props => props.theme.colors.text}; font-size: 16px; font-weight: 600; text-anchor: middle; }
+    .big { font-size: 26px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .run { animation: turn 9s linear infinite; }
+    .run.daily { animation-duration: 3s; }
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+export const PersonalCard = styled(ScrumBoard)`
+  scroll-margin-top: 84px;
+  border-radius: 20px;
+
+  .when {
+    margin: 0.4rem 0 1rem;
+    color: ${props => props.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  svg {
+    width: 100%;
+    fill: none;
+  }
+
+  .node { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
+  text { fill: ${props => props.theme.colors.text}; font-size: 15px; font-weight: 600; text-anchor: middle; }
+  .hub { fill: ${props => props.theme.colors.accent}; }
+  .house { stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .wire { stroke: ${props => props.theme.colors.accent}; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .wire.out { stroke: #1C8A4B; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wire { animation: flow 1.2s linear infinite; }
   }
 `;

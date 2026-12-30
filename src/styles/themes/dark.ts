@@ -2,13 +2,14 @@ const dark = {
   title: 'dark' as const,
   colors: {
     primary: '#FFF',
-    secondary: '#0A84FF',
-    background: '#000000',
-    surface: '#1D1D1F',
-    text: '#F5F5F7',
-    textSecondary: '#86868B',
-    border: '#424245',
-    accent: '#0A84FF',
+    secondary: '#8FA5FF',
+    background: '#080D1F',
+    panel: '#101831',
+    surface: '#17213F',
+    text: '#EEF2FC',
+    textSecondary: '#A3B0CE',
+    border: '#2A3658',
+    accent: '#8FA5FF',
   },
 };
 

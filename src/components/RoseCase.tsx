@@ -7,8 +7,8 @@ const RoseCase: FC = () => {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <main className="case wrap" id="top">
-      <p className="back"><a href="#work">Back to work</a></p>
+    <article className="case">
+      <p className="back"><a href="#/projects">All projects</a></p>
       <header>
         <h1>ROSE: ultrasound exams by robot, over the internet</h1>
         <p className="intro">
@@ -86,7 +86,7 @@ const RoseCase: FC = () => {
           </p>
         </div>
       </div>
-    </main>
+    </article>
   );
 };
 

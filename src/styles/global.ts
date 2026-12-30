@@ -11,15 +11,77 @@ export default createGlobalStyle`
     scroll-behavior: smooth;
   }
 
+  :root {
+    --text: ${props => props.theme.colors.text};
+    --muted: ${props => props.theme.colors.textSecondary};
+    --line: ${props => props.theme.colors.border};
+    --link: ${props => props.theme.colors.accent};
+    --panel: ${props => props.theme.colors.panel};
+    --soft: ${props => props.theme.colors.surface};
+  }
+
   body {
     background: ${props => props.theme.colors.background};
     color: ${props => props.theme.colors.text};
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* A faint planning grid behind the panels. */
+  body {
+    background-image: radial-gradient(${props => props.theme.colors.border} 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+  }
+
+  /* The pointer carries a task card, ticked over anything clickable. */
+  @media (pointer: fine) {
+    html, body {
+      cursor: url('/cursors/task.png') 2 2, auto;
+      cursor: image-set(url('/cursors/task.png') 1x, url('/cursors/task@2x.png') 2x) 2 2, auto;
+    }
+
+    a, button, [role='switch'], [role='option'], .react-switch-handle {
+      cursor: url('/cursors/done.png') 2 2, pointer !important;
+      cursor: image-set(url('/cursors/done.png') 1x, url('/cursors/done@2x.png') 2x) 2 2, pointer !important;
+    }
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .project-links a {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 !important;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 999px;
+    background: ${props => props.theme.colors.panel};
+    color: ${props => props.theme.colors.text};
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: border-color 0.25s ease;
+
+    &:hover {
+      border-color: ${props => props.theme.colors.text};
+      opacity: 1;
+    }
+  }
+
+  .arrow {
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  a:hover > .arrow, a:hover > span > .arrow {
+    transform: translate(2px, -2px);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -102,4 +164,127 @@ export default createGlobalStyle`
   li {
     margin: 0.5rem 0;
   }
-`; 
+
+  /* Navigation: translucent, follows the theme. */
+  .navbar {
+    background: ${props => props.theme.title === 'dark' ? 'rgba(22, 22, 23, 0.8)' : 'rgba(255, 255, 255, 0.8)'};
+    border-bottom: 1px solid ${props => props.theme.colors.border};
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .navbar .nav-link {
+    margin: 0 0.15rem;
+    padding: 0.3rem 0.9rem !important;
+    border-radius: 999px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      opacity: 1;
+      color: ${props => props.theme.colors.text} !important;
+    }
+
+    &.active {
+      background: ${props => props.theme.title === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.06)'};
+      color: ${props => props.theme.colors.text} !important;
+    }
+  }
+
+  .theme-toggle svg {
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  .search-button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: ${props => props.theme.colors.textSecondary};
+
+    &:hover {
+      background: ${props => props.theme.title === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.06)'};
+      color: ${props => props.theme.colors.text};
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid ${props => props.theme.colors.accent};
+    outline-offset: 3px;
+  }
+
+  /* Theme change: only the circular reveal moves, see App.tsx. */
+  .theme-change *, .theme-change body {
+    transition: none !important;
+  }
+
+  .theme-change::view-transition-old(root),
+  .theme-change::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  .filtering .project {
+    view-transition-name: var(--card);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .found {
+    animation: found 2.4s ease !important;
+  }
+
+  @keyframes found {
+    15%, 60% { box-shadow: 0 0 0 3px ${props => props.theme.colors.accent}; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 28px; }
+  }
+
+  @keyframes fill {
+    from { transform: scaleX(0); }
+  }
+
+  @keyframes flow {
+    to { stroke-dashoffset: -12; }
+  }
+
+  @keyframes turn {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes recede {
+    to { opacity: 0.15; scale: 0.94; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page {
+      animation: rise 0.5s cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 200px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+`;

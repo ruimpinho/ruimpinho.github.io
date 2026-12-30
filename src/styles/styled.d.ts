@@ -8,6 +8,7 @@ declare module 'styled-components' {
       primary: string;
       secondary: string;
       background: string;
+      panel: string;
       surface: string;
       text: string;
       textSecondary: string;

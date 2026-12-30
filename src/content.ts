@@ -1,14 +1,38 @@
 // All the text of the site lives here.
+// Counted from 2017, so it stays right as the years go by.
+export const yearsOfExperience = new Date().getFullYear() - 2017;
+
 export const summary =
-  'I help product, engineering and operations teams turn complex goals into clear plans, dependable delivery and real outcomes.';
+  `Senior IT Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology.`;
+
+export const slug = (name: string) => name.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+
+export const stats = [
+  { prefix: '', value: yearsOfExperience, suffix: '', label: 'years of experience' },
+  { prefix: '', value: 40, suffix: '+', label: 'compliance projects led at Sovos' },
+  { prefix: '€', value: 6, suffix: 'M+', label: 'combined budget of projects I have managed' },
+  { prefix: '€', value: 200, suffix: 'k+', label: 'raised with funding proposals I wrote' },
+];
+
+// Only the PhysioSensing videos Rui made, as an unlisted YouTube queue.
+const PHYSIOSENSING_VIDEOS = 'https://www.youtube.com/watch_videos?video_ids=7RcUp3XAz-M,-ds5tULi4QI,PJLUsWSKqPM,TMjMQRec3nQ,mAHisGCOYgw,7eeCMfxcwlI,XqyNens29ks,rB5Mb8KS5rE,FufLv_9wNtk,gswdrBT9dv8,Ode0puq6qwU,VwHmJonIZWc,kb8TqvHxkVE,KcaNlzRx14U,vbX6_doKucA,UOq3Q8va3X8';
+
+// Public tender document, hosted by the Directorate-General for Education.
+const RED_SPEC = 'https://www.dge.mec.pt/sites/default/files/Noticias_documentos/ce_clpq_01_2025_dge_red_prr.pdf';
 
 export const experience = [
   {
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
-      'Leading the development of EA (Ecossistema de Aprendizagem), an e-learning initiative designed to transform digital education in Portugal.',
+      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (RED), its interactive resources.',
+      'Working directly with the technical team and implementing changes on the website myself, so that it meets the public specification.',
+      'Combining project management with IT and artificial intelligence to help build the future of education in Portugal.',
+      'Reporting to the sales team, the software architecture team and the company\'s management.',
     ],
-    media: [{ label: 'EA platform', image: '/ea-project-preview.png', url: 'https://ea.eduqa.pt/' }],
+    media: [
+      { label: 'Ecossistema de Aprendizagem', image: '/ea-project-preview.jpg', url: 'https://ea.eduqa.pt/' },
+      { label: 'Recursos Educativos Digitais', image: '/red-resources.jpg', url: 'https://lms.gired.pt/' },
+    ],
     inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
   },
   {
@@ -19,15 +43,34 @@ export const experience = [
       'Delivered ERP integrations and ensured compliance with local and international regulatory requirements.',
       'Mentored junior PMs and drove continuous process improvement initiatives.',
     ],
+    // Logos are drawn as single-colour masks, so only their shape matters.
+    clients: [
+      { name: 'Galp', logo: 'galp.png', width: 52, height: 24 },
+      { name: 'Volkswagen Group', logo: 'volkswagen.svg', width: 28, height: 28 },
+      { name: 'BMW Group', logo: 'bmw.svg', width: 30, height: 30 },
+      { name: 'Santander', logo: 'santander.png', width: 97, height: 17 },
+      { name: 'Millennium bcp', logo: 'millennium.png', width: 95, height: 22 },
+      { name: 'PRIO', logo: 'prio.png', width: 57, height: 20 },
+      { name: 'Sonae Financial Services' },
+      { name: 'Amer Sports', logo: 'amersports.svg', width: 113, height: 13 },
+      { name: 'eSPap', logo: 'espap.png', width: 69, height: 20 },
+      { name: 'TMP - Transportes Metropolitanos do Porto', logo: 'tmp.svg', width: 63, height: 18 },
+      { name: 'TMG Group', logo: 'tmg.png', width: 52, height: 24 },
+      { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
+      { name: 'Lusomorango', logo: 'lusomorango.png', width: 98, height: 16 },
+      { name: 'Outro Chão' },
+    ],
   },
   {
     years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
     bullets: [
-      'Coordinated globally distributed IT teams across multiple time zones for GoContact (CCaaS).',
-      'Scrum Master in the DevOps team, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.',
-      'Led development initiatives, external collaborations and R&D projects with significant business and productivity impact.',
+      'Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).',
+      'Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.',
+      'Scrum Master of the DevOps team in a global, fully remote SaaS company, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.',
+      'Led internal development initiatives and external collaborations with significant business and productivity impact.',
     ],
-    links: [{ name: 'GoContact', url: 'https://www.gocontact.com/' }],
+    inlineLinks: [{ label: 'TWIN', url: 'https://www.it.pt/Projects/Index/4750' }],
+    tags: ['Kubernetes', 'AWS', 'Microsoft Azure', 'Grafana', 'GitHub', 'Jira', 'Confluence'],
   },
   {
     years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
@@ -35,31 +78,51 @@ export const experience = [
       'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
       'Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
       'Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).',
-      'Developed corporate and project websites and features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).',
+      'Contributed to the company\'s official website, built project websites and developed features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).',
       'Prepared medical certification documentation (ISO 13485 and ISO 9001).',
-      'Managed marketing strategy, email campaigns, SEO, video editing (Final Cut Pro X) and blog writing.',
+      'Made 30+ videos for the company\'s YouTube channel (Final Cut Pro X), and managed marketing strategy, email campaigns, SEO and blog writing.',
     ],
     media: [
+      { label: 'Company website', image: '/sensingfuture-website.jpg', url: 'https://sensingfuture.com/' },
       { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: 'https://youtu.be/b-PXUVOqjZY' },
-      { label: 'ROSE at RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
+      { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: 'https://www.facebook.com/media/set/?set=a.1417249335088935&type=3' },
       { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: 'http://www.physiosensing.net/' },
       { label: 'LEAVES', image: '/leaves-project.jpg', url: 'https://www.aal-europe.eu/projects/leaves/' },
       { label: 'BodyCare', image: '/bodycare-project.jpg', url: 'https://sensingfuture.com/en/innovation/' },
     ],
     links: [
+      { name: 'Company video, with the team', url: 'https://sensingfuture.com/uploads/sensing-future-showcase-full-opt.mp4' },
       { name: 'Horizon Europe', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en' },
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
-      { name: 'Sensing Future videos', url: 'https://www.youtube.com/c/SensingfuturePtCoimbra/videos' },
+      { name: 'YouTube playlists', url: 'https://www.youtube.com/@sensingfuture/playlists' },
     ],
   },
   {
-    years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
+    years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', short: 'University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
     bullets: [
       'Developed and extensively tested an innovative medical device for my Master\'s thesis: soft contact lenses with improved oxygen capacity.',
       'Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.',
     ],
     media: [{ label: 'Master\'s thesis', image: '/masters-thesis.jpg', url: 'https://estudogeral.uc.pt/handle/10316/36257' }],
   },
+];
+
+export const scrum = {
+  title: 'Scrum Master in a global, remote SaaS company',
+  where: 'Broadvoice, 2021 - 2024',
+  text: 'I was the Scrum Master of the DevOps team behind a cloud contact center platform, with people spread across several time zones.',
+  events: [
+    { name: 'Daily stand-ups', text: 'kept a distributed team aligned and blockers visible.' },
+    { name: 'Sprint reviews', text: 'showed finished work to stakeholders and gathered feedback.' },
+    { name: 'Retrospectives', text: 'turned what we learned into the next improvement.' },
+  ],
+  today: 'Today, both national education projects I work on follow a Scrum-based approach.',
+};
+
+// How the work was delivered over the years, for the roadmap.
+export const methods = [
+  { name: 'Waterfall', spans: ['2017 - 2020'] },
+  { name: 'Agile and Scrum', spans: ['2021 - 2024', '2026 - Today'] },
 ];
 
 export const strengths = [
@@ -101,6 +164,10 @@ export const certifications = [
     url: 'https://www.scrum-institute.org/badges/11521747165825',
   },
   {
+    name: 'Responsive Web Design (freeCodeCamp)',
+    url: 'https://www.freecodecamp.org/certification/ruimpinho/responsive-web-design',
+  },
+  {
     name: 'Learning GDPR (LinkedIn Learning)',
     url: 'https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/',
   },
@@ -111,50 +178,60 @@ interface Project {
   year: string;
   text: string;
   note?: string;
+  topics: string[];
   linkLabel: string;
   url: string;
   moreLinks?: { label: string; url: string }[];
   video?: string;
   image?: string;
   imageMode?: 'cover' | 'contain';
-  caseStudy?: boolean;
 }
 
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png',
-    text: 'Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.',
-    note: 'Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
-    linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/',
+    name: 'Ecossistema de Aprendizagem', topics: ['Education', 'AI'], year: '2026', image: '/ea-project-preview.jpg',
+    text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
+    note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
+    linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
   },
   {
-    name: 'TWIN', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    name: 'Recursos Educativos Digitais (RED)', topics: ['Education', 'AI'], year: '2026', image: '/red-resources.jpg',
+    text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
+    note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
+    linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
+    moreLinks: [{ label: 'Public specification', url: RED_SPEC }],
+  },
+  {
+    name: 'TWIN', topics: ['R&D', 'Cloud'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
   },
   {
-    name: 'BodyCare', year: '2021 - 2022', image: '/bodycare-project.jpg',
+    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'Funded by SmartX, the European Smart Textiles Accelerator.',
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', year: '2020 - 2023', image: '/leaves-project.jpg',
+    name: 'LEAVES', topics: ['Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
   },
   {
-    name: 'PhysioSensing', year: '2017 - 2021', video: 'mAHisGCOYgw',
-    text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
-    linkLabel: 'About PhysioSensing', url: 'http://www.physiosensing.net/',
+    name: 'PhysioSensing', topics: ['Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
+    text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF, and made its protocol, app and virtual reality videos.',
+    linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
+    moreLinks: [
+      { label: 'Videos I made', url: PHYSIOSENSING_VIDEOS },
+      { label: 'All playlists', url: 'https://www.youtube.com/@sensingfuture/playlists' },
+    ],
   },
   {
-    caseStudy: true,
-    name: 'ROSE', year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    name: 'ROSE', topics: ['Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
@@ -164,8 +241,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: 'ABB Ball Dealer', year: '2013 - 2014', video: 'tyQr7PQp8zw',
+    name: 'ABB Ball Dealer', topics: ['Robotics'], year: '2013 - 2014', video: 'tyQr7PQp8zw',
     text: 'University project: user interface in C# to control an ABB robot.',
     linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
   },
 ];
+
+export const personal = {
+  name: 'Smart home with Home Assistant', short: 'Home Assistant', year: '2022 - 2026',
+  text: 'My own home is where I test ideas: many devices, one system and a lot of automation.',
+  parts: [
+    { name: 'Solar car charging', text: 'I connected the solar panels to Tesla Fleet, so the car charges from the sun.' },
+    { name: 'Energy costs', text: 'Shelly EM meters, net metering control and electricity contract optimisation, with frequent reports based on OMIE market prices.' },
+    { name: 'Security with AI', text: 'Automations that start from camera images and use LLMs to classify the type of threat and recognise familiar faces.' },
+  ],
+};

@@ -1,14 +1,15 @@
 const light = {
   title: 'light' as const,
   colors: {
-    primary: '#000',
-    secondary: '#0071E3',
-    background: '#FFFFFF',
-    surface: '#F5F5F7',
-    text: '#1D1D1F',
-    textSecondary: '#86868B',
-    border: '#E5E5E7',
-    accent: '#0071E3',
+    primary: '#0B1430',
+    secondary: '#1F3FE0',
+    background: '#E6EBF3',
+    panel: '#FFFFFF',
+    surface: '#F3F6FB',
+    text: '#0B1430',
+    textSecondary: '#4C5873',
+    border: '#CFD8E6',
+    accent: '#1F3FE0',
   },
 };
 
