@@ -273,6 +273,8 @@ interface Project {
   phases?: Phase[];
   diagram?: boolean;
   title?: string;
+  // What the letters of the name stand for.
+  meaning?: string;
   // Words in "What I did" that link to another project page.
   mention?: { words: string; project: string };
   details: { facts: [string, string][]; did: string[]; result?: string };
@@ -294,7 +296,7 @@ export const projects: Project[] = [
     name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/ea-resources.jpg',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
-    seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }],
+    seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
@@ -329,7 +331,7 @@ export const projects: Project[] = [
     name: 'Recursos Educativos Digitais (REDs)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/gired.jpg',
     logo: { image: '/logos/gired.png', background: '#fff' },
     mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
-    seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }],
+    seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
@@ -364,6 +366,7 @@ export const projects: Project[] = [
   },
   {
     name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg', logo: { image: '/twin-cover.svg' },
+    seals: [{ image: '/funding/compete2020.png', alt: 'COMPETE 2020, Portugal 2020 and the European Regional Development Fund', width: 760, height: 77 }],
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
@@ -375,7 +378,7 @@ export const projects: Project[] = [
       { name: 'Project Close', items: [['Completed in 2023', 'Two and a half years of research and development.'], ['The aim', 'Improve an existing product and prepare a new one.']] },
     ],
     details: {
-      facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Period', '2021 - 2023'], ['Budget', '€950k'], ['Partner', 'Instituto de Telecomunicações'], ['Funding', 'COMPETE 2020'], ['Approach', 'Waterfall']],
+      facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Consortium', 'Broadvoice and Instituto de Telecomunicações'], ['Period', '2021 - 2023'], ['Budget', '€950,340, of which €565,398 from the EU'], ['Approach', 'Waterfall'], ['Funding', 'COMPETE 2020, through Portugal 2020 and the EU (ERDF)']],
       did: [
         'Managed the project between the company and the research institute.',
         'Coordinated distributed IT teams across several time zones.',
@@ -385,11 +388,11 @@ export const projects: Project[] = [
   {
     name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
-    note: 'Funded by SmartX, the European Smart Textiles Accelerator.',
+    note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
     details: {
-      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator']],
+      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020']],
       did: [
         'Took part in defining the scope.',
         'Wrote the funding proposal.',
@@ -414,7 +417,7 @@ export const projects: Project[] = [
       { name: 'Project Close', items: [['Trials', 'Planned in the Netherlands, Switzerland and Portugal.'], ['Route to market', 'Different for each country.']] },
     ],
     details: {
-      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2020 - 2023'], ['Budget', '€2.5M'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Funding', 'AAL Programme']],
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Period', '2020 - 2023'], ['Budget', '€2.5M, of which €1.5M from public funding'], ['Funding', 'AAL, the European Active Assisted Living Programme']],
       did: [
         'Managed Sensing Future\'s part of the project.',
         'Wrote its work packages.',
@@ -426,13 +429,13 @@ export const projects: Project[] = [
   {
     name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     gallery: [
-      { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
       { src: '/rose-cover.jpg', alt: 'ROSE, Robot Sensing for Tele-Ecography' },
+      { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
     ],
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, funded by Centro 2020. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
-    photos: rsnaPhotos, logo: { image: '/rose-cover.jpg' },
+    photos: rsnaPhotos, logo: { image: '/logos/rose.png', background: '#fff' }, meaning: 'Robot Sensing for Tele-Ecography',
     seals: [{ image: '/funding/centro2020.png', alt: 'Centro 2020, Portugal 2020 and the European Regional Development Fund', width: 497, height: 40 }],
     phases: [
       { name: 'Conception & Initiation', items: [['The scope', 'I took part in defining it.'], ['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
@@ -442,7 +445,7 @@ export const projects: Project[] = [
       { name: 'Project Close', items: [['Working MVP', 'A complete remote exam, from one station to the other.'], ['RSNA 2019', 'Exhibited in Chicago, at the largest radiology congress.']] },
     ],
     details: {
-      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall'], ['Funding', 'Centro 2020, through Portugal 2020 and the EU (ERDF)']],
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies (lead), University of Coimbra, Luz Saúde and Instituto Pedro Nunes'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Approach', 'Waterfall'], ['Funding', 'Centro 2020, through Portugal 2020 and the EU (ERDF)']],
       did: [
         'Managed the project across a company, a university, a healthcare group and a research institute.',
         'Co-developed the web interface and the backend.',

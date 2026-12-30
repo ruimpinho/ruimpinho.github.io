@@ -122,6 +122,16 @@ export const NextPage = styled.p`
   a { display: inline-flex; align-items: center; gap: 0.8rem; color: ${props => props.theme.colors.text}; }
 `;
 
+// The way to related projects, at the end of each project.
+export const ProjectLinks = styled.nav`
+  margin: 5rem 0 1rem;
+  text-align: center;
+
+  p { margin: 0 0 0.75rem; color: ${props => props.theme.colors.textSecondary}; font-size: 1.1rem; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.75rem; margin: 0; padding: 0; list-style: none; }
+  a { display: inline-flex; align-items: center; gap: 0.7rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; }
+`;
+
 export const TimelineItem = styled.div`
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
@@ -601,7 +611,7 @@ export const AboutMe = styled(TimelineSection)`
 `;
 
 export const ToolsBand = styled.div`
-  > p { max-width: 46rem; margin-bottom: 1.5rem; }
+  > p { margin-bottom: 1.5rem; }
 
   .row-band {
     display: flex;
@@ -954,7 +964,7 @@ export const VideoGrid = styled.div`
   &:first-child { margin-top: 3.5rem; }
 
   h2 { margin: 0 0 0.5rem; }
-  > p { max-width: 720px; color: ${props => props.theme.colors.textSecondary}; }
+  > p { color: ${props => props.theme.colors.textSecondary}; }
   ul { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1.5rem 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
   li:has(iframe) { grid-column: 1 / -1; }
   button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 16px; background: #000; }
@@ -1280,19 +1290,18 @@ export const CaseStudy = styled.article`
   margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
 
-  h1 { max-width: 60rem; margin: 0.3rem 0 1.25rem; font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: 1.02; }
+  h1 { margin: 0.3rem 0 1.25rem; font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: 1.02; }
   h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.1; }
   section { margin-top: 5rem; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
   .years { margin: 1.5rem 0 0; color: ${props => props.theme.colors.accent}; font-weight: 700; }
-  .intro, .lead { max-width: 46rem; font-size: 1.15rem; }
-  .columns li a, .same-company a { text-decoration: underline; text-underline-offset: 3px; }
-  .same-company { margin-top: 1.75rem; }
+  .intro, .lead { font-size: 1.15rem; }
+  .meaning { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; }
+  .columns li a { text-decoration: underline; text-underline-offset: 3px; }
   .note { margin-top: 1rem; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
 
   .project-cover {
     overflow: hidden;
-    max-width: 900px;
     margin-top: 2.5rem;
     border-radius: 24px;
     background: #fff;
@@ -1458,8 +1467,6 @@ export const CaseStudy = styled.article`
     button { position: absolute; top: 12px; right: 12px; padding: 0.5rem 1.1rem; border: 0; border-radius: 999px; background: #fff; color: #111; font-weight: 700; }
   }
 
-  .next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-top: 5rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 700; }
-  .next small { width: 100%; color: ${props => props.theme.colors.textSecondary}; font-size: 1rem; font-weight: 500; }
 
   @media (max-width: 800px) {
     section { margin-top: 3.5rem; }

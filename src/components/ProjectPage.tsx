@@ -4,7 +4,7 @@ import { CaseStudy } from '../styles/components';
 import { Arrow } from './Icon';
 import Gallery from './Gallery';
 import Phases from './Phases';
-import SameCompany from './SameCompany';
+import ProjectEnd from './ProjectEnd';
 import SmartHome from './SmartHome';
 import Video from './Video';
 import VideoWall from './VideoWall';
@@ -15,13 +15,11 @@ const back = '/projects';
 // One page per project, opened from its card.
 const ProjectPage: FC = () => {
   const { id } = useParams<{ id: string }>();
-  const index = projects.findIndex(({ name }) => slug(name) === slug(id));
   // The project was called RED before, so its old address still works.
   if (id === 'recursos-educativos-digitais-red') return <Redirect to={`/projects/${id}s`} />;
-  if (index < 0) return <Redirect to="/" />;
+  const project = projects.find(({ name }) => slug(name) === slug(id));
+  if (!project) return <Redirect to="/" />;
 
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
   const { facts, did, result } = project.details;
   const { mention } = project;
   const withLink = (item: string) => {
@@ -35,16 +33,11 @@ const ProjectPage: FC = () => {
       <p><Link to={back}>All projects</Link></p>
       <p className="years">{project.year}</p>
       <h1>{project.title || project.name}</h1>
+      {project.meaning && <p className="meaning">{project.meaning}</p>}
       <p className="intro">{project.text}</p>
 
       {project.diagram ? <SmartHome /> : (
         <>
-          {/* A picture that is only the logo is shown small, next to the facts. */}
-          {project.image !== project.logo?.image && (
-            <div className={`project-cover ${project.imageMode || ''}`}>
-              {project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
-            </div>
-          )}
           <div className="columns">
             <div>
               {project.logo && <img className={`project-logo ${project.logo.background ? 'mark' : ''}`} src={project.logo.image} alt={`${project.name} logo`} style={{ background: project.logo.background }} />}
@@ -55,12 +48,17 @@ const ProjectPage: FC = () => {
               <h2>What I did</h2>
               <ul>{did.map((item) => <li key={item}>{withLink(item)}</li>)}</ul>
               {result && <><h2>The result</h2><p>{result}</p></>}
-              {project.photos && <Gallery auto id="rsna" className="photos" label="RSNA 2019">{project.photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>}
               <div className="project-links">
                 {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}<Arrow /></a>}
                 {project.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
-              <SameCompany name={project.name} />
+              {project.photos && <Gallery auto id="rsna" className="photos" label="RSNA 2019">{project.photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>}
+              {/* The large picture or video comes after the text. When it is only the logo, it is already next to the facts. */}
+              {project.image !== project.logo?.image && (
+                <div className={`project-cover ${project.imageMode || ''}`}>
+                  {project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
+                </div>
+              )}
             </div>
           </div>
           {project.phases && <section><h2>Project phases</h2><Phases phases={project.phases} /></section>}
@@ -78,7 +76,7 @@ const ProjectPage: FC = () => {
         </>
       )}
 
-      <Link className="next" to={`/projects/${slug(next.name)}`}><small>Next project</small>{next.title || next.name}<Arrow /></Link>
+      <ProjectEnd name={project.name} />
     </CaseStudy>
   );
 };
