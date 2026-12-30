@@ -475,7 +475,7 @@ export const ContactDetails = styled.dl`
     flex-direction: column;
     justify-content: center;
     min-height: 420px;
-    padding-right: 54%;
+    padding-right: 486px;
 
     dd + dt { margin-top: 1.25rem; }
   }
@@ -483,29 +483,31 @@ export const ContactDetails = styled.dl`
   .globe {
     position: absolute;
     top: 50%;
-    right: 1.25rem;
-    width: 385px;
-    height: 385px;
+    right: -34px;
+    width: 500px;
+    height: 500px;
     overflow: visible;
     transform: translateY(-50%);
 
     .sea { fill: ${props => props.theme.colors.background}; stroke: ${props => props.theme.colors.border}; }
     .land { fill: ${props => props.theme.colors.textSecondary}; opacity: 0.28; }
     .home { fill: ${props => props.theme.colors.accent}; }
-    .dot, .head { fill: ${props => props.theme.colors.accent}; }
-    .route { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 2; stroke-linecap: round; }
+    .stop, .packet { fill: ${props => props.theme.colors.accent}; }
+    .route { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 1.8; stroke-dasharray: 5 5; opacity: 0.65; }
+    .pulse { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 2; transform-box: fill-box; transform-origin: center; }
 
     @media (prefers-reduced-motion: no-preference) {
-      .route { animation: fly 1.2s ease-out backwards; }
-      @keyframes fly { from { opacity: 0; stroke-dasharray: 0 1; } 40% { opacity: 1; } to { stroke-dasharray: 1 0; } }
+      .pulse { animation: pulse 2.6s ease-out infinite; }
+      @keyframes pulse { from { transform: scale(0.8); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
     }
+    @media (prefers-reduced-motion: reduce) { .packet { display: none; } }
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);
 
     .place { min-height: 0; padding: 1.5rem; }
-    .globe { position: static; display: block; width: 100%; height: auto; margin-top: 1.5rem; transform: none; }
+    .globe { position: static; display: block; width: 118%; height: auto; margin: 1rem 0 -1rem -9%; transform: none; }
   }
 `;
 
@@ -871,7 +873,7 @@ export const SearchDialog = styled.dialog`
 
 export const StrengthsGrid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -1103,8 +1105,9 @@ export const ScrumBoard = styled.div`
     .ring.small { stroke-width: 8; }
     .run { stroke: ${props => props.theme.colors.accent}; stroke-width: 15; stroke-dasharray: 32 68; transform-box: fill-box; transform-origin: center; }
     .run.daily { stroke: #1C8A4B; stroke-width: 8; }
-    .done { fill: #1C8A4B; }
-    .tick { stroke: #fff; stroke-width: 5; }
+    .market { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.border}; stroke-width: 2; }
+    .rise { stroke: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; stroke-width: 4.5; stroke-dasharray: 100; }
+    .area { fill: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; opacity: 0.16; }
     marker path { stroke: ${props => props.theme.colors.textSecondary}; stroke-width: 1.8; }
     .label { fill: ${props => props.theme.colors.text}; font-size: 16px; font-weight: 600; text-anchor: middle; }
     .big { font-size: 26px; }
@@ -1113,6 +1116,8 @@ export const ScrumBoard = styled.div`
   @media (prefers-reduced-motion: no-preference) {
     .run { animation: turn 9s linear infinite; }
     .run.daily { animation-duration: 3s; }
+    .rise { animation: rise-line 6s ease-in-out infinite; }
+    @keyframes rise-line { from { stroke-dashoffset: 100; } 45%, 100% { stroke-dashoffset: 0; } }
   }
 
   @media (max-width: 860px) {
