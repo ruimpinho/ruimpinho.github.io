@@ -34,6 +34,7 @@ const DayChart: FC = () => {
 
   return (
     <figure className="chart" ref={figure}>
+      <h3>A summer day with passing clouds</h3>
       <div className="switch" role="group" aria-label="Compare the same day">
         <button type="button" aria-pressed={!automated} onClick={() => choose(false)}>Before</button>
         <button type="button" aria-pressed={automated} onClick={() => choose(true)}>After</button>
@@ -75,7 +76,6 @@ const DayChart: FC = () => {
           <text x="319" y="188" textAnchor="middle">Oven</text>
           <text x="399" textAnchor="middle"><tspan x="399" y="200">EV</tspan><tspan x="399" dy="17">charging</tspan></text>
         </g>
-        <g className="callout"><text x="452" y="50" textAnchor="middle">Clouds</text></g>
       </svg>
       <p className="note">{automated ? smartHome.day.after : smartHome.day.before}</p>
     </figure>

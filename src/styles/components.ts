@@ -216,7 +216,6 @@ export const TimelineItem = styled.div`
         margin: 0.75rem 0 0;
         padding: 0;
         list-style: none;
-        opacity: 0.8;
       }
 
       li {
@@ -229,8 +228,15 @@ export const TimelineItem = styled.div`
 
       .logo {
         background: currentColor;
+        opacity: 0.8;
+        transition: background-color 0.25s, opacity 0.25s;
         -webkit-mask: center / contain no-repeat;
         mask: center / contain no-repeat;
+      }
+
+      li:hover .logo {
+        background: var(--tone, ${props => props.theme.colors.text});
+        opacity: 1;
       }
     }
 
@@ -1394,8 +1400,8 @@ export const CaseStudy = styled.article`
     li { padding: 0.9rem 0; border-top: 1px solid ${props => props.theme.colors.border}; }
     li strong { display: block; }
   }
-  .split + h3 { margin: 3rem 0 0; font-size: 1.5rem; }
-  .split + h3 + .chart { margin-top: 1.25rem; }
+  .split + .chart { margin-top: 3rem; }
+  .chart h3 { margin: 0 0 1.25rem; font-size: 1.5rem; }
 
   .chart {
     margin: 2.5rem 0 0;
@@ -1428,7 +1434,6 @@ export const CaseStudy = styled.article`
     rect.hit:hover { fill: ${props => props.theme.colors.text}; fill-opacity: 0.12; }
     .on-fill { pointer-events: none; }
     .on-fill text { fill: #fff; stroke: rgba(0, 0, 0, 0.55); stroke-width: 3px; paint-order: stroke; font-weight: 700; }
-    .callout text { fill: ${props => props.theme.colors.text}; font-weight: 700; }
     polyline { fill: none; stroke: #E09600; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   }
 
