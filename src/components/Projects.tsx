@@ -11,6 +11,8 @@ import { projects, slug } from '../content';
 
 const topics = ['All', ...new Set(projects.flatMap((p) => p.topics))];
 
+const pictures = (p: typeof projects[number]) => (p.gallery || []).map(({ src, alt, fit }) => <img key={src} className={fit} src={src} alt={alt} loading="lazy" />);
+
 const isWide = (p: typeof projects[number]) => Boolean(p.diagram || p.featured);
 
 // Between the full-width cards, the others share rows of two or three, so no row is left with a gap.
@@ -55,8 +57,9 @@ const Projects: FC = () => {
                 </div>
               ) : p.gallery && p.video ? (
                 <Gallery label={p.name}>
+                  {pictures(p).slice(0, 1)}
                   <Video id={p.video} title={p.name} />
-                  {p.gallery.map(({ src, alt, fit }) => <img key={src} className={fit} src={src} alt={alt} loading="lazy" />)}
+                  {pictures(p).slice(1)}
                 </Gallery>
               ) : p.video ? (
                 <Video id={p.video} title={p.name} />
