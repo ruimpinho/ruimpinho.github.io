@@ -142,6 +142,36 @@ export const TimelineItem = styled.div`
       margin-top: 0;
     }
 
+    .clients {
+      margin-top: 1.25rem;
+      color: ${props => props.theme.colors.textSecondary};
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.75rem;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        opacity: 0.8;
+      }
+
+      li {
+        display: flex;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .logo {
+        background: currentColor;
+        -webkit-mask: center / contain no-repeat;
+        mask: center / contain no-repeat;
+      }
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -441,6 +471,11 @@ export const Actions = styled.div`
     border-radius: 12px;
     border: 1px solid ${props => props.theme.colors.accent};
     font-weight: 600;
+  }
+
+  a svg {
+    margin-right: 0.6rem;
+    vertical-align: -0.15em;
   }
 
   a.primary {

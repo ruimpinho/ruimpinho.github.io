@@ -19,6 +19,23 @@ export const experience = [
       'Delivered ERP integrations and ensured compliance with local and international regulatory requirements.',
       'Mentored junior PMs and drove continuous process improvement initiatives.',
     ],
+    // Logos are drawn as single-colour masks, so only their shape matters.
+    clients: [
+      { name: 'Galp', logo: 'galp.png', width: 52, height: 24 },
+      { name: 'Volkswagen Group', logo: 'volkswagen.svg', width: 28, height: 28 },
+      { name: 'BMW Group', logo: 'bmw.svg', width: 30, height: 30 },
+      { name: 'Santander', logo: 'santander.png', width: 97, height: 17 },
+      { name: 'Millennium bcp', logo: 'millennium.png', width: 95, height: 22 },
+      { name: 'PRIO', logo: 'prio.png', width: 57, height: 20 },
+      { name: 'Sonae Financial Services' },
+      { name: 'Amer Sports', logo: 'amersports.svg', width: 113, height: 13 },
+      { name: 'eSPap', logo: 'espap.png', width: 69, height: 20 },
+      { name: 'TMP - Transportes Metropolitanos do Porto', logo: 'tmp.svg', width: 63, height: 18 },
+      { name: 'TMG Group', logo: 'tmg.png', width: 52, height: 24 },
+      { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
+      { name: 'Lusomorango', logo: 'lusomorango.png', width: 98, height: 16 },
+      { name: 'Outro Chão' },
+    ],
   },
   {
     years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',

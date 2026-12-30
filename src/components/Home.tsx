@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
+import { Icon, icons } from './Icon';
 import { summary, experience } from '../content';
 import ruipic from '../logo512.png';
 
@@ -27,7 +28,7 @@ const Home: FC = () => (
       <p>{summary}</p>
       <Actions>
         <a className="primary" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
-        <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a className="primary" href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
         <Link to="/contact">Contact</Link>
       </Actions>
     </HeroSection>
@@ -46,6 +47,20 @@ const Home: FC = () => (
             <h3>{job.role}</h3>
             <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
+            {job.clients && (
+              <div className="clients">
+                <small>Selected clients</small>
+                <ul>
+                  {job.clients.map(({ name, logo, width, height }) => (
+                    <li key={name} title={name}>
+                      {logo
+                        ? <span className="logo" role="img" aria-label={name} style={{ width, height, WebkitMaskImage: `url(/clients/${logo})`, maskImage: `url(/clients/${logo})` }} />
+                        : name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {job.tags && (
               <ul className="tags" aria-label="Tools and technologies">
                 {job.tags.map((tag) => <li key={tag}>{tag}</li>)}
