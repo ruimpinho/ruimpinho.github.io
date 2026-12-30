@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Gallery from './Gallery';
 import Phases from './Phases';
 import ProjectEnd from './ProjectEnd';
-import { projects, roseArticle, rosePictures, rsnaPhotos } from '../content';
+import { projects, roseArticle, rosePicture, rsnaPhotos } from '../content';
 
 const { phases = [], details } = projects.find(({ name }) => name === 'ROSE')!;
 
@@ -62,8 +62,9 @@ const RoseCase: FC = () => {
               <p>A lightweight robot arm holds the probe. The hardware limits its force to protect the patient.</p>
             </div>
           </div>
-          <div className="case-pictures">{rosePictures.map(({ src, alt, width, height }) => <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" />)}</div>
+          <div className="case-picture"><img {...rosePicture} alt={rosePicture.alt} loading="lazy" /></div>
           <p>Exam data is saved in formats that match the standards hospitals already use.</p>
+          <p>I explained this in a bit more detail in <a className="text-link" href={roseArticle} target="_blank" rel="noopener noreferrer">a blog post</a>.</p>
 
           <h2>What I did</h2>
           <ul>
@@ -76,7 +77,6 @@ const RoseCase: FC = () => {
           </p>
           <p className="project-links">
             <a href="https://rose.las.ipn.pt/" target="_blank" rel="noopener noreferrer">Official project site (in Portuguese)</a>
-            <a href={roseArticle} target="_blank" rel="noopener noreferrer">My article on telemedicine</a>
           </p>
           <Gallery auto id="rsna" className="photos" label="RSNA 2019">{rsnaPhotos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>
           <div className="video">

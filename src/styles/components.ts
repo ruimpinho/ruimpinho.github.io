@@ -1352,8 +1352,9 @@ export const CaseStudy = styled.article`
     li strong { display: block; color: ${props => props.theme.colors.text}; }
     > a { display: block; overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 20px; }
     img { display: block; width: 100%; height: auto; }
-    .pictures { padding: 1.75rem; border: 1px solid ${props => props.theme.colors.border}; border-radius: 20px; background: #fff; }
-    .pictures img + img { width: 220px; margin: 1.75rem auto 0; }
+    .article { margin-top: 1.5rem; }
+    .article a { text-decoration: underline; text-underline-offset: 3px; }
+    .picture { padding: 1.75rem; border: 1px solid ${props => props.theme.colors.border}; border-radius: 20px; background: #fff; }
 
     @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
 

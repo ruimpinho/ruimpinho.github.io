@@ -65,14 +65,15 @@ const ProjectPage: FC = () => {
           {project.phases && <section><h2>Project phases</h2><Phases phases={project.phases} /></section>}
           {project.videoGroups && <VideoWall groups={project.videoGroups} />}
           {project.tour && (
-            <section className={`tour ${project.tour.image || project.tour.pictures ? '' : 'wide'}`}>
+            <section className={`tour ${project.tour.image || project.tour.picture ? '' : 'wide'}`}>
               <div>
                 <h2>{project.tour.title}</h2>
                 <p className="lead">{project.tour.text}</p>
                 <ul>{project.tour.points.map(([name, text]) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
+                {project.tour.article && <p className="article">I explained this in a bit more detail in <a href={project.tour.article} target="_blank" rel="noopener noreferrer">a blog post</a>.</p>}
               </div>
               {project.tour.image && <a href={project.tour.image} target="_blank" rel="noopener noreferrer" title="Open the full image"><img src={project.tour.image} alt={project.tour.alt} loading="lazy" /></a>}
-              {project.tour.pictures && <div className="pictures">{project.tour.pictures.map(({ src, alt, width, height }) => <img key={src} src={src} alt={alt} width={width} height={height} loading="lazy" />)}</div>}
+              {project.tour.picture && <img className="picture" {...project.tour.picture} alt={project.tour.picture.alt} loading="lazy" />}
             </section>
           )}
         </>
