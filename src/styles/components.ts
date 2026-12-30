@@ -142,7 +142,20 @@ export const ProjectLinks = styled.nav`
 
   p { margin: 0 0 0.75rem; color: ${props => props.theme.colors.textSecondary}; font-size: 1.1rem; }
   ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.75rem; margin: 0; padding: 0; list-style: none; }
-  a { display: inline-flex; align-items: center; gap: 0.7rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; }
+  li a { display: inline-flex; align-items: center; gap: 0.7rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; }
+  .back {
+    display: inline-block;
+    margin-top: 2.25rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 999px;
+    background: ${props => props.theme.colors.panel};
+    color: ${props => props.theme.colors.text};
+    font-weight: 600;
+    transition: border-color 0.2s;
+
+    &:hover { border-color: ${props => props.theme.colors.text}; }
+  }
 `;
 
 export const TimelineItem = styled.div`
