@@ -1,7 +1,22 @@
 import React, { FC } from 'react';
+import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
 import { summary, experience } from '../content';
 import ruipic from '../logo512.png';
+
+const ExperienceBullet: FC<{ text: string; links?: { label: string; url: string }[] }> = ({ text, links }) => {
+  const phraseLink = links?.find(({ label }) => text.includes(label));
+  if (!phraseLink) return <>{text}</>;
+
+  const linkStart = text.indexOf(phraseLink.label);
+  return (
+    <>
+      {text.slice(0, linkStart)}
+      <a href={phraseLink.url} target="_blank" rel="noopener noreferrer">{phraseLink.label}</a>
+      {text.slice(linkStart + phraseLink.label.length)}
+    </>
+  );
+};
 
 const Home: FC = () => (
   <PageContainer>
@@ -13,7 +28,7 @@ const Home: FC = () => (
       <Actions>
         <a className="primary" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
         <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:rmapinho@gmail.com">Email</a>
+        <Link to="/contact">Contact</Link>
       </Actions>
     </HeroSection>
 
@@ -21,11 +36,24 @@ const Home: FC = () => (
       <h2>Experience</h2>
       {experience.map((job) => (
         <TimelineItem key={job.company}>
-          <div className="year">{job.years}</div>
+          <div className="job-meta">
+            <div className="year">{job.years}</div>
+            <img src={job.logo} alt="" />
+          </div>
           <div className="content">
             <h3>{job.role}</h3>
             <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
-            <ul>{job.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+            <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
+            {job.links && (
+              <p>
+                {job.links.map((link, index) => (
+                  <React.Fragment key={link.url}>
+                    {index > 0 && ' · '}
+                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
+                  </React.Fragment>
+                ))}
+              </p>
+            )}
           </div>
         </TimelineItem>
       ))}

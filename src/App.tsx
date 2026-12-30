@@ -19,7 +19,7 @@ const App = () => {
       <div className="App">
         <GlobalStyle />
         <NavbarComp toggleTheme={toggleTheme} />
-        <Footer toggleTheme={toggleTheme} />
+        <Footer />
       </div>
     </ThemeProvider>
   );

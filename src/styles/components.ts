@@ -37,12 +37,17 @@ export const HeroSection = styled.section`
   }
 
   img {
-    width: 150px;
-    height: 150px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
     object-fit: cover;
     margin: 2rem auto;
     border: 2px solid ${props => props.theme.colors.border};
+
+    @media (max-width: 480px) {
+      width: 180px;
+      height: 180px;
+    }
   }
 `;
 
@@ -56,7 +61,9 @@ export const TimelineSection = styled.section`
 `;
 
 export const TimelineItem = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: start;
   gap: 2rem;
   margin-bottom: 3rem;
   padding: 2rem;
@@ -71,20 +78,34 @@ export const TimelineItem = styled.div`
   }
 
   @media (max-width: 768px) {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 0.5rem;
     padding: 1.5rem;
+  }
+
+  .job-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 
   .year {
     font-weight: 700;
     color: ${props => props.theme.colors.accent};
     font-size: 1.25rem;
-    white-space: nowrap;
+  }
+
+  .job-meta img {
+    width: 112px;
+    height: 58px;
+    object-fit: contain;
+    padding: 5px;
+    background: #fff;
+    border-radius: 4px;
   }
 
   .content {
-    flex: 1;
     min-width: 0;
 
     h3 {
@@ -140,8 +161,29 @@ export const ProjectCard = styled.div`
 
   iframe {
     width: 100%;
-    height: 250px;
+    aspect-ratio: 16 / 9;
+    display: block;
+    height: auto;
     border: none;
+  }
+
+  .project-preview {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #fff;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &.contain img {
+      object-fit: contain;
+      padding: 2rem;
+    }
   }
 
   .project-info {
@@ -151,6 +193,28 @@ export const ProjectCard = styled.div`
       margin-top: 0;
       margin-bottom: 0.75rem;
       color: ${props => props.theme.colors.text};
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .project-year {
+      flex: 0 0 auto;
+      color: ${props => props.theme.colors.textSecondary};
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .project-details {
+      margin: 0.75rem 0 0;
+      padding-left: 1.1rem;
+      color: ${props => props.theme.colors.textSecondary};
+      font-size: 0.875rem;
+
+      li + li {
+        margin-top: 0.3rem;
+      }
     }
 
     p {
@@ -171,7 +235,13 @@ export const ContactButtons = styled.div`
     flex-direction: column;
   }
 
-  button {
+  a {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
     padding: 0.875rem 2rem;
     background: ${props => props.theme.colors.accent};
     color: white;
@@ -179,21 +249,28 @@ export const ContactButtons = styled.div`
     border-radius: 12px;
     font-size: 1rem;
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
       opacity: 0.85;
       transform: translateY(-2px);
+      color: white;
     }
 
     &:active {
       transform: translateY(0);
     }
-  }
 
-  a button {
-    width: 100%;
+    &.dark {
+      background: ${props => props.theme.colors.text};
+      color: ${props => props.theme.colors.background};
+
+      &:hover {
+        color: ${props => props.theme.colors.background};
+      }
+    }
   }
 `;
 
