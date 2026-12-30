@@ -2,8 +2,8 @@ import React, { FC, FormEvent, useState } from 'react';
 import { ContactCard } from '../styles/components';
 
 // Address of the Google Apps Script that delivers the message and sends the automatic reply. It is public by design:
-// the script only writes to Rui, with daily limits. While empty, the form opens the visitor's own email app.
-const ENDPOINT = '';
+// the script only writes to Rui, with daily limits. If it is empty, the form opens the visitor's own email app.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxO3BBOXUk1rqejWswHuKH4ulKS1MaPxlLVnG7FBW8A0EahbdgOx6ACFWIrdSnsKZmO6g/exec';
 
 type Status = 'idle' | 'sending' | 'sent' | 'opened' | 'failed';
 
