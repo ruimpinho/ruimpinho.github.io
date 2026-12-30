@@ -450,7 +450,7 @@ export const projects: Project[] = [
   {
     name: 'PhysioSensing', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
     logo: { image: '/logos/physiosensing.svg', background: '#fff' },
-    text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF, and made its protocol, app and virtual reality videos.',
+    text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
     videoGroups: [
       {
