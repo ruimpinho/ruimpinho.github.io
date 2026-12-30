@@ -279,7 +279,7 @@ interface Project {
   meaning?: string;
   // Words in "What I did" that link to another project page.
   mention?: { words: string; project: string };
-  details: { facts: [string, string][]; did: string[]; result?: string };
+  details: { facts: [string, string][]; about?: string; did: string[]; result?: string };
   tour?: { title: string; text: string; image?: string; alt?: string; pictures?: { src: string; alt: string; width: number; height: number }[]; points: [string, string][] };
 }
 
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     details: {
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
-        'Manage the project alongside REDs, its sister project with the interactive resources.',
+        'Joined during execution. I manage the project alongside REDs, its sister project with the interactive resources.',
         'Turn the public specification into delivered features with the technical team, and implement changes on the platform myself.',
         'Implement the taxonomies behind search and discovery, by subject, school year and curriculum.',
         'Manage the content lifecycle, from planning and publication to data quality and consistency.',
@@ -349,7 +349,8 @@ export const projects: Project[] = [
     details: {
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
-        'Manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
+        'Joined during execution. I manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
+        'Coordinate the stakeholders and keep the work aligned with the goals of the contract.',
         'Work directly with the technical team to meet the public specification.',
         'Follow a Scrum-based approach, as the specification requires.',
       ],
@@ -389,10 +390,15 @@ export const projects: Project[] = [
     ],
     details: {
       facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Consortium', 'Broadvoice and Instituto de Telecomunicações'], ['Period', '2021 - 2023'], ['Budget', '€950,340, of which €565,398 from the EU'], ['Approach', 'Waterfall'], ['Funding', 'COMPETE 2020, through Portugal 2020 and the EU (ERDF)']],
+      about: 'Contact centers depend on real-time communication, where every delay is noticed. TWIN researched a single way to manage services and infrastructure in a hybrid cloud, from local equipment to remote data centers, with clear limits for latency and jitter. The goal was to improve an existing product, prepare a new one and advance the research in the field.',
       did: [
-        'Managed the project between the company and the research institute.',
+        'Joined during execution and managed the project between the company and the research institute.',
+        'Kept the consortium aligned with the goals of the original proposal.',
+        'Coordinated the stakeholders on both sides, from research to product development.',
         'Coordinated distributed IT teams across several time zones.',
+        'Wrote technical reports about the work carried out.',
       ],
+      result: 'The project was completed in 2023, after two and a half years of research and development.',
     },
   },
   {
@@ -401,16 +407,17 @@ export const projects: Project[] = [
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
-    moreLinks: [{ label: 'SmartX selection (in Portuguese)', url: 'https://portugaltextil.com/inovacao-lusa-distingue-se-na-europa/' }],
+    moreLinks: [{ label: 'SmartX selection (in Portuguese)', url: 'https://portugaltextil.com/inovacao-lusa-distingue-se-na-europa/' }, { label: 'About SmartX', url: 'https://www.textile-platform.eu/news/smartx-the-european-smart-textiles-accelerator' }],
     details: {
-      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020']],
+      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020'], ['Selection', 'One of 6 projects chosen, from 43 eligible']],
+      about: 'Patients who spend a long time in bed can develop pressure ulcers. BodyCare is a mattress cover for hospital beds with pressure sensors in the textile. It measures the critical parameters, and the software alerts the medical team when the patient needs to be moved. Sensing Future developed it with Nanopaint, a Portuguese company that makes functional inks and printed sensors.',
       did: [
-        'Took part in defining the scope.',
-        'Wrote the funding proposal.',
-        'Managed the project.',
-        'Coordinated its stakeholders.',
+        'Took part in defining the scope and wrote the funding proposal.',
+        'Managed the project between the two companies.',
+        'Coordinated the stakeholders and kept the work aligned with the goals of the proposal.',
+        'Wrote technical reports about the work carried out.',
       ],
-      result: 'The proposal I wrote was funded by SmartX.',
+      result: 'The proposal I wrote was one of the six that SmartX funded in its third and last call, from 43 eligible projects across Europe.',
     },
   },
   {
@@ -429,9 +436,10 @@ export const projects: Project[] = [
     ],
     details: {
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Period', '2020 - 2023'], ['Budget', '€2.5M, of which €1.5M from public funding'], ['Funding', 'AAL, the European Active Assisted Living Programme']],
+      about: 'Most older adults mourn for some time and then continue their lives. Others cannot process the loss of their partner, and prolonged grief can lead to loneliness, depression and heart problems. LEAVES combines an online grief programme, guided by a virtual agent, with support from care professionals when a person is not doing well.',
       did: [
-        'Managed Sensing Future\'s part of the project.',
-        'Wrote its work packages.',
+        'Managed Sensing Future\'s part of the project, in line with the goals of the proposal.',
+        'Wrote its work packages and technical reports.',
         'Built the project\'s full website.',
         'Handled the company\'s communication, to keep partners, stakeholders and final users aligned in three countries.',
       ],
@@ -468,8 +476,11 @@ export const projects: Project[] = [
     ],
     details: {
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies (lead), University of Coimbra, Luz Saúde and Instituto Pedro Nunes'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Approach', 'Waterfall'], ['Funding', 'Centro 2020, through Portugal 2020 and the EU (ERDF)']],
+      about: 'Few doctors specialise in ultrasound, and many patients live far from one. With ROSE, the doctor moves a probe in one place, a robot arm repeats the movement on the patient in another, and the ultrasound image comes back live.',
       did: [
         'Managed the project across a company, a university, a healthcare group and a research institute.',
+        'Kept the consortium aligned with the goals of the original proposal.',
+        'Coordinated the stakeholders and wrote technical reports about the work carried out.',
         'Co-developed the web interface and the backend.',
         'Worked on the video transmission, using a medical-device SDK.',
       ],
@@ -517,6 +528,7 @@ export const projects: Project[] = [
     ],
     details: {
       facts: [['Role', 'Junior Frontend Developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2021'], ['Technology', 'C# and WPF'], ['Measures', 'Plantar pressure, centre of pressure, sway and weight distribution'], ['Used in', 'Vestibular, neurological and orthopaedic rehabilitation, and sports medicine']],
+      about: 'PhysioSensing is a balance and pressure platform with its own software. The patient stands on the platform and follows their own balance on the screen, while the professional evaluates, sets exercises or uses games for rehabilitation.',
       did: [
         'Coordinated the launch of new features with the sales team.',
         'Developed new evaluation protocols in C# and WPF.',

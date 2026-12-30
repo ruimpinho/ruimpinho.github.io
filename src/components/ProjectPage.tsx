@@ -20,7 +20,7 @@ const ProjectPage: FC = () => {
   const project = projects.find(({ name }) => slug(name) === slug(id));
   if (!project) return <Redirect to="/" />;
 
-  const { facts, did, result } = project.details;
+  const { facts, about, did, result } = project.details;
   const { mention } = project;
   const withLink = (item: string) => {
     if (!mention || !item.includes(mention.words)) return item;
@@ -45,6 +45,7 @@ const ProjectPage: FC = () => {
               {project.seals && <div className="seals">{project.seals.map(({ image, alt, width, height, background }) => <img key={image} src={image} alt={alt} width={width} height={height} style={{ background }} loading="lazy" />)}</div>}
             </div>
             <div>
+              {about && <><h2>The project</h2><p>{about}</p></>}
               <h2>What I did</h2>
               <ul>{did.map((item) => <li key={item}>{withLink(item)}</li>)}</ul>
               {result && <><h2>The result</h2><p>{result}</p></>}
