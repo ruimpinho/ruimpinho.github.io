@@ -81,8 +81,8 @@ export const HeroSection = styled.section`
   }
 
   img {
-    width: 200px;
-    height: 200px;
+    width: 240px;
+    height: 240px;
     border-radius: 50%;
     object-fit: cover;
     margin: 2rem auto;
@@ -575,6 +575,12 @@ export const ContactCard = styled.form`
   button:disabled { opacity: 0.6; }
 
   @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+`;
+
+export const AboutMe = styled(TimelineSection)`
+  > p { max-width: 46rem; margin: 0 auto 1rem; font-size: 1.1rem; line-height: 1.7; }
+  > p:last-child { margin-bottom: 0; }
+  > h2 { margin-bottom: 1.5rem; }
 `;
 
 export const PetGrid = styled.div`
