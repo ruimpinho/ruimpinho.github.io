@@ -5,7 +5,7 @@ import { Arrow } from './Icon';
 import Phases from './Phases';
 import { smartHome } from '../content';
 
-const { facts, returns, phases, brands, rooms, together, cameras } = smartHome;
+const { facts, returns, phases, integrations, rooms, together, cameras } = smartHome;
 
 const SmartHome: FC = () => {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -34,14 +34,28 @@ const SmartHome: FC = () => {
       <section>
         <h2>Project phases</h2>
         <Phases phases={phases} />
-        <h3 className="brands-title">Integrations I use</h3>
-        <ul className="brands">
-          {brands.map(([name, logo, url]) => (
-            <li key={name}>
-              <a href={url} target="_blank" rel="noopener noreferrer"><img src={`/integrations/${logo}.png`} alt="" width="28" height="28" loading="lazy" />{name}<Arrow /></a>
-            </li>
+      </section>
+
+      <section>
+        <h2>Integrations I use</h2>
+        <p className="lead">Everything runs on <a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant</a>, an open source platform. These are some of the integrations that connect it to my devices and data.</p>
+        <div className="integrations">
+          {integrations.map(({ title, items }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {items.map(([name, logo, url, use]) => (
+                  <li key={name}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      <img src={`/integrations/${logo}.png`} alt="" width="40" height="40" loading="lazy" />
+                      <span><strong>{name}<Arrow /></strong>{use}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section>
