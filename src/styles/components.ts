@@ -1045,9 +1045,9 @@ export const PersonalCard = styled(ScrumBoard)`
   }
 
   .node { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
-  text { fill: ${props => props.theme.colors.text}; font-size: 15px; font-weight: 600; text-anchor: middle; }
-  .hub { fill: ${props => props.theme.colors.accent}; }
-  .house { stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  text { fill: ${props => props.theme.colors.text}; font-size: 14px; font-weight: 600; text-anchor: middle; }
+  .hub { fill: #fff; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
+  .tile { fill: #fff; }
   .wire { stroke: ${props => props.theme.colors.accent}; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
   .wire.out { stroke: #1C8A4B; }
 
