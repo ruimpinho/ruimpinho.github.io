@@ -947,13 +947,15 @@ export const Slides = styled.div`
   &.photos .strip > img { object-fit: contain; object-position: center; }
 `;
 
-// Videos that play in place, a few per row.
+// A panel with videos that play in place, a few per row.
 export const VideoGrid = styled.div`
-  margin-top: 3.5rem;
+  ${panel}
+  margin-top: 1.5rem;
+  &:first-child { margin-top: 3.5rem; }
 
   h2 { margin: 0 0 0.5rem; }
   > p { max-width: 720px; color: ${props => props.theme.colors.textSecondary}; }
-  ul { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 1.5rem 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  ul { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1.5rem 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
   li:has(iframe) { grid-column: 1 / -1; }
   button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 16px; background: #000; }
   button img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
