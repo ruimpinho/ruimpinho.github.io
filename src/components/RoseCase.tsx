@@ -2,6 +2,7 @@ import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Gallery from './Gallery';
 import Phases from './Phases';
+import SameCompany from './SameCompany';
 import { projects, rsnaPhotos } from '../content';
 
 const { phases = [] } = projects.find(({ name }) => name === 'ROSE')!;
@@ -93,6 +94,7 @@ const RoseCase: FC = () => {
           <p className="project-links">
             <a href="https://rose.las.ipn.pt/" target="_blank" rel="noopener noreferrer">Official project site (in Portuguese)</a>
           </p>
+          <SameCompany name="ROSE" />
         </div>
       </div>
 

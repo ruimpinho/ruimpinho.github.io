@@ -273,6 +273,8 @@ interface Project {
   phases?: Phase[];
   diagram?: boolean;
   title?: string;
+  // Words in "What I did" that link to another project page.
+  mention?: { words: string; project: string };
   details: { facts: [string, string][]; did: string[]; result?: string };
   tour?: { title: string; text: string; image?: string; alt?: string; points: [string, string][] };
 }
@@ -291,6 +293,7 @@ export const projects: Project[] = [
   {
     name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/ea-resources.jpg',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
+    mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }],
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
@@ -325,6 +328,7 @@ export const projects: Project[] = [
   {
     name: 'Recursos Educativos Digitais (REDs)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/gired.jpg',
     logo: { image: '/logos/gired.png', background: '#fff' },
+    mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }],
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',

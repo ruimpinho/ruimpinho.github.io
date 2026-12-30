@@ -4,6 +4,7 @@ import { CaseStudy } from '../styles/components';
 import { Arrow } from './Icon';
 import Gallery from './Gallery';
 import Phases from './Phases';
+import SameCompany from './SameCompany';
 import SmartHome from './SmartHome';
 import Video from './Video';
 import VideoWall from './VideoWall';
@@ -22,6 +23,12 @@ const ProjectPage: FC = () => {
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   const { facts, did, result } = project.details;
+  const { mention } = project;
+  const withLink = (item: string) => {
+    if (!mention || !item.includes(mention.words)) return item;
+    const [before, after] = item.split(mention.words);
+    return <>{before}<Link to={`/projects/${slug(mention.project)}`}>{mention.words}</Link>{after}</>;
+  };
 
   return (
     <CaseStudy key={id}>
@@ -46,13 +53,14 @@ const ProjectPage: FC = () => {
             </div>
             <div>
               <h2>What I did</h2>
-              <ul>{did.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul>{did.map((item) => <li key={item}>{withLink(item)}</li>)}</ul>
               {result && <><h2>The result</h2><p>{result}</p></>}
               {project.photos && <Gallery auto id="rsna" className="photos" label="RSNA 2019">{project.photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>}
               <div className="project-links">
                 {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}<Arrow /></a>}
                 {project.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
+              <SameCompany name={project.name} />
             </div>
           </div>
           {project.phases && <section><h2>Project phases</h2><Phases phases={project.phases} /></section>}
