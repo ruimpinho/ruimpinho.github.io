@@ -126,7 +126,7 @@ export const scrum = {
     { name: 'Sprint reviews', text: 'showed finished work to stakeholders and gathered feedback.' },
     { name: 'Retrospectives', text: 'turned what we learned into the next improvement.' },
   ],
-  today: 'Today, both national education projects I work on follow a Scrum-based approach.',
+  today: 'Today, both national education projects I work on follow a Scrum-based approach. I treat each iteration as a step up in value, with the return on investment (ROI) in view.',
 };
 
 // How the work was delivered over the years, for the roadmap.
@@ -147,6 +147,14 @@ export const strengths = [
   {
     title: 'Autonomy from A to Z',
     text: 'I take projects from idea to result with little supervision, within the agreed timeline.',
+  },
+  {
+    title: 'Return on investment',
+    text: 'I plan with the budget and the return on investment (ROI) in mind, and have managed projects with a combined budget above €6M.',
+  },
+  {
+    title: 'Oversight of results',
+    text: 'I supervise what teams and suppliers deliver, compare it with what was agreed and raise the bar in each iteration.',
   },
   {
     title: 'Business development',
