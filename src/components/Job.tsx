@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import { Link, Redirect, useParams } from 'react-router-dom';
-import { PageContainer, TimelineItem } from '../styles/components';
+import { PageContainer, Scale, TimelineItem } from '../styles/components';
 import ExperienceBullet from './ExperienceBullet';
 import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
@@ -25,6 +25,7 @@ const Job: FC = () => {
       </p>
       <TimelineItem className="job-card">
       <div className="content">
+        {job.facts && <Scale>{job.facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</Scale>}
         <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
         {job.clients && (
           <div className="clients">

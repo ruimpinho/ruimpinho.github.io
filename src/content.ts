@@ -27,7 +27,17 @@ export const stats = [
 // Public tender document, hosted by the Directorate-General for Education.
 const RED_SPEC = 'https://www.dge.mec.pt/sites/default/files/Noticias_documentos/ce_clpq_01_2025_dge_red_prr.pdf';
 
-export const experience = [
+interface Job {
+  years: string; role: string; company: string; url: string; logo: string; bullets: string[];
+  facts?: [string, string][];
+  clients?: { name: string; logo: string; width: number; height: number; tone?: string }[];
+  media?: { label: string; image: string; url: string }[];
+  inlineLinks?: { label: string; url: string }[];
+  links?: { name: string; url: string }[];
+  tags?: string[];
+}
+
+export const experience: Job[] = [
   {
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
@@ -47,9 +57,10 @@ export const experience = [
   },
   {
     years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
+    facts: [['50+', 'projects managed in total'], ['30+', 'overlapping projects'], ['10+', 'clients in parallel']],
     bullets: [
       'Main point of contact for a portfolio of enterprise clients, with many subprojects active at the same time.',
-      'Led 40+ end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.',
+      'Led end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.',
       'Led steering committees and handled client escalations.',
       'Coordinated user acceptance testing (UAT), go-live and hypercare.',
       'Delivered ERP integrations in line with local and international regulatory requirements.',

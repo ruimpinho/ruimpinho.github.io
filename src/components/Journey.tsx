@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import ExperienceBullet from './ExperienceBullet';
+import { Scale } from '../styles/components';
 import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
 import { scrollToStop } from '../utils/journey';
@@ -31,6 +32,7 @@ const Journey: FC = () => (
                 <p>{job.company}, {job.years}</p>
               </div>
               <div className="what">
+                {job.facts && <Scale>{job.facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</Scale>}
                 <ul>{job.bullets.slice(0, 3).map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
                 {job.media && (
                   <div className="shots">

@@ -1493,3 +1493,11 @@ export const CaseStudy = styled.article`
     .chart text { font-size: 17px; }
   }
 `;
+
+// The scale of a job in a few large numbers.
+export const Scale = styled.ul`
+  &&&& { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+  &&&& li { margin: 0; padding: 0; border: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; line-height: 1.4; }
+  &&&& li::before { content: none; }
+  strong { display: block; color: ${props => props.theme.colors.text}; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.2; }
+`;
