@@ -1,6 +1,6 @@
 import { useHistory } from 'react-router-dom';
 
-// Opens a page, scrolls to one of its cards and highlights it briefly.
+// Opens a page, scrolls to one of its sections, or to a card, which is highlighted briefly.
 export default function useGoTo() {
   const history = useHistory();
   return (path: string, id?: string) => {
@@ -9,7 +9,8 @@ export default function useGoTo() {
     setTimeout(() => {
       const target = id && document.getElementById(id);
       if (!target) return;
-      target.scrollIntoView({ block: 'center' });
+      target.scrollIntoView({ block: target.matches('section') ? 'start' : 'center' });
+      if (target.matches('section')) return;
       target.classList.add('found');
       setTimeout(() => target.classList.remove('found'), 2400);
     }, 80);

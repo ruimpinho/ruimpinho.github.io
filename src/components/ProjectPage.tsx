@@ -6,7 +6,7 @@ import SmartHome from './SmartHome';
 import Video from './Video';
 import { projects, slug } from '../content';
 
-const back = '/about';
+const back = '/projects';
 
 // One page per project, opened from its card.
 const ProjectPage: FC = () => {

@@ -17,7 +17,7 @@ export const pages: Page[] = [
   },
   {
     path: '/about',
-    title: `Skills, tools and projects | ${name}`,
+    title: `Skills, tools and education | ${name}`,
     description: 'Project, stakeholder and budget management skills, AI tools, certifications and technical background of Rui Pinho, Senior IT Project Manager.',
   },
   {
@@ -25,6 +25,7 @@ export const pages: Page[] = [
     title: `Contact | ${name}, remote from Portugal`,
     description: 'Contact Rui Pinho, Senior IT Project Manager in Portugal, for remote full-time roles or B2B contracts with companies worldwide.',
   },
+  { path: '/projects', title: `Projects | ${name}`, description: 'Projects led by Rui Pinho in education, cloud, healthcare, research and robotics.' },
   ...projects.map((project) => ({
     path: `/projects/${slug(project.name)}`,
     title: `${project.title || project.name} | ${name}`,

@@ -1,13 +1,7 @@
-import React, { FC, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { PageContainer, Panel, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar, Chips, StrengthsGrid } from '../styles/components';
-import { Arrow } from './Icon';
-import Flow from './Flow';
+import React, { FC } from 'react';
+import { PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
 import Tools from './Tools';
-import PetProjects from './PetProjects';
-import Video from './Video';
-import { withTransition } from '../utils/motion';
-import { skills, languages, certifications, projects, strengths, slug } from '../content';
+import { skills, languages, certifications, strengths } from '../content';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
   <Bar level={level}>
@@ -18,59 +12,10 @@ const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level
   </Bar>
 );
 
-const topics = ['All', ...new Set(projects.flatMap((p) => p.topics))];
-
-const Projects: FC<{ topic: string; setTopic: (topic: string) => void }> = ({ topic, setTopic }) => {
-  const filter = (next: string) => {
-    document.documentElement.classList.add('filtering');
-    const done = () => document.documentElement.classList.remove('filtering');
-    const transition = withTransition(() => setTopic(next));
-    if (transition) transition.finished.finally(done);
-    else done();
-  };
-
-  return (
-    <>
-      <Chips role="group" aria-label="Filter projects by topic">
-        {topics.map((name) => (
-          <button key={name} type="button" aria-pressed={name === topic} onClick={() => filter(name)}>{name}</button>
-        ))}
-      </Chips>
-      <ProjectsGrid>
-        {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
-          <ProjectCard key={p.name} id={slug(p.name)} className="project reveal" style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
-            {p.image ? (
-              <div className={`project-preview ${p.imageMode || ''}`}>
-                <img src={p.image} alt={`${p.name} preview`} />
-              </div>
-            ) : p.video ? (
-              <Video id={p.video} title={p.name} />
-            ) : p.diagram ? (
-              <Flow />
-            ) : null}
-            <div className="project-info">
-              <h4>{p.name}<small className="project-year">{p.year}</small></h4>
-              <p>{p.text}</p>
-              {p.note && <p className="project-note">{p.note}</p>}
-              <div className="project-links">
-                <Link className="main-link" to={`/projects/${slug(p.name)}`} aria-label={`Find more about ${p.name}`}>Find more<Arrow /></Link>
-                {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>}
-                {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
-              </div>
-            </div>
-          </ProjectCard>
-        ))}
-      </ProjectsGrid>
-    </>
-  );
-};
-
 const About: FC = () => {
-  const [topic, setTopic] = useState('All');
-
   return (
     <PageContainer>
-      <h1 className="visually-hidden">Skills, tools and projects</h1>
+      <h1 className="visually-hidden">Skills, tools and education</h1>
       <TimelineSection id="tools">
         <h2>Tools and technologies</h2>
         <Tools />
@@ -94,16 +39,6 @@ const About: FC = () => {
         <StrengthsGrid>
           {strengths.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
         </StrengthsGrid>
-      </TimelineSection>
-
-      <TimelineSection id="projects">
-        <h2>Projects</h2>
-        <Projects topic={topic} setTopic={setTopic} />
-      </TimelineSection>
-
-      <TimelineSection id="pet-projects">
-        <h2>Small pet projects</h2>
-        <PetProjects />
       </TimelineSection>
 
       <TimelineSection id="education" className="compact">

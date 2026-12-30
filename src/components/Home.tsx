@@ -43,7 +43,7 @@ const Home: FC = () => (
       <Roadmap />
     </TimelineSection>
 
-    <TimelineSection>
+    <TimelineSection id="experience">
       <h2>Experience</h2>
       {experience.map((job) => (
         <TimelineItem key={job.company} id={slug(job.company)} className="reveal">
@@ -94,6 +94,9 @@ const Home: FC = () => (
           </div>
         </TimelineItem>
       ))}
+      <Actions>
+        <Link to="/projects">Find more about the projects I was involved in<Arrow /></Link>
+      </Actions>
     </TimelineSection>
 
     <TimelineSection id="scrum">

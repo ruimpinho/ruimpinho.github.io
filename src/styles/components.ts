@@ -106,7 +106,7 @@ export const TimelineSection = styled.section`
   ${panel}
   margin-block: 2.5rem;
 
-  > h2 {
+  > h1, > h2 {
     margin: 0 0 2.5rem;
     text-align: center;
   }
@@ -631,9 +631,15 @@ export const ToolsBand = styled.div`
   }
   .row-band::-webkit-scrollbar { display: none; }
 
-  ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; opacity: 0.85; }
+  ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
   li { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.75rem 2.75rem 0.75rem 0; color: ${props => props.theme.colors.textSecondary}; font-weight: 600; white-space: nowrap; }
+  li svg, li { transition: color 0.25s ease, opacity 0.25s ease; }
+  li { opacity: 0.85; }
   li svg { opacity: 0.85; }
+  @media (hover: hover) {
+    li:hover { opacity: 1; color: ${props => props.theme.colors.text}; }
+    li:hover svg { opacity: 1; color: var(--tone, currentColor); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .row-band { -webkit-mask-image: none; mask-image: none; }
@@ -740,6 +746,8 @@ export const Actions = styled.div`
     margin-right: 0.6rem;
     vertical-align: -0.15em;
   }
+
+  a .arrow { margin: 0 0 0 0.5rem; vertical-align: 0; }
 
   a.primary {
     background: ${props => props.theme.colors.accent};

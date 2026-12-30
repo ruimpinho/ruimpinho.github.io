@@ -10,6 +10,7 @@ const VIEW = { lon: -12, lat: 32 };
 const CLOSE = 2.2;
 const HOLD = 1000;
 const AWAY = 4500;
+const MAX_ZOOM = 4;
 const SWAY = { angle: 32, period: 40000 };
 // Places Rui works with or can work with remotely.
 const PLACES: [string, number, number][] = [
@@ -66,8 +67,52 @@ const Globe: FC = () => {
   const { title } = useContext(ThemeContext);
   const palette = useRef(PALETTES.light);
   palette.current = PALETTES[title === 'dark' ? 'dark' : 'light'];
-  const view = useRef({ ...VIEW, zoom: 1, intro: -1, sway: 0, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false });
+  const view = useRef({ ...VIEW, zoom: 1, intro: -1, sway: 0, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false, pinch: 0 });
+  const fingers = useRef(new Map<number, { x: number; y: number }>());
   const redraw = useRef<() => void>(() => undefined);
+
+  const zoomBy = (factor: number) => {
+    const v = view.current;
+    v.zoom = Math.max(1, Math.min(MAX_ZOOM, v.zoom * factor));
+    v.intro = -1; // zooming by hand ends the opening
+    v.speed = 0;
+    v.touched = performance.now();
+    redraw.current();
+  };
+
+  // A pinch over the globe zooms the globe. Everywhere else it still zooms the page.
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return undefined;
+    const touch = (event: TouchEvent) => { if (event.touches.length > 1 && event.cancelable) event.preventDefault(); };
+    // Browsers report a trackpad pinch as a wheel turn with the control key.
+    const wheel = (event: WheelEvent) => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      zoomBy(Math.exp(-Math.max(-40, Math.min(40, event.deltaY)) * 0.01));
+    };
+    // Safari has its own events, which on a phone come on top of the two fingers.
+    let scale = 1;
+    const gesture = (event: Event) => {
+      event.preventDefault();
+      const next = (event as Event & { scale: number }).scale;
+      if (event.type === 'gesturechange' && !fingers.current.size) zoomBy(next / scale);
+      scale = next;
+    };
+    const options = { passive: false };
+    el.addEventListener('touchstart', touch, options);
+    el.addEventListener('touchmove', touch, options);
+    el.addEventListener('wheel', wheel, options);
+    el.addEventListener('gesturestart', gesture, options);
+    el.addEventListener('gesturechange', gesture, options);
+    return () => {
+      el.removeEventListener('touchstart', touch);
+      el.removeEventListener('touchmove', touch);
+      el.removeEventListener('wheel', wheel);
+      el.removeEventListener('gesturestart', gesture);
+      el.removeEventListener('gesturechange', gesture);
+    };
+  }, []);
 
   useEffect(() => {
     const el = canvas.current;
@@ -199,8 +244,8 @@ const Globe: FC = () => {
           v.lon = VIEW.lon - SWAY.angle * ease * Math.sin((2 * Math.PI * v.sway) / SWAY.period);
           v.lat += (VIEW.lat - v.lat) * ease * Math.min(elapsed / 900, 1);
         }
-        // Some seconds after the last touch, Portugal comes back to the front.
-        if (v.touched && time - v.touched > 5000) {
+        // Some seconds after the last touch, Portugal comes back to the front. A closer look gets more time.
+        if (v.touched && time - v.touched > (v.zoom > 1.05 ? 10000 : 5000)) {
           const gap = ((VIEW.lon - v.lon + 540) % 360 + 360) % 360 - 180;
           v.lon += gap * 0.04;
           v.lat += (VIEW.lat - v.lat) * 0.04;
@@ -242,13 +287,23 @@ const Globe: FC = () => {
     redraw.current();
   };
   const down = (event: PointerEvent<HTMLCanvasElement>) => {
-    Object.assign(view.current, { drag: true, speed: 0, pointer: place(event) });
+    fingers.current.set(event.pointerId, place(event));
+    Object.assign(view.current, { drag: true, speed: 0, pointer: place(event), pinch: 0 });
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const move = (event: PointerEvent<HTMLCanvasElement>) => {
     const v = view.current;
     const now = place(event);
-    if (!v.drag) return;
+    if (!fingers.current.has(event.pointerId)) return;
+    fingers.current.set(event.pointerId, now);
+    if (fingers.current.size > 1) {
+      const [a, b] = [...fingers.current.values()];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      if (v.pinch) zoomBy(distance / v.pinch);
+      v.pinch = distance;
+      v.pointer = null;
+      return;
+    }
     if (v.pointer) {
       // A page scroll that starts on the globe must not end the opening.
       if (v.intro >= 0 && Math.abs(now.x - v.pointer.x) < 5) return;
@@ -259,8 +314,18 @@ const Globe: FC = () => {
     }
     v.pointer = now;
   };
-  const up = () => { view.current.drag = false; };
+  const up = (event: PointerEvent<HTMLCanvasElement>) => {
+    fingers.current.delete(event.pointerId);
+    // The finger that stays goes on turning the globe from where it is.
+    Object.assign(view.current, { drag: fingers.current.size > 0, pointer: null, pinch: 0 });
+  };
   const key = (event: KeyboardEvent) => {
+    const zoom = !event.ctrlKey && !event.metaKey && { '+': 1.25, '=': 1.25, '-': 0.8 }[event.key];
+    if (zoom) {
+      event.preventDefault();
+      zoomBy(zoom);
+      return;
+    }
     const step = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[event.key];
     if (!step) return;
     event.preventDefault();
@@ -270,7 +335,7 @@ const Globe: FC = () => {
   return (
     <canvas
       ref={canvas} className="globe" role="img" tabIndex={0}
-      aria-label={`Globe with connections between Portugal and ${PLACES.map(([name]) => name).join(', ')}. Drag it or use the arrow keys to turn it.`}
+      aria-label={`Globe with connections between Portugal and ${PLACES.map(([name]) => name).join(', ')}. Drag it or use the arrow keys to turn it, and pinch it or use the plus and minus keys to zoom.`}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
     />
   );

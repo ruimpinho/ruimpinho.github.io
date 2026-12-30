@@ -14,7 +14,7 @@ const entries: Entry[] = [
     text: [...job.bullets, ...(job.tags || []), ...(job.clients || []).map(({ name }) => name)].join(' '),
   })),
   ...projects.map((p) => ({
-    group: 'Projects', title: p.name, detail: p.year, path: '/about', id: slug(p.name), text: [p.text, p.note, ...p.topics].join(' '),
+    group: 'Projects', title: p.name, detail: p.year, path: '/projects', id: slug(p.name), text: [p.text, p.note, ...p.topics].join(' '),
   })),
   { group: 'Agile', title: scrum.title, detail: '2021 - 2024', path: '/', id: 'scrum', text: `agile ${scrum.text} ${scrum.events.map(({ name }) => name).join(' ')}` },
   ...skills.map(([name]) => ({ group: 'Skills', title: name, detail: '', path: '/about', id: 'skills', text: '' })),

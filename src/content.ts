@@ -297,8 +297,8 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home'], year: '2022 - 2026', diagram: true, title: 'A smart home platform, built from A to Z',
-    text: 'A custom smart home platform that I planned, built and run on my own, in two homes. I designed the interface, with an illustrated background for each room and energy dashboards. Surplus solar power is shared between the water heater and the car, with adaptive load balancing.',
+    name: 'Smart Home Automations', short: 'Smart home', topics: ['IT', 'Smart home'], year: '2022 - Today', diagram: true,
+    text: 'Home automation with a return for the people who live there. One simple interface runs the whole house, surplus solar power heats the water and charges the car, and local storage reduces monthly subscriptions. Planned, built and run on my own in two homes, with Home Assistant.',
     note: 'Personal project.',
     details: { facts: [], did: [] },
   },
@@ -398,6 +398,12 @@ export const projects: Project[] = [
 
 export const smartHome = {
   facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
+  returns: [
+    { name: 'More from the solar investment', text: 'Surplus power heats the water and charges the car first, so the house buys less from the grid with the same panels.' },
+    { name: 'Fewer monthly subscriptions', text: 'Most of the information is stored and processed at home, in a small home lab, instead of in paid external services.' },
+    { name: 'Easy and fun to use', text: 'One clear interface replaces a separate app for each brand, so everyone at home can use it.' },
+    { name: 'Investment in stages', text: 'A test in a virtual machine came first, at no extra cost. Dedicated hardware came only once the idea had proved useful.' },
+  ],
   steps: [
     { name: 'Prove it works', text: 'I started with Home Assistant in a virtual machine, using UTM on macOS, to test the idea at no extra cost.' },
     { name: 'Give it a home', text: 'Once it proved useful, I moved everything to a dedicated home server that runs day and night.' },
