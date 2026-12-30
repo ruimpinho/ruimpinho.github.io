@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Redirect, useParams } from 'react-router-dom';
 import { PageContainer, TimelineItem } from '../styles/components';
 import ExperienceBullet from './ExperienceBullet';
 import SiteLink from './SiteLink';
@@ -10,7 +10,7 @@ import { experience, slug } from '../content';
 const Job: FC = () => {
   const { id } = useParams<{ id: string }>();
   const index = experience.findIndex(({ company }) => slug(company) === id);
-  if (index < 0) return <PageContainer className="job-page"><h1>Page not found</h1><Link to="/">Back to the start</Link></PageContainer>;
+  if (index < 0) return <Redirect to="/" />;
 
   const job = experience[index];
   const next = experience[(index + 1) % experience.length];

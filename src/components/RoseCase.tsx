@@ -1,7 +1,10 @@
 import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Gallery from './Gallery';
-import { rsnaPhotos } from '../content';
+import Phases from './Phases';
+import { projects, rsnaPhotos } from '../content';
+
+const { phases = [] } = projects.find(({ name }) => name === 'ROSE')!;
 
 const VIDEO_ID = 'b-PXUVOqjZY';
 
@@ -38,6 +41,7 @@ const RoseCase: FC = () => {
 
       <div className="case-body">
         <dl className="case-facts">
+          <div><dt className="visually-hidden">Logo</dt><dd><img src="/rose-logo.png" alt="ROSE logo" width="230" height="103" /></dd></div>
           <div><dt>My role</dt><dd>Project manager and developer</dd></div>
           <div><dt>Company</dt><dd>Sensing Future Technologies</dd></div>
           <div><dt>Period</dt><dd>2017 - 2020</dd></div>
@@ -84,12 +88,17 @@ const RoseCase: FC = () => {
           <p>
             We finished a working MVP and exhibited it in Chicago at RSNA 2019, the world’s largest radiology congress.
           </p>
-          <Gallery id="rsna" className="photos" label="RSNA 2019">{rsnaPhotos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>
+          <Gallery auto id="rsna" className="photos" label="RSNA 2019">{rsnaPhotos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>
           <p className="project-links">
             <a href="https://rose.las.ipn.pt/" target="_blank" rel="noopener noreferrer">Official project site (in Portuguese)</a>
           </p>
         </div>
       </div>
+
+      <section className="case-steps">
+        <h2>Steps I followed</h2>
+        <Phases phases={phases} />
+      </section>
     </article>
   );
 };

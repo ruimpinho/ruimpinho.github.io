@@ -38,7 +38,7 @@ export const experience = [
     ],
     media: [
       { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
-      { label: 'Recursos Educativos Digitais', image: '/red-resources.jpg', url: '/projects/recursos-educativos-digitais-red' },
+      { label: 'Recursos Educativos Digitais', image: '/gired.jpg', url: '/projects/recursos-educativos-digitais-red' },
     ],
     inlineLinks: [
       { label: 'Ecossistema de Aprendizagem', url: '/projects/ecossistema-de-aprendizagem' },
@@ -48,11 +48,12 @@ export const experience = [
   {
     years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
     bullets: [
-      'Represented Sovos in front of its clients, in an extremely client-facing role built on trust, clear communication and customer satisfaction.',
-      'Managed a portfolio of clients with many subprojects active at the same time, setting priorities across clients, internal teams and external partners.',
+      'Main point of contact for a portfolio of enterprise clients, with many subprojects active at the same time.',
       'Led 40+ end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.',
-      'Delivered ERP integrations and ensured compliance with local and international regulatory requirements.',
-      'Mentored junior PMs and drove continuous process improvement initiatives.',
+      'Led steering committees and handled client escalations.',
+      'Coordinated user acceptance testing (UAT), go-live and hypercare.',
+      'Delivered ERP integrations in line with local and international regulatory requirements.',
+      'Mentored junior project managers and drove continuous process improvement.',
     ],
     // Logos are drawn as single-colour masks, so only their shape matters.
     // By sector, and by size within each one. The public entity goes last.
@@ -233,6 +234,8 @@ export const certifications: { name: string; url?: string }[] = [
   { name: 'Microsoft Innovative Educator (Microsoft, 2021)' },
 ];
 
+export interface Phase { name: string; items: [string, string][] }
+
 interface Project {
   name: string;
   short?: string;
@@ -250,6 +253,8 @@ interface Project {
   videoGroups?: { title: string; text: string; videos: { id: string; title: string }[] }[];
   image?: string;
   imageMode?: 'cover' | 'contain';
+  logo?: string;
+  phases?: Phase[];
   diagram?: boolean;
   title?: string;
   details: { facts: [string, string][]; did: string[]; result?: string };
@@ -300,7 +305,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education'], year: '2026', image: '/red-resources.jpg',
+    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education'], year: '2026', image: '/gired.jpg',
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
@@ -338,6 +343,13 @@ export const projects: Project[] = [
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
+    phases: [
+      { name: 'Conception & Initiation', items: [['The need', 'Contact center services in the cloud, with calls that cannot suffer delays.'], ['The consortium', 'The company and Instituto de Telecomunicações.']] },
+      { name: 'Definition & Planning', items: [['Requirements', 'Service levels with clear limits for latency and jitter.'], ['Work packages', 'Tasks and deliverables shared by the two partners.']] },
+      { name: 'Launch & Execution', items: [['One way to manage it all', 'Local resources and remote data centers in the same solution.'], ['Distributed teams', 'IT teams in several time zones, working with the researchers.']] },
+      { name: 'Performance & Control', items: [['Service levels', 'Availability, capacity and latency as the measures that matter.'], ['Partners aligned', 'Regular communication between the company and the institute.']] },
+      { name: 'Project Close', items: [['Completed in 2023', 'Two and a half years of research and development.'], ['The outcome', 'Knowledge to improve the current product and prepare a new one.']] },
+    ],
     details: {
       facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Period', '2021 - 2023'], ['Budget', '€950k'], ['Partner', 'Instituto de Telecomunicações'], ['Funding', 'COMPETE 2020'], ['Approach', 'Waterfall']],
       did: [
@@ -367,13 +379,48 @@ export const projects: Project[] = [
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
+    phases: [
+      { name: 'Conception & Initiation', items: [['The need', 'Older adults who cannot process the loss of their spouse.'], ['The consortium', 'Nine partners from three countries.']] },
+      { name: 'Definition & Planning', items: [['Work packages', 'I wrote the ones for our part of the project.'], ['Service model', 'Designed with older adults and care professionals.']] },
+      { name: 'Launch & Execution', items: [['The website', 'I built the full website of the project.'], ['The service', 'An online grief programme, guided by a virtual agent.']] },
+      { name: 'Performance & Control', items: [['Everyone aligned', 'I handled our communication with partners and final users.'], ['Progress', 'Plenary meetings and deliverables for the consortium.']] },
+      { name: 'Project Close', items: [['Trials', 'Prepared for the Netherlands, Switzerland and Portugal.'], ['Route to market', 'A plan for each country.']] },
+    ],
     details: {
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2020 - 2023'], ['Budget', '€2.5M'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Funding', 'AAL Programme']],
       did: [
         'Managed Sensing Future\'s part of the project.',
+        'Wrote its work packages.',
         'Built the project\'s full website.',
-        'Worked with partners from three countries.',
+        'Handled the company\'s communication, to keep partners, stakeholders and final users aligned in three countries.',
       ],
+    },
+  },
+  {
+    name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    gallery: [
+      { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
+      { src: '/rose-logo.png', alt: 'ROSE, Robot Sensing for Tele-Ecography', fit: 'contain' },
+    ],
+    text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
+    note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
+    linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
+    photos: rsnaPhotos, logo: '/rose-logo.png',
+    phases: [
+      { name: 'Conception & Initiation', items: [['The need', 'Few doctors specialise in ultrasound, and many patients live far from one.'], ['The consortium', 'A company, a university, a healthcare group and a research institute.']] },
+      { name: 'Definition & Planning', items: [['Work packages', 'Tasks, deliverables and dates for each partner.'], ['Budget', '€1M over the project, co-funded by the EU.']] },
+      { name: 'Launch & Execution', items: [['Two stations', 'The doctor moves a probe, and a robot arm repeats the movement on the patient.'], ['The software', 'Web interface, backend and live video.']] },
+      { name: 'Performance & Control', items: [['Partners aligned', 'Regular communication with the partners and the final users.'], ['Patient safety', 'Force limited by the hardware, and felt by the doctor.']] },
+      { name: 'Project Close', items: [['Working MVP', 'A complete remote exam, from one station to the other.'], ['RSNA 2019', 'Exhibited in Chicago, at the largest radiology congress.']] },
+    ],
+    details: {
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall']],
+      did: [
+        'Managed the project across a company, a university, a healthcare group and a research institute.',
+        'Co-developed the web interface and the backend.',
+        'Worked on the video transmission, using a medical-device SDK.',
+      ],
+      result: 'We finished a working MVP and exhibited it in Chicago at RSNA 2019, the world\'s largest radiology congress.',
     },
   },
   {
@@ -414,30 +461,11 @@ export const projects: Project[] = [
     details: {
       facts: [['Role', 'Junior Frontend Developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2021'], ['Technology', 'C# and WPF']],
       did: [
+        'Coordinated the launch of new features with the sales team.',
         'Developed new evaluation protocols in C# and WPF.',
         'Made the videos that explain its protocols, app and virtual reality exercises.',
         'Prepared medical certification documentation at the company (ISO 13485 and ISO 9001).',
       ],
-    },
-  },
-  {
-    name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
-    gallery: [
-      { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
-      { src: '/rose-logo.png', alt: 'ROSE, Robot Sensing for Tele-Ecography', fit: 'contain' },
-    ],
-    text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
-    note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
-    linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
-    photos: rsnaPhotos,
-    details: {
-      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall']],
-      did: [
-        'Managed the project across a company, a university, a healthcare group and a research institute.',
-        'Co-developed the web interface and the backend.',
-        'Worked on the video transmission, using a medical-device SDK.',
-      ],
-      result: 'We finished a working MVP and exhibited it in Chicago at RSNA 2019, the world\'s largest radiology congress.',
     },
   },
   {
@@ -459,9 +487,9 @@ export const smartHome = {
   roi: { value: '3x', text: 'Estimated improvement in the ROI of solar panels' },
   roiNote: 'Estimate for a home that buys a lot of energy from the grid and charges the EV and heats the water at night. The share of solar energy used at home goes from about 25% to about 75%.',
   day: {
-    before: 'The EV charges at a fixed 5 A. When a cloud passes, it buys energy from the grid, shown above the line. Around lunchtime, it leaves part of the solar peak unused.',
-    after: 'The EV follows the sun. It charges with fewer amps while the water is heating, when the oven is on or when a cloud passes, and speeds up again afterwards.',
-    note: 'Both charts simulate the same day with the rules of my automation, in watts.',
+    before: 'The EV charges at a fixed 5 A and the water heater starts at 10:00, whatever the sun does. Everything above the line is bought from the grid.',
+    after: 'The water heater works when the sun allows it, and the EV takes what is left. It charges with fewer amps when a cloud passes or the oven is on, and speeds up again afterwards.',
+    note: 'A simulation of the same day with the rules of my automation, in watts. The water needs the same energy in both cases, about 2 kWh.',
   },
   facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   returns: [
@@ -476,7 +504,7 @@ export const smartHome = {
     { name: 'Launch & Execution', items: [['Give it a home', 'A dedicated server that runs day and night.'], ['Connect everything', 'One component at a time.'], ['Design the interface', 'Dashboards built room by room.']] },
     { name: 'Performance & Control', items: [['Automate and measure', 'Automations checked against real energy data.'], ['Fine-tune', 'Limits and timings adjusted until everything ran smoothly.']] },
     { name: 'Project Close', items: [['Prove the result', 'A system tested in a real home.'], ['Do it again', 'The same process in a second house.']] },
-  ] as { name: string; items: [string, string][] }[],
+  ] as Phase[],
   brands: [['Home Assistant', 'home-assistant'], ['SolaX', 'solax'], ['Shelly', 'shelly'], ['OMIE', 'omie'], ['Tesla', 'tesla'], ['IKEA', 'ikea']],
   rooms: [
     { name: 'Home', image: '/smart-home/home.jpg', text: 'Live energy figures, weather, solar forecast and a way into every room.' },

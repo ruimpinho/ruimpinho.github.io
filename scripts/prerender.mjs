@@ -49,7 +49,8 @@ for (const item of pages) {
   await writeFile(`build/${file}.html`, page(item, body));
 }
 
-await writeFile('build/404.html', page({ path: '/', title: 'Page not found | Rui Pinho', description: 'Page not found.', hidden: true }, ''));
+// An unknown address opens this file, and the app then goes to the home page.
+await writeFile('build/404.html', page({ ...pages[0], hidden: true }, ''));
 
 const urls = pages.filter(({ hidden }) => !hidden).map(({ path }) => `  <url><loc>${SITE}${path}</loc></url>`);
 await writeFile('build/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

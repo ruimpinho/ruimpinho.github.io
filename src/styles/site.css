@@ -151,6 +151,9 @@ main.page > div, main.page > article { padding-top: 7.5rem; }
 .case .video iframe { aspect-ratio: 16 / 9; }
 .case .video button { position: relative; aspect-ratio: 14 / 9; padding: 0; background: none; }
 .case .video img { height: 100%; object-fit: cover; object-position: 52% center; }
+.case-facts img { max-width: 100%; height: auto; padding: 1rem 1.25rem; border-radius: 16px; background: #fff; }
+.case-steps { margin-top: 4rem; }
+.case-steps ol, .case-steps ul { padding: 0; list-style: none; }
 .case .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; scroll-margin-top: 230px; }
 .case .video span { position: absolute; bottom: 1.5rem; left: 1.5rem; padding: 0.8rem 1.35rem; border-radius: 999px; background: var(--path); color: #0b1430; font-weight: 700; }
 .case-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 3rem 5rem; margin-top: 3.5rem; }
