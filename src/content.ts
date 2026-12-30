@@ -348,20 +348,15 @@ export const smartHome = {
     { name: 'Halls and stairs', image: '/smart-home/stairs.jpg', text: 'Lighting for the areas people pass through.' },
     { name: 'Outdoors', image: '/smart-home/outdoors.jpg', text: 'Outdoor lights and local fuel prices.' },
   ],
-  energy: [
-    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption and decides where the surplus goes.' },
-    { name: 'Hot water first, then the car', text: 'The water heater has priority. The car takes the rest, with its charging current adjusted between 0 and 13 A.' },
-    { name: 'Net metering close to zero', text: 'It aims to end each 15-minute period without drawing power from the grid on purpose.' },
-    { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time, and my phone gets a message when the water is hot.' },
+  together: [
+    { name: 'Many brands, one system', text: 'Lights, plugs, appliances, speakers, TV, energy meters, solar panels and the car all work from the same interface.' },
+    { name: 'Comfort in every room', text: 'Each room has its own lights, with brightness and colour temperature, from the dashboard or a remote.' },
+    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption. Hot water comes first, and the car takes the rest.' },
+    { name: 'Messages that matter', text: 'My phone tells me when the water is hot, and warns me in the afternoon if it is not.' },
+    { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time.' },
   ],
   // Solar produced and energy sent to the grid, in kWh, from the Home Assistant statistics (December until the 30th).
   months: [['Jan', 84, 13], ['Feb', 125, 17], ['Mar', 294, 40], ['Apr', 317, 53], ['May', 358, 69], ['Jun', 365, 109], ['Jul', 269, 116], ['Aug', 214, 110], ['Sep', 294, 54], ['Oct', 276, 79], ['Nov', 121, 37], ['Dec', 165, 36]] as [string, number, number][],
-  // A real December 2026 morning, 10:00 to 11:45, in watts every two minutes. The car is its charging current at 230 V.
-  morning: {
-    solar: [966, 1006, 992, 961, 986, 985, 995, 1011, 996, 1020, 1044, 1061, 1064, 1063, 1078, 1098, 1097, 1098, 1124, 1146, 1155, 1161, 1167, 1165, 1171, 1164, 1156, 1142, 1118, 1137, 1153, 1165, 1176, 1172, 1156, 1152, 1120, 1131, 1140, 1165, 1184, 1175, 1183, 1195, 1198, 1178, 1187, 1187, 1169, 1155, 1155, 1146],
-    heater: [138, 0, 282, 1120, 1119, 1119, 1123, 697, 0, 847, 1131, 1110, 1125, 1128, 1127, 142, 998, 1138, 409, 0, 0, 856, 715, 701, 276, 1010, 1159, 1155, 1154, 1155, 145, 1012, 1153, 1151, 1151, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    car: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 437, 1150, 1150, 1150, 1150, 1058, 920, 920, 920, 920, 828, 690, 690, 690, 690, 782, 920],
-  },
   cameras: [
     'I integrated the cameras and built automations that send images to LLMs, to classify possible threats and recognise familiar faces.',
     'Video analysis needs a lot of memory, so I weigh each feature against what the server can handle.',

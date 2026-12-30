@@ -1138,6 +1138,7 @@ export const CaseStudy = styled.article`
 
   .split {
     display: grid;
+    margin-top: 1.5rem;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 2rem 3rem;
@@ -1146,6 +1147,8 @@ export const CaseStudy = styled.article`
     li strong { display: block; }
     svg { border-radius: 20px; }
   }
+  .split + h3 { margin: 3rem 0 0; font-size: 1.5rem; }
+  .split + h3 + .chart { margin-top: 1.25rem; }
 
   .chart {
     margin: 2.5rem 0 0;
@@ -1164,6 +1167,20 @@ export const CaseStudy = styled.article`
     rect.sent { fill: #E09600; }
     rect.heat { fill: #D1495B; }
     figcaption .heat::before { background: #D1495B; }
+    rect.oven { fill: #0E9384; }
+    figcaption .oven::before { background: #0E9384; }
+    rect.home { fill: ${props => props.theme.colors.textSecondary}; }
+    figcaption .home::before { background: ${props => props.theme.colors.textSecondary}; }
+    rect.hit { fill: transparent; }
+    rect.hit:hover { fill: ${props => props.theme.colors.text}; fill-opacity: 0.12; }
+    .on-fill { pointer-events: none; }
+    .on-fill text { fill: #fff; font-weight: 700; }
+    .callout text { fill: ${props => props.theme.colors.text}; font-weight: 700; }
+    details { margin-top: 1rem; }
+    summary { width: fit-content; font-weight: 600; cursor: pointer; }
+    .figures { overflow-x: auto; margin-top: 0.75rem; }
+    table { width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid ${props => props.theme.colors.border}; text-align: left; }
     polyline { fill: none; stroke: #E09600; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   }
 

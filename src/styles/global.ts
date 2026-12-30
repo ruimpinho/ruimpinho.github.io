@@ -36,16 +36,16 @@ export default createGlobalStyle`
     background-size: 26px 26px;
   }
 
-  /* The pointer carries a task card, ticked over anything clickable. */
+  /* A navigation arrow that turns amber and marks a milestone over anything clickable. */
   @media (pointer: fine) {
     html, body {
-      cursor: url('/cursors/task.png') 2 2, auto;
-      cursor: image-set(url('/cursors/task.png') 1x, url('/cursors/task@2x.png') 2x) 2 2, auto;
+      cursor: url('/cursors/arrow.png') 2 2, auto;
+      cursor: image-set(url('/cursors/arrow.png') 1x, url('/cursors/arrow@2x.png') 2x) 2 2, auto;
     }
 
-    a, button, [role='switch'], [role='option'], .react-switch-handle {
-      cursor: url('/cursors/done.png') 2 2, pointer !important;
-      cursor: image-set(url('/cursors/done.png') 1x, url('/cursors/done@2x.png') 2x) 2 2, pointer !important;
+    a, button, summary, [role='switch'], [role='option'], .react-switch-handle {
+      cursor: url('/cursors/milestone.png') 2 2, pointer !important;
+      cursor: image-set(url('/cursors/milestone.png') 1x, url('/cursors/milestone@2x.png') 2x) 2 2, pointer !important;
     }
   }
 

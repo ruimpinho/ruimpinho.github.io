@@ -1,8 +1,9 @@
 import React, { FC, useRef, useState } from 'react';
 import Flow from './Flow';
 import { smartHome } from '../content';
+import { summerDay } from '../utils/summerDay';
 
-const { facts, steps, rooms, energy, morning, months, cameras } = smartHome;
+const { facts, steps, rooms, together, months, cameras } = smartHome;
 const MAX = 400;
 const height = (kwh: number) => (kwh / MAX) * 200;
 
@@ -32,31 +33,61 @@ const SolarChart: FC = () => (
   </figure>
 );
 
-// A real morning: the water heater runs in bursts, then the car takes over.
-const watts = (value: number) => (value / 1500) * 200;
-const MorningChart: FC = () => (
+// How the automation shares a summer day between the big consumers. Simulated, and labelled as such.
+const watts = (value: number) => (value / 2500) * 230;
+const layers = [
+  { key: 'home', name: 'Fridge, lights and plugs' },
+  { key: 'oven', name: 'Oven' },
+  { key: 'heat', name: 'Water heater' },
+  { key: 'used', name: 'Car charging' },
+];
+const SummerChart: FC = () => (
   <figure className="chart">
     <figcaption>
-      <strong>A sunny December morning, in watts</strong>
-      <span>Solar production</span><span className="heat">Water heater</span><span className="used">Car charging</span>
+      <strong>A summer day with clouds, in watts (simulated example)</strong>
+      <span>Solar production</span>
+      {layers.slice().reverse().map(({ key, name }) => <span key={key} className={key}>{name}</span>)}
     </figcaption>
-    <svg viewBox="0 0 640 250" role="img" aria-label="Solar production from 10:00 to 11:45. The water heater runs in bursts until about 11:10, then the car charges with the surplus.">
-      {[0, 500, 1000, 1500].map((tick) => (
-        <g key={tick}><line x1="46" x2="640" y1={215 - watts(tick)} y2={215 - watts(tick)} /><text x="40" y={219 - watts(tick)} textAnchor="end">{tick}</text></g>
+    <svg viewBox="0 0 640 290" role="img" aria-label="Simulated summer day. The water heater runs from 10:00 to 11:30 while the car takes the rest. The car pauses while the oven is on at lunchtime, slows down when clouds pass in the afternoon and speeds up again when the sun returns.">
+      {[0, 500, 1000, 1500, 2000, 2500].map((tick) => (
+        <g key={tick}><line x1="46" x2="640" y1={255 - watts(tick)} y2={255 - watts(tick)} /><text x="40" y={259 - watts(tick)} textAnchor="end">{tick}</text></g>
       ))}
-      {morning.solar.map((_, i) => {
-        const x = 50 + i * 11.3;
+      {summerDay.map(({ time, solar, home, oven, heater, car, amps }, i) => {
+        let top = 255;
         return (
-          <g key={x}>
-            <rect className="used" x={x} y={215 - watts(morning.car[i])} width="9.8" height={watts(morning.car[i])} />
-            <rect className="heat" x={x} y={215 - watts(morning.car[i] + morning.heater[i])} width="9.8" height={watts(morning.heater[i])} />
+          <g key={time}>
+            {[home, oven, heater, car].map((value, layer) => {
+              if (!value) return null;
+              top -= watts(value);
+              return <rect key={layers[layer].key} className={layers[layer].key} x={50 + i * 12.25} y={top} width="10.75" height={watts(value)} />;
+            })}
+            {i % 8 === 0 && <text x={i ? 50 + i * 12.25 : 46} y="279" textAnchor={i ? 'middle' : 'start'}>{time}</text>}
+            <rect className="hit" x={49 + i * 12.25} y="25" width="12.25" height="230">
+              <title>{`${time}: solar ${solar} W, car ${car} W (${amps} A), water heater ${heater} W, oven ${oven} W, rest of the home ${home} W`}</title>
+            </rect>
           </g>
         );
       })}
-      {['10:00', '10:30', '11:00', '11:30'].map((time, i) => <text key={time} x={50 + i * 169.5} y="238" textAnchor={i ? 'middle' : 'start'}>{time}</text>)}
-      <polyline points={morning.solar.map((solar, i) => `${55 + i * 11.3},${215 - watts(solar)}`).join(' ')} />
+      <polyline points={summerDay.map(({ solar }, i) => `${55.4 + i * 12.25},${255 - watts(solar)}`).join(' ')} />
+      <g className="on-fill">
+        <text x="185" y="185" textAnchor="middle">Hot water</text>
+        <text x="314" y="150" textAnchor="middle">Oven</text>
+      </g>
+      <g className="callout"><text x="425" y="38" textAnchor="middle">Clouds</text></g>
     </svg>
-    <p className="note">The water heater takes the surplus in bursts, then the car carries on from there. All seven 15-minute net metering periods closed between 0 and 22 Wh, so only about 2% of the energy produced was left for the grid.</p>
+    <p className="note">Hot water is ready by 11:30. At lunchtime the oven needs the solar power, so the car pauses instead of drawing from the grid. When a cloud passes, the car charges with fewer amps, and it speeds up again when the sun comes back.</p>
+    <p className="note">This day is simulated with the rules of my automation. On a real December morning, seven 15-minute net metering periods in a row closed between 0 and 22 Wh.</p>
+    <details>
+      <summary>Show the figures</summary>
+      <div className="figures">
+        <table>
+          <thead><tr>{['Time', 'Solar', 'Car', 'Water heater', 'Oven', 'Rest of the home'].map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
+          <tbody>{summerDay.filter((_, i) => i % 2 === 0).map(({ time, solar, car, amps, heater, oven, home }) => (
+            <tr key={time}><th scope="row">{time}</th><td>{solar} W</td><td>{car} W ({amps} A)</td><td>{heater} W</td><td>{oven} W</td><td>{home} W</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </details>
   </figure>
 );
 
@@ -89,12 +120,14 @@ const SmartHome: FC = () => {
       </section>
 
       <section>
-        <h2>Every watt has a job</h2>
+        <h2>Everything works together</h2>
+        <p className="lead">Home Assistant brings all the devices into one system that decides, acts and keeps me informed.</p>
         <div className="split">
-          <ul>{energy.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
+          <ul>{together.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
           <Flow />
         </div>
-        <MorningChart />
+        <h3>Energy as an example</h3>
+        <SummerChart />
         <SolarChart />
       </section>
 
