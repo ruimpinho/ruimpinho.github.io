@@ -1029,25 +1029,17 @@ export const ScrumBoard = styled.div`
   }
 `;
 
-export const PersonalCard = styled(ScrumBoard)`
-  scroll-margin-top: 84px;
-  border-radius: 20px;
+export const FlowChart = styled.svg`
+  display: block;
+  width: 100%;
+  fill: none;
+  background: ${props => props.theme.colors.panel};
 
-  .when {
-    margin: 0.4rem 0 1rem;
-    color: ${props => props.theme.colors.accent};
-    font-weight: 600;
-  }
-
-  svg {
-    width: 100%;
-    fill: none;
-  }
-
-  .node { fill: ${props => props.theme.colors.surface}; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
-  text { fill: ${props => props.theme.colors.text}; font-size: 14px; font-weight: 600; text-anchor: middle; }
-  .hub { fill: #fff; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
-  .tile { fill: #fff; }
+  text { fill: ${props => props.theme.colors.text}; font-size: 15px; font-weight: 600; text-anchor: middle; }
+  .detail { fill: ${props => props.theme.colors.textSecondary}; font-size: 13.5px; font-weight: 500; }
+  .letters { fill: #1B2333; font-size: 20px; font-weight: 800; }
+  .tile { fill: #fff; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
+  .icon { stroke: #1B2333; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .wire { stroke: ${props => props.theme.colors.accent}; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
   .wire.out { stroke: #1C8A4B; }
 

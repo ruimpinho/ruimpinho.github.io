@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { RoadmapChart } from '../styles/components';
 import useGoTo from '../utils/useGoTo';
-import { experience, methods, personal, projects, slug } from '../content';
+import { experience, methods, projects, slug } from '../content';
 
 const FIRST = 2013;
 const LAST = 2027;
@@ -20,8 +20,7 @@ const span = (years: string) => {
 const groups = [
   { label: 'Roles', path: '/home', items: experience.map((job) => ({ name: job.short || job.company, years: job.years, id: slug(job.company) })) },
   { label: 'Delivery', path: '/about', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
-  { label: 'Projects', path: '/about', items: projects.map((p) => ({ name: p.name, years: p.year, id: slug(p.name) })) },
-  { label: 'Personal', path: '/about', items: [{ name: personal.short, years: personal.year, id: slug(personal.name) }] },
+  { label: 'Projects', path: '/about', items: projects.map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
 ];
 const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);
 

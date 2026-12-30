@@ -1,7 +1,7 @@
 import React, { FC, useState } from 'react';
 import { PageContainer, Panel, TimelineSection, TimelineItem, ProjectsGrid, ProjectCard, Columns, Bar, Chips, StrengthsGrid } from '../styles/components';
 import { Arrow } from './Icon';
-import Personal from './Personal';
+import Flow from './Flow';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Video from './Video';
@@ -44,13 +44,15 @@ const Projects: FC<{ topic: string; setTopic: (topic: string) => void }> = ({ to
               </a>
             ) : p.video ? (
               <Video id={p.video} title={p.name} />
+            ) : p.diagram ? (
+              <Flow />
             ) : null}
             <div className="project-info">
               <h4>{p.name}<small className="project-year">{p.year}</small></h4>
               <p>{p.text}</p>
               {p.note && <p className="project-note">{p.note}</p>}
               <div className="project-links">
-                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>
+                {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>}
                 {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
             </div>
@@ -99,11 +101,6 @@ const About: FC = () => {
       <TimelineSection id="projects">
         <h2>Projects</h2>
         <Projects topic={topic} setTopic={setTopic} />
-      </TimelineSection>
-
-      <TimelineSection>
-        <h2>Personal project</h2>
-        <Personal />
       </TimelineSection>
 
       <TimelineSection id="education" className="compact">
