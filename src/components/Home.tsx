@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { NextPage, PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
+import { NextPage, PageContainer, HeroSection, TimelineSection, TimelineItem, Actions, Scale } from '../styles/components';
 import ExperienceBullet from './ExperienceBullet';
 import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
@@ -43,6 +43,7 @@ const Home: FC = () => (
           <div className="content">
             <h3>{job.role}</h3>
             <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
+            {job.facts && <Scale>{job.facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</Scale>}
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
             {job.clients && (
               <div className="clients">

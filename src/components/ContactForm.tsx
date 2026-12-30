@@ -27,6 +27,7 @@ const checks: Record<string, (value: string) => string> = {
   },
   company: (value) => (value && (!/\p{L}/u.test(value) || value.length < 2 || link.test(value) || repeated.test(value)) ? 'Please enter the name of your company, or leave this empty.' : ''),
 };
+checks.whatsapp = (value) => (value && (!/^\+[\d\s().-]+$/.test(value) || !/^\d{8,15}$/.test(value.replace(/\D/g, ''))) ? 'Please enter the number with its country code, like +44 7700 900123.' : '');
 const check = (input: HTMLInputElement) => input.setCustomValidity(checks[input.name]?.(input.value.trim()) || '');
 
 const ContactForm: FC<{ email: string }> = ({ email }) => {
@@ -37,6 +38,10 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
     const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
     event.preventDefault();
 
+    // The number travels inside the message, so the script needs no change. It goes only to Rui's inbox.
+    const whatsapp = field('whatsapp');
+    const text = whatsapp ? `${field('message')}\n\nPlease reply on WhatsApp: ${whatsapp}` : field('message');
+
     if (ENDPOINT) {
       setStatus('sending');
       try {
@@ -44,7 +49,7 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
         const response = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), message: text }),
         });
         if (!(await response.json()).ok) throw new Error('Not accepted');
         form.reset();
@@ -57,7 +62,7 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
 
     const subject = `${field('topic')}, from ${field('name')}`;
     const company = field('company') && `, ${field('company')}`;
-    const body = `${field('message')}\n\n${field('name')}${company}\n${field('email')}`;
+    const body = `${text}\n\n${field('name')}${company}\n${field('email')}`;
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus('opened');
   };
@@ -74,8 +79,12 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
         </select>
       </label>
       <label className="wide">
+        <span>WhatsApp <small>(optional) Prefer to chat? Leave your number and I will write to you there.</small></span>
+        <input name="whatsapp" type="tel" autoComplete="tel" maxLength={30} placeholder="+44 7700 900123" />
+      </label>
+      <label className="wide">
         Message
-        <textarea name="message" rows={5} maxLength={4000} required defaultValue={'Hi Rui,\n\nI\'d like to get in touch to discuss an opportunity.'} />
+        <textarea name="message" rows={5} maxLength={3900} required defaultValue={'Hi Rui,\n\nI\'d like to get in touch to discuss an opportunity.'} />
       </label>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="wide send">
