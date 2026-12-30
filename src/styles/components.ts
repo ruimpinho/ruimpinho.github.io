@@ -1318,6 +1318,8 @@ export const CaseStudy = styled.article`
   ul, ol { margin: 0; padding: 0; list-style: none; }
   .years { margin: 1.5rem 0 0; color: ${props => props.theme.colors.accent}; font-weight: 700; }
   .intro, .lead { max-width: 46rem; font-size: 1.15rem; }
+  .columns li a, .same-company a { text-decoration: underline; text-underline-offset: 3px; }
+  .same-company { margin-top: 1.75rem; }
   .note { margin-top: 1rem; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
 
   .project-cover {
