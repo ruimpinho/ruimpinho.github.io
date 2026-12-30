@@ -27,8 +27,17 @@
     <title>Rui Pinho | Remote Senior IT Project Manager, Portugal</title>
     <link rel="canonical" href="https://ruimpinho.github.io/" />
     <!-- The built pages include their text; it stays hidden until the app draws them. -->
-    <script>document.documentElement.classList.add('js')</script>
-    <style>.js #root:not(.ready) { visibility: hidden; }</style>
+    <!-- Until then the background already follows the visitor's theme, so a dark screen doesn't flash white. -->
+    <script>
+      document.documentElement.classList.add('js');
+      try { document.documentElement.dataset.start = localStorage.getItem('theme-choice') || ''; } catch { /* follow the system */ }
+    </script>
+    <style>
+      .js #root:not(.ready) { visibility: hidden; }
+      .js:has(#root:not(.ready)), .js:has(#root:not(.ready)) body { background: #E6EBF3; }
+      .js[data-start="dark"]:has(#root:not(.ready)), .js[data-start="dark"]:has(#root:not(.ready)) body { background: #080D1F; }
+      @media (prefers-color-scheme: dark) { .js:not([data-start="light"]):has(#root:not(.ready)), .js:not([data-start="light"]):has(#root:not(.ready)) body { background: #080D1F; } }
+    </style>
   </head>
   <body>
     <div id="root"></div>

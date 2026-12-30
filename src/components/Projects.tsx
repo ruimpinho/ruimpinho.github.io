@@ -22,7 +22,7 @@ const Projects: FC = () => {
 
   return (
     <PageContainer>
-      <h1 className="page-title">Projects</h1>
+      <h1 className="page-title" id="projects">Projects</h1>
       <Chips role="group" aria-label="Filter projects by topic">
         {topics.map((name) => (
           <button key={name} type="button" aria-pressed={name === topic} onClick={() => filter(name)}>{name}</button>

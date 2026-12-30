@@ -3,20 +3,17 @@ import { ThemeProvider } from 'styled-components';
 import NavbarComp from './components/NavbarComp';
 import Footer from './components/Footer';
 import GlobalStyle from './styles/global';
-import usePersistedState from './utils/usePersistedState';
+import useThemeTitle from './utils/useThemeTitle';
 import { withTransition } from './utils/motion';
 import './styles/site.css';
 import light from './styles/themes/light';
 import dark from './styles/themes/dark';
 
-const systemTheme = () => ({ title: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' });
-
 const App = () => {
-  // Only the title is read back, so palette changes reach returning visitors.
-  const [{ title }, setTheme] = usePersistedState<{ title: string }>('theme', systemTheme());
+  const [title, setTheme] = useThemeTitle();
 
   const toggleTheme = () => {
-    const next = { title: title === 'dark' ? 'light' : 'dark' };
+    const next = title === 'dark' ? 'light' : 'dark';
     const root = document.documentElement;
     root.classList.add('theme-change');
     const transition = withTransition(() => setTheme(next));

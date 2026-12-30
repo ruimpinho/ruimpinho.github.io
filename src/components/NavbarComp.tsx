@@ -1,5 +1,5 @@
 import React, { FC, useContext, useLayoutEffect, useState } from 'react';
-import { Switch, Route, Redirect, Link, NavLink, useLocation } from 'react-router-dom';
+import { Switch, Route, Redirect, Link, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container } from 'react-bootstrap';
 import ReactSwitch from 'react-switch';
 import { ThemeContext } from 'styled-components';
@@ -10,9 +10,11 @@ import ProjectPage from './ProjectPage';
 import Projects from './Projects';
 import RoseCase from './RoseCase';
 import Contact from './Contact';
+import NavItem from './NavItem';
 import Search from './Search';
 import { Icon, icons } from './Icon';
 import { CaseStudy } from '../styles/components';
+import { menu } from '../menu';
 import { pages } from '../pages';
 
 interface NavbarCompProps {
@@ -58,6 +60,7 @@ const Pages: FC = () => {
         <Redirect from="/home" to="/" />
         <Route path="/experience/:id" component={Job} />
         <Route path="/projects/rose" component={RoseCase} />
+        <Redirect from="/projects/smart-home-with-home-assistant" to="/projects/smart-home-automations" />
         <Route path="/projects/:id" component={ProjectPage} />
         <Route path="/projects" component={Projects} />
         <Route path="/about" component={About} />
@@ -90,18 +93,7 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
             </div>
             <Navbar.Collapse>
               <Nav className="ms-auto">
-                <Nav.Link as={NavLink} onClick={close} to="/" isActive={(_: unknown, { pathname }: { pathname: string }) => pathname === '/' || /^\/experience/.test(pathname)}>
-                  Experience
-                </Nav.Link>
-                <Nav.Link as={NavLink} onClick={close} to="/projects">
-                  Projects
-                </Nav.Link>
-                <Nav.Link as={NavLink} onClick={close} to="/about">
-                  About
-                </Nav.Link>
-                <Nav.Link as={NavLink} onClick={close} to="/contact">
-                  Contact
-                </Nav.Link>
+                {menu.map((entry) => <NavItem key={entry.name} {...entry} close={close} />)}
               </Nav>
               <div className="d-none d-md-flex ms-md-3">
                 <ThemeToggle toggleTheme={toggleTheme} />

@@ -198,6 +198,47 @@ export default createGlobalStyle`
     }
   }
 
+  section[id] { scroll-margin-top: 84px; }
+  h1[id] { scroll-margin-top: 130px; }
+
+  /* Shortcuts to the sections of a page, on screens with room for them. */
+  .nav-entry { position: relative; }
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    padding-top: 0.7rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, -6px);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0, 0, 1), visibility 0.2s;
+
+    &.open { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+    ul {
+      margin: 0;
+      padding: 0.4rem;
+      border: 1px solid ${props => props.theme.colors.border};
+      border-radius: 16px;
+      background: ${props => props.theme.colors.panel};
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+      list-style: none;
+    }
+    li { margin: 0; }
+    a {
+      display: block;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      color: ${props => props.theme.colors.textSecondary};
+      font-size: 0.95rem;
+      white-space: nowrap;
+
+      &:hover, &:focus-visible { opacity: 1; background: ${props => props.theme.title === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)'}; color: ${props => props.theme.colors.text}; }
+      &:focus-visible { outline-offset: -3px; }
+    }
+
+    @media (max-width: 767.98px) { display: none; }
+  }
+
   .theme-toggle svg {
     color: ${props => props.theme.colors.textSecondary};
   }

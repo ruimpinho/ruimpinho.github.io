@@ -3,7 +3,7 @@ import Flow from './Flow';
 import { smartHome } from '../content';
 import { summerDay } from '../utils/summerDay';
 
-const { facts, steps, rooms, together, cameras } = smartHome;
+const { facts, returns, steps, rooms, together, cameras } = smartHome;
 
 // Solar energy left over on the same simulated day, with nothing to use it and with the automation, in kWh.
 const kWh = (watts: number[]) => watts.reduce((sum, value) => sum + Math.max(value, 0), 0) / 4000;
@@ -88,6 +88,12 @@ const SmartHome: FC = () => {
       <figure className="flow"><Flow /></figure>
       {shot(rooms[0])}
       <ul className="numbers-row">{[...facts, [`${saved}%`, 'less solar surplus wasted, in a simulated summer day']].map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</ul>
+
+      <section>
+        <h2>A better return for the home</h2>
+        <p className="lead">The aim was a house that is simpler to live in and cheaper to run.</p>
+        <ul className="split">{returns.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
+      </section>
 
       <section>
         <h2>From A to Z, on my own</h2>

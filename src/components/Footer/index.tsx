@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container, TopButton } from './styles';
 import { Icon, icons } from '../Icon';
+import { menu } from '../../menu';
 
 const year = Math.max(2027, new Date().getFullYear());
-const pages = [['Experience', '/'], ['Projects', '/projects'], ['About', '/about'], ['Contact', '/contact']];
 
 const toTop = () => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ const Footer: React.FC = () => (
   <Container>
     <p>Rui Pinho, {year}</p>
     <nav aria-label="Footer">
-      {pages.map(([name, path]) => <Link key={path} to={path}>{name}</Link>)}
+      {menu.map(({ name, path }) => <Link key={path} to={path}>{name}</Link>)}
     </nav>
     <div className="actions">
       <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon path={icons.linkedin} /></a>

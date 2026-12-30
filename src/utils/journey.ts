@@ -8,6 +8,6 @@ export function scrollToStop(target: Element) {
   const stops = [...journey.querySelectorAll('.stop')];
   const top = journey.getBoundingClientRect().top + window.scrollY;
   const travel = journey.offsetHeight - window.innerHeight;
-  window.scrollTo({ top: top + (travel * stops.indexOf(target)) / (stops.length - 1) });
+  window.scrollTo({ top: top + (travel * Math.max(stops.indexOf(target), 0)) / (stops.length - 1) });
   return true;
 }

@@ -54,7 +54,7 @@ const Home: FC = () => (
           </Link>
         ))}
       </div>
-      <Link className="more" to="/projects">See all projects<Arrow /></Link>
+      <Link className="more" to="/projects">Find more about the projects I was involved in<Arrow /></Link>
     </section>
   </>
 );
