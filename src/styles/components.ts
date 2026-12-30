@@ -538,8 +538,6 @@ export const ContactCard = styled.form`
   }
   textarea { resize: vertical; }
 
-  .done { margin: 0; padding: 0.9rem 1rem; border: 1px solid ${props => props.theme.colors.accent}; border-radius: 8px; color: ${props => props.theme.colors.text}; font-weight: 600; }
-  .trap { position: absolute; left: -9999px; width: 1px; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
   .send p { flex: 1 1 260px; margin: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
 
