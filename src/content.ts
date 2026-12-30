@@ -576,7 +576,6 @@ export const smartHome = {
     { name: 'Home', image: '/smart-home/home.jpg', text: 'Live energy figures, weather, solar forecast and a way into every room.' },
     { name: 'Pantry', image: '/smart-home/pantry.jpg', text: 'The energy centre: water heater, net metering and market price.' },
     { name: 'Energy charts', image: '/smart-home/charts.jpg', text: 'Production, consumption and net metering through the day.' },
-    { name: 'Kitchen', image: '/smart-home/kitchen.jpg', text: 'Lights, heating and music.' },
   ],
   together: [
     { name: 'Many brands, one system', text: 'Lights, plugs, appliances, speakers, TV, energy meters, solar panels and the EV all work from the same interface.' },
