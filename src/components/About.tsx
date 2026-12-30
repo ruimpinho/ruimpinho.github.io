@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 import { PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
+import Tools from './Tools';
 import { skills, languages, certifications, strengths } from '../content';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
@@ -29,6 +30,11 @@ const About: FC = () => {
           <ul>{certifications.map(({ name, url }) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
         </section>
       </Panel>
+
+      <TimelineSection id="tools">
+        <h2>Tools and technologies</h2>
+        <Tools />
+      </TimelineSection>
 
       <TimelineSection id="leadership">
         <h2>Leadership &amp; Business</h2>

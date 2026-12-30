@@ -438,26 +438,6 @@ export const ContactIntro = styled.div`
   p {
     font-size: 1.1rem;
   }
-
-  .email {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    font-size: clamp(1.25rem, 5vw, 1.75rem);
-    font-weight: 600;
-  }
-
-  button {
-    padding: 0.3rem 0.9rem;
-    border: 1px solid ${props => props.theme.colors.border};
-    border-radius: 8px;
-    background: ${props => props.theme.colors.surface};
-    color: ${props => props.theme.colors.text};
-    font-size: 0.9rem;
-  }
 `;
 
 export const ContactDetails = styled.dl`
@@ -485,10 +465,16 @@ export const ContactDetails = styled.dl`
     color: ${props => props.theme.colors.textSecondary};
   }
 
+  ul { margin: 0; padding-left: 1.1rem; }
+
   .place {
     position: relative;
     grid-column: 1 / -1;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 420px;
     padding-right: 54%;
 
     dd + dt { margin-top: 1.25rem; }
@@ -496,22 +482,111 @@ export const ContactDetails = styled.dl`
 
   .globe {
     position: absolute;
-    top: 24px;
-    right: -30px;
-    width: 440px;
-    height: 440px;
+    top: 50%;
+    right: 1.25rem;
+    width: 385px;
+    height: 385px;
+    overflow: visible;
+    transform: translateY(-50%);
 
     .sea { fill: ${props => props.theme.colors.background}; stroke: ${props => props.theme.colors.border}; }
     .land { fill: ${props => props.theme.colors.textSecondary}; opacity: 0.28; }
     .home { fill: ${props => props.theme.colors.accent}; }
-    .ring { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 2; }
+    .dot, .head { fill: ${props => props.theme.colors.accent}; }
+    .route { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 2; stroke-linecap: round; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .route { animation: fly 1.2s ease-out backwards; }
+      @keyframes fly { from { opacity: 0; stroke-dasharray: 0 1; } 40% { opacity: 1; } to { stroke-dasharray: 1 0; } }
+    }
   }
 
   @media (max-width: 700px) {
     grid-template-columns: minmax(0, 1fr);
 
-    .place { padding: 1.5rem 1.5rem 270px; }
-    .globe { top: auto; right: auto; bottom: -130px; left: 50%; width: 380px; height: 380px; transform: translateX(-50%); }
+    .place { min-height: 0; padding: 1.5rem; }
+    .globe { position: static; display: block; width: 100%; height: auto; margin-top: 1.5rem; transform: none; }
+  }
+`;
+
+export const ContactCard = styled.form`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  position: relative;
+  max-width: 800px;
+  margin: 2rem auto 0;
+  padding: 1.75rem;
+  border: 1px solid ${props => props.theme.colors.border};
+  border-radius: 12px;
+  background: ${props => props.theme.colors.surface};
+
+  .wide { grid-column: 1 / -1; }
+  label { display: grid; gap: 0.35rem; margin: 0; color: ${props => props.theme.colors.text}; font-weight: 600; }
+  small { color: ${props => props.theme.colors.textSecondary}; font-weight: 400; }
+
+  input, select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid ${props => props.theme.colors.textSecondary};
+    border-radius: 8px;
+    background: ${props => props.theme.colors.background};
+    color: ${props => props.theme.colors.text};
+    font: inherit;
+    font-weight: 400;
+  }
+  textarea { resize: vertical; }
+
+  .trap { position: absolute; left: -9999px; width: 1px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .send p { flex: 1 1 260px; margin: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
+
+  button {
+    min-height: 46px;
+    padding: 0 1.75rem;
+    border: 0;
+    border-radius: 8px;
+    background: ${props => props.theme.colors.text};
+    color: ${props => props.theme.colors.background};
+    font-weight: 600;
+  }
+  button:disabled { opacity: 0.6; }
+
+  @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+`;
+
+export const ToolsBand = styled.div`
+  > p { max-width: 46rem; }
+
+  .band {
+    overflow: hidden;
+    margin: 1.75rem 0 1rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .track { display: flex; width: max-content; animation: slide 80s linear infinite; }
+  .band:hover .track, .paused .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.75rem 2.75rem 0.75rem 0; color: ${props => props.theme.colors.textSecondary}; font-weight: 600; white-space: nowrap; }
+
+  button {
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 999px;
+    background: ${props => props.theme.colors.surface};
+    color: ${props => props.theme.colors.text};
+    font-size: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band { -webkit-mask-image: none; mask-image: none; }
+    .track { width: auto; animation: none; }
+    ul { flex-wrap: wrap; }
+    .copy, button { display: none; }
   }
 `;
 
@@ -1127,6 +1202,11 @@ export const CaseStudy = styled.article`
     img { display: block; width: 100%; height: auto; }
 
     @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
+
+    &.wide {
+      grid-template-columns: minmax(0, 1fr);
+      ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); column-gap: 5rem; }
+    }
   }
 
   .numbers-row {

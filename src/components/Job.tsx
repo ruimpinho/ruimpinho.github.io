@@ -40,7 +40,7 @@ const Job: FC = () => {
         <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
         {job.clients && (
           <div className="clients">
-            <small>Selected clients</small>
+            <small>Companies I worked with</small>
             <ul>
               {job.clients.map(({ name, logo, width, height }) => (
                 <li key={name} title={name}>

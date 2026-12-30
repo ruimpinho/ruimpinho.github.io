@@ -2,6 +2,8 @@ import React, { FC, useEffect, useState } from 'react';
 import { PageContainer, ContactIntro, ContactButtons, ContactDetails } from '../styles/components';
 import { Icon, icons } from './Icon';
 import Globe from './Globe';
+import ContactForm from './ContactForm';
+import { languages } from '../content';
 
 const EMAIL = 'rmapinho@gmail.com';
 
@@ -34,24 +36,14 @@ const LocalTime: FC = () => {
 };
 
 const Contact: FC = () => {
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = async () => {
-    await navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <PageContainer>
       <ContactIntro>
         <h1>Let's connect</h1>
         <p>For opportunities or questions, get in touch.</p>
-        <div className="email">
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <button type="button" onClick={copyEmail} aria-live="polite">{copied ? 'Copied' : 'Copy'}</button>
-        </div>
       </ContactIntro>
+
+      <ContactForm email={EMAIL} />
 
       <ContactButtons>
         <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
@@ -78,7 +70,7 @@ const Contact: FC = () => {
         </div>
         <div>
           <dt>Languages</dt>
-          <dd>Portuguese (native) and English (fluent). Basic Spanish and French.</dd>
+          <dd><ul>{languages.map(([name, , note]) => <li key={name}>{name}: {note}</li>)}</ul></dd>
         </div>
       </ContactDetails>
     </PageContainer>
