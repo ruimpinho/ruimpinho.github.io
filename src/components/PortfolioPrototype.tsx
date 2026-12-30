@@ -73,7 +73,6 @@ const PortfolioPrototype: FC<PortfolioPrototypeProps> = ({ toggleTheme }) => {
               <a className="action-primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
               <a href="/Rui-Pinho-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
             </div>
-            <p className="hero-note">Available for meaningful technology and product challenges.</p>
           </div>
           <figure className="hero-portrait">
             <img src={portrait} alt="Portrait of Rui Pinho" />
@@ -173,7 +172,7 @@ const PortfolioPrototype: FC<PortfolioPrototypeProps> = ({ toggleTheme }) => {
           </div>
           <div className="education-row">
             <div><span className="section-index">EDUCATION</span><h3>MSc in Biomedical Engineering</h3><p>University of Coimbra · 2010–2015</p><p>Specialization in Biomedical Instrumentation and Biomaterials.</p></div>
-            <div><span className="section-index">CERTIFICATION</span><a className="certification-link" href={certifications[0].url} target="_blank" rel="noopener noreferrer">{certifications[0].name} ↗</a></div>
+            <div><span className="section-index">CERTIFICATIONS</span>{certifications.map(({ name, url }) => <a className="certification-link" href={url} key={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div>
             <div><span className="section-index">LANGUAGES</span><ul className="language-list">{languages.map(([language, , level]) => <li key={language}><span>{language}</span><span>{level}</span></li>)}</ul></div>
           </div>
         </section>

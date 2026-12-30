@@ -221,14 +221,6 @@
   color: #fff;
 }
 
-.hero-note {
-  margin-top: 2.6rem !important;
-  color: var(--muted) !important;
-  font-family: 'DM Mono', 'SFMono-Regular', Consolas, monospace;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-}
-
 .hero-portrait {
   position: relative;
   width: 100%;
@@ -862,10 +854,6 @@
     margin-top: 0.75rem !important;
     font-size: 0.95rem;
     line-height: 1.5;
-  }
-
-  .hero-note {
-    display: none;
   }
 
   .hero-actions {
