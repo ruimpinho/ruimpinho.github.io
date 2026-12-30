@@ -485,8 +485,33 @@ export const ContactDetails = styled.dl`
     color: ${props => props.theme.colors.textSecondary};
   }
 
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
+  .place {
+    position: relative;
+    grid-column: 1 / -1;
+    overflow: hidden;
+    padding-right: 54%;
+
+    dd + dt { margin-top: 1.25rem; }
+  }
+
+  .globe {
+    position: absolute;
+    top: 24px;
+    right: -30px;
+    width: 440px;
+    height: 440px;
+
+    .sea { fill: ${props => props.theme.colors.background}; stroke: ${props => props.theme.colors.border}; }
+    .land { fill: ${props => props.theme.colors.textSecondary}; opacity: 0.28; }
+    .home { fill: ${props => props.theme.colors.accent}; }
+    .ring { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 2; }
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .place { padding: 1.5rem 1.5rem 270px; }
+    .globe { top: auto; right: auto; bottom: -130px; left: 50%; width: 380px; height: 380px; transform: translateX(-50%); }
   }
 `;
 
@@ -1087,6 +1112,21 @@ export const CaseStudy = styled.article`
     dd { margin: 0; font-weight: 600; }
     li { padding: 0.75rem 0; border-top: 1px solid ${props => props.theme.colors.border}; }
     ul { margin-bottom: 2.5rem; }
+  }
+
+  .tour {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: start;
+    gap: 2.5rem 5rem;
+
+    ul { margin-top: 1.5rem; }
+    li { padding: 0.9rem 0; border-top: 1px solid ${props => props.theme.colors.border}; color: ${props => props.theme.colors.textSecondary}; }
+    li strong { display: block; color: ${props => props.theme.colors.text}; }
+    > a { display: block; overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 20px; }
+    img { display: block; width: 100%; height: auto; }
+
+    @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
   }
 
   .numbers-row {
