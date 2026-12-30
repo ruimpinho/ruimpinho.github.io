@@ -17,84 +17,46 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
   @media (max-width: 768px) {
     padding: 3rem 1.5rem;
   }
+`,U=z.section`
+  text-align: center;
+  padding: 2rem 0;
 
-  &.home {
-    padding-top: 2.5rem;
-  }
-`,U=z.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-
-  a {
-    padding: 0.7rem 1.6rem;
-    border-radius: 12px;
-    border: 1px solid ${e=>e.theme.colors.accent};
-    font-weight: 600;
-  }
-
-  a.primary {
-    background: ${e=>e.theme.colors.accent};
-    color: white;
-  }
-`,ed=z.section`
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  align-items: center;
-  gap: 3rem;
-
-  img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid ${e=>e.theme.colors.border};
+  h2 {
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
   }
 
   h1 {
-    font-size: clamp(2.5rem, 6vw, 3.5rem);
-    line-height: 1.15;
-    margin: 0 0 0.25rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin-bottom: 1.5rem;
     background: linear-gradient(135deg, ${e=>e.theme.colors.text}, ${e=>e.theme.colors.accent});
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  h2 {
-    font-size: 1.5rem;
-    margin: 0 0 0.75rem;
-  }
-
   p {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     color: ${e=>e.theme.colors.textSecondary};
-    max-width: 680px;
-    margin: 0 0 1.25rem;
-    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
   }
 
-  ${U} {
-    justify-content: flex-start;
-  }
+  img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 2rem auto;
+    border: 2px solid ${e=>e.theme.colors.border};
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 1.25rem;
-    text-align: center;
-
-    img {
-      width: 128px;
-      height: 128px;
-    }
-
-    ${U} {
-      justify-content: center;
+    @media (max-width: 480px) {
+      width: 180px;
+      height: 180px;
     }
   }
-`,td=z.section`
+`,ed=z.section`
   margin: 4rem 0;
 
   h2 {
@@ -102,25 +64,11 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
     text-align: center;
   }
 
-  &.lead {
-    margin-top: 2.5rem;
-
-    h2 {
-      margin-bottom: 1.25rem;
-    }
-
-    @media (min-width: 769px) {
-      h2 {
-        text-align: left;
-      }
-    }
-  }
-
   &.compact h2 {
     margin-bottom: 1.5rem;
     font-size: 1.75rem;
   }
-`,nd=z.div`
+`,td=z.div`
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   align-items: start;
@@ -128,13 +76,13 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
   margin-bottom: 3rem;
   padding: 2rem;
   background: ${e=>e.theme.colors.surface};
-  border-left: 3px solid ${e=>e.theme.colors.accent};
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  border: 1px solid ${e=>e.theme.colors.border};
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    background: ${e=>e.theme.colors.background};
-    border-left-color: ${e=>e.theme.colors.text};
+    border-color: ${e=>e.theme.colors.textSecondary};
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 
   @media (max-width: 768px) {
@@ -192,6 +140,30 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
       margin-top: 0.5rem;
     }
 
+    li a {
+      display: inline;
+      margin-top: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      margin: 0;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid ${e=>e.theme.colors.border};
+      border-radius: 6px;
+      background: ${e=>e.theme.colors.background};
+      color: ${e=>e.theme.colors.textSecondary};
+      font-size: 0.85rem;
+    }
+
     .media {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -220,7 +192,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
       object-position: center 78%;
     }
   }
-`,rd=z.div`
+`,nd=z.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -239,7 +211,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
       flex-basis: 100%;
     }
   }
-`,id=z.div`
+`,rd=z.div`
   border-radius: 16px;
   overflow: hidden;
   background: ${e=>e.theme.colors.surface};
@@ -316,7 +288,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
       margin-top: 0.9rem;
     }
   }
-`,ad=z.div`
+`,id=z.div`
   text-align: center;
 
   p {
@@ -342,7 +314,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
     color: ${e=>e.theme.colors.text};
     font-size: 0.9rem;
   }
-`,od=z.dl`
+`,ad=z.dl`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -370,7 +342,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
   @media (max-width: 600px) {
     grid-template-columns: 1fr;
   }
-`,sd=z.div`
+`,od=z.div`
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
@@ -447,7 +419,24 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
       opacity: 0.7;
     }
   }
-`;var cd=z.div`
+`;var sd=z.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
+  a {
+    padding: 0.7rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid ${e=>e.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  a.primary {
+    background: ${e=>e.theme.colors.accent};
+    color: white;
+  }
+`,cd=z.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 3rem;
@@ -482,7 +471,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
     width: ${e=>e.level*20}%;
     background: ${e=>e.theme.colors.accent};
   }
-`,ud=`Senior IT Project Manager and Scrum Master with around 9 years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to medical technology.`,dd=[{years:`2026 - Today`,role:`Senior IT Project Manager`,company:`Skill-Up Technologies`,url:`https://skillup.tech/`,logo:`/company-skillup.png`,bullets:[`Leading the development of EA (Ecossistema de Aprendizagem), an e-learning initiative designed to transform digital education in Portugal.`],media:[{label:`EA platform`,image:`/ea-project-preview.png`,url:`https://ea.eduqa.pt/`}],inlineLinks:[{label:`Ecossistema de Aprendizagem`,url:`https://ea.eduqa.pt/`}]},{years:`2025 - 2026`,role:`Senior Project Manager`,company:`Sovos`,url:`https://sovos.com/`,logo:`/company-sovos.svg`,bullets:[`Led 40+ end-to-end e-invoicing and tax compliance projects, managing scope, timelines, budget and risks across clients, internal teams and external partners.`,`Managed the project lifecycle from kick-off to closure, focusing on quality, predictability and customer satisfaction.`,`Delivered ERP integrations and ensured compliance with local and international regulatory requirements.`,`Mentored junior PMs and drove continuous process improvement initiatives.`]},{years:`2021 - 2024`,role:`IT Project Manager`,company:`Broadvoice`,url:`https://www.broadvoice.com/`,logo:`/company-broadvoice.avif`,bullets:[`Coordinated globally distributed IT teams across multiple time zones for GoContact (CCaaS).`,`Scrum Master in the DevOps team, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.`,`Led development initiatives, external collaborations and R&D projects with significant business and productivity impact.`],links:[{name:`GoContact`,url:`https://www.gocontact.com/`}]},{years:`2017 - 2021`,role:`Project Manager & Junior Frontend Developer`,company:`Sensing Future Technologies`,url:`http://www.sensingfuture.com/`,logo:`/company-sensingfuture.svg`,bullets:[`Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.`,`Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world's largest radiology congress.`,`Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).`,`Developed corporate and project websites and features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).`,`Prepared medical certification documentation (ISO 13485 and ISO 9001).`,`Managed marketing strategy, email campaigns, SEO, video editing (Final Cut Pro X) and blog writing.`],media:[{label:`ROSE demo`,image:`https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg`,url:`https://youtu.be/b-PXUVOqjZY`},{label:`ROSE at RSNA 2019, Chicago`,image:`/rsna-2019.jpg`,url:`https://www.facebook.com/media/set/?set=a.1417249335088935&type=3`},{label:`PhysioSensing`,image:`https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg`,url:`http://www.physiosensing.net/`},{label:`LEAVES`,image:`/leaves-project.jpg`,url:`https://www.aal-europe.eu/projects/leaves/`},{label:`BodyCare`,image:`/bodycare-project.jpg`,url:`https://sensingfuture.com/en/innovation/`}],links:[{name:`Horizon Europe`,url:`https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en`},{name:`AAL Europe`,url:`http://www.aal-europe.eu/`},{name:`Sensing Future videos`,url:`https://www.youtube.com/c/SensingfuturePtCoimbra/videos`}]},{years:`2014 - 2015`,role:`Research Fellow`,company:`Dept. of Chemical Engineering, University of Coimbra`,url:`https://www.uc.pt/en/fctuc/deq`,logo:`/company-university-coimbra.png`,bullets:[`Developed and extensively tested an innovative medical device for my Master's thesis: soft contact lenses with improved oxygen capacity.`,`Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.`],media:[{label:`Master's thesis`,image:`/masters-thesis.jpg`,url:`https://estudogeral.uc.pt/handle/10316/36257`}]}],fd=[{title:`Global remote leadership`,text:`Led cross-functional teams in fully remote, distributed and asynchronous international environments since 2019.`},{title:`Stakeholder strategy`,text:`Strategic planning, public speaking and management of complex stakeholder ecosystems.`},{title:`Business development`,text:`Startup experience with hands-on business development and B2B sales to accelerate revenue growth.`}],pd=[[`Project & stakeholder management`,5],[`Agile, Scrum, SAFe, Waterfall`,5],[`Atlassian Jira, Confluence, Miro, Trello`,5],[`Microsoft Project, SharePoint, Power BI, Salesforce`,4],[`Git, GitHub, macOS, Windows, Linux`,3],[`HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React`,3],[`SQL, C#, WPF, Python, Arduino`,2]],md=[[`Portuguese`,5,`C2, Native`],[`English`,4,`Fluent (C1)`],[`Spanish`,2,`Basic`],[`French`,2,`Basic`]],hd=[{name:`Scrum Master Accredited Certification™`,url:`https://www.scrum-institute.org/badges/11521747165825`},{name:`Learning GDPR (LinkedIn Learning)`,url:`https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/`}],gd=[{name:`EA | Ecossistema de Aprendizagem`,year:`2026`,image:`/ea-project-preview.png`,text:`Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.`,note:`Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.`,linkLabel:`Open EA`,url:`https://ea.eduqa.pt/`},{name:`TWIN`,year:`2021 - 2023`,image:`/company-broadvoice.avif`,imageMode:`contain`,text:`Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.`,note:`€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.`,linkLabel:`About TWIN`,url:`https://www.it.pt/Projects/Index/4750`},{name:`BodyCare`,year:`2021 - 2022`,image:`/bodycare-project.jpg`,text:`Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.`,note:`Funded by SmartX, the European Smart Textiles Accelerator.`,linkLabel:`About BodyCare`,url:`https://sensingfuture.com/en/innovation/`},{name:`LEAVES`,year:`2020 - 2023`,image:`/leaves-project.jpg`,text:`Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future's part of the project and built its full website.`,note:`€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.`,linkLabel:`About LEAVES`,url:`https://www.aal-europe.eu/projects/leaves/`},{name:`PhysioSensing`,year:`2017 - 2021`,video:`mAHisGCOYgw`,text:`Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.`,linkLabel:`About PhysioSensing`,url:`http://www.physiosensing.net/`},{name:`ROSE`,year:`2017 - 2020`,video:`b-PXUVOqjZY`,text:`Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.`,note:`€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.`,linkLabel:`About ROSE`,url:`https://rose.las.ipn.pt/`,moreLinks:[{label:`Video`,url:`https://youtu.be/b-PXUVOqjZY`},{label:`RSNA photos`,url:`https://www.facebook.com/media/set/?set=a.1417249335088935&type=3`}]},{name:`ABB Ball Dealer`,year:`2013 - 2014`,video:`tyQr7PQp8zw`,text:`University project: user interface in C# to control an ABB robot.`,linkLabel:`Watch the video`,url:`https://youtu.be/tyQr7PQp8zw`}],_d=`/assets/logo512-Cg6mUCUK.png`,ef=e((e=>{l();var t=d(),n=60103;if(e.Fragment=60107,typeof Symbol==`function`&&Symbol.for){var r=Symbol.for;n=r(`react.element`),e.Fragment=r(`react.fragment`)}var i=t.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,a=Object.prototype.hasOwnProperty,o={key:!0,ref:!0,__self:!0,__source:!0};function s(e,t,r){var s,c={},l=null,u=null;for(s in r!==void 0&&(l=``+r),t.key!==void 0&&(l=``+t.key),t.ref!==void 0&&(u=t.ref),t)a.call(t,s)&&!o.hasOwnProperty(s)&&(c[s]=t[s]);if(e&&e.defaultProps)for(s in t=e.defaultProps)c[s]===void 0&&(c[s]=t[s]);return{$$typeof:n,type:e,key:l,ref:u,props:c,_owner:i.current}}e.jsx=s,e.jsxs=s})),W=e(((e,t)=>{t.exports=ef()}))(),tf=({text:e,links:t})=>{let n=t?.find(({label:t})=>e.includes(t));if(!n)return W.jsx(W.Fragment,{children:e});let r=e.indexOf(n.label);return W.jsxs(W.Fragment,{children:[e.slice(0,r),W.jsx(`a`,{href:n.url,target:`_blank`,rel:`noopener noreferrer`,children:n.label}),e.slice(r+n.label.length)]})},nf=()=>W.jsxs(_u,{className:`home`,children:[W.jsxs(ed,{children:[W.jsx(`img`,{src:_d,alt:`Rui Pinho`}),W.jsxs(`div`,{children:[W.jsx(`h1`,{children:`Rui Pinho`}),W.jsx(`h2`,{children:`Senior IT Project Manager`}),W.jsx(`p`,{children:ud}),W.jsxs(U,{children:[W.jsx(`a`,{className:`primary`,href:`/Rui-Pinho-CV.pdf`,download:!0,children:`Download CV`}),W.jsx(`a`,{href:`https://www.linkedin.com/in/rmapinho/`,target:`_blank`,rel:`noopener noreferrer`,children:`LinkedIn`}),W.jsx(no,{to:`/contact`,children:`Contact`})]})]})]}),W.jsxs(td,{className:`lead`,children:[W.jsx(`h2`,{children:`Experience`}),dd.map(e=>W.jsxs(nd,{children:[W.jsxs(`div`,{className:`job-meta`,children:[W.jsx(`div`,{className:`year`,children:e.years}),W.jsx(`img`,{src:e.logo,alt:``})]}),W.jsxs(`div`,{className:`content`,children:[W.jsx(`h3`,{children:e.role}),W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:e.company}),W.jsx(`ul`,{children:e.bullets.map(t=>W.jsx(`li`,{children:W.jsx(tf,{text:t,links:e.inlineLinks})},t))}),e.media&&W.jsx(`div`,{className:`media`,children:e.media.map(({label:e,image:t,url:n})=>W.jsxs(`a`,{href:n,target:`_blank`,rel:`noopener noreferrer`,children:[W.jsx(`img`,{src:t,alt:``,loading:`lazy`}),e]},n))}),e.links&&W.jsx(`p`,{children:e.links.map((e,t)=>W.jsxs(g.default.Fragment,{children:[t>0&&` · `,W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:e.name})]},e.url))})]})]},e.company))]})]}),rf=({name:e,level:t,note:n})=>W.jsxs(ld,{level:t,children:[W.jsxs(`div`,{children:[W.jsx(`span`,{children:e}),n&&W.jsx(`small`,{children:n})]}),W.jsx(`div`,{className:`track`,role:`meter`,"aria-label":e,"aria-valuemin":0,"aria-valuemax":5,"aria-valuenow":t,children:W.jsx(`div`,{})})]}),af=()=>W.jsxs(_u,{children:[W.jsxs(cd,{children:[W.jsxs(`section`,{children:[W.jsx(`h2`,{children:`Skills`}),pd.map(([e,t])=>W.jsx(rf,{name:e,level:t},e))]}),W.jsxs(`section`,{children:[W.jsx(`h2`,{children:`Languages`}),md.map(([e,t,n])=>W.jsx(rf,{name:e,level:t,note:n},e)),W.jsx(`h2`,{children:`Certifications`}),W.jsx(`ul`,{children:hd.map(({name:e,url:t})=>W.jsx(`li`,{children:W.jsx(`a`,{href:t,target:`_blank`,rel:`noopener noreferrer`,children:e})},e))})]})]}),W.jsxs(td,{children:[W.jsx(`h2`,{children:`Leadership & Business`}),W.jsx(`ul`,{children:fd.map(({title:e,text:t})=>W.jsxs(`li`,{children:[W.jsxs(`strong`,{children:[e,`:`]}),` `,t]},e))})]}),W.jsx(`h2`,{style:{textAlign:`center`},children:`Projects`}),W.jsx(rd,{children:gd.map(e=>W.jsxs(id,{children:[e.image?W.jsx(`a`,{className:`project-preview ${e.imageMode||``}`,href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:W.jsx(`img`,{src:e.image,alt:`${e.name} preview`})}):e.video?W.jsx(`iframe`,{src:`https://www.youtube.com/embed/${e.video}`,title:e.name,loading:`lazy`,allow:`encrypted-media; picture-in-picture`,allowFullScreen:!0}):null,W.jsxs(`div`,{className:`project-info`,children:[W.jsxs(`h4`,{children:[e.name,W.jsx(`small`,{className:`project-year`,children:e.year})]}),W.jsx(`p`,{children:e.text}),e.note&&W.jsx(`p`,{className:`project-note`,children:e.note}),W.jsxs(`div`,{className:`project-links`,children:[W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:e.linkLabel}),e.moreLinks?.map(({label:e,url:t})=>W.jsx(`a`,{href:t,target:`_blank`,rel:`noopener noreferrer`,children:e},t))]})]})]},e.name))}),W.jsxs(td,{className:`compact`,children:[W.jsx(`h2`,{children:`Education`}),W.jsxs(nd,{children:[W.jsxs(`div`,{className:`job-meta`,children:[W.jsx(`div`,{className:`year`,children:`2010 - 2015`}),W.jsx(`img`,{src:`/company-university-coimbra.png`,alt:``})]}),W.jsxs(`div`,{className:`content`,children:[W.jsx(`h3`,{children:`MSc in Biomedical Engineering`}),W.jsx(`a`,{href:`https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/`,target:`_blank`,rel:`noopener noreferrer`,children:`University of Coimbra`}),W.jsx(`p`,{children:`Specialization in Biomedical Instrumentation and Biomaterials.`})]})]})]})]}),of=`rmapinho@gmail.com`,sf=({path:e})=>W.jsx(`svg`,{viewBox:`0 0 16 16`,width:`18`,height:`18`,fill:`currentColor`,"aria-hidden":`true`,children:W.jsx(`path`,{d:e})}),cf={email:`M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z`,linkedin:`M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z`,github:`M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8`},lf=()=>{let[e,t]=(0,g.useState)(!1);return W.jsxs(_u,{children:[W.jsxs(ad,{children:[W.jsx(`h1`,{children:`Let's connect`}),W.jsx(`p`,{children:`For opportunities or questions, get in touch.`}),W.jsxs(`div`,{className:`email`,children:[W.jsx(`a`,{href:`mailto:${of}`,children:of}),W.jsx(`button`,{type:`button`,onClick:async()=>{await navigator.clipboard.writeText(of),t(!0),setTimeout(()=>t(!1),2e3)},"aria-live":`polite`,children:e?`Copied`:`Copy`})]})]}),W.jsxs(sd,{children:[W.jsxs(`a`,{href:`mailto:${of}`,children:[W.jsx(sf,{path:cf.email}),`Email`]}),W.jsxs(`a`,{href:`https://www.linkedin.com/in/rmapinho/`,target:`_blank`,rel:`noopener noreferrer`,children:[W.jsx(sf,{path:cf.linkedin}),`LinkedIn`]}),W.jsxs(`a`,{className:`dark`,href:`https://github.com/ruimpinho/`,target:`_blank`,rel:`noopener noreferrer`,children:[W.jsx(sf,{path:cf.github}),`GitHub`]}),W.jsx(`a`,{className:`outline`,href:`/Rui-Pinho-CV.pdf`,download:!0,children:`Download CV`})]}),W.jsxs(od,{children:[W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Location`}),W.jsx(`dd`,{children:W.jsx(`a`,{href:`https://www.google.com/maps/search/?api=1&query=Vale+de+Cambra%2C+Aveiro%2C+Portugal`,target:`_blank`,rel:`noopener noreferrer`,children:`Vale de Cambra, Aveiro, Portugal`})})]}),W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Time zone`}),W.jsx(`dd`,{children:`Western European Time (Lisbon, London), with flexible hours to overlap with the US East Coast.`})]}),W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Remote work`}),W.jsx(`dd`,{children:`Leading international, distributed teams remotely since 2019.`})]}),W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Languages`}),W.jsx(`dd`,{children:`Portuguese (native) and English (fluent). Basic Spanish and French.`})]})]})]})},uf=({toggleTheme:e})=>{let{title:t,colors:n}=(0,g.useContext)(cr);return W.jsxs(`div`,{className:`d-flex align-items-center gap-2`,children:[W.jsx(`span`,{"aria-hidden":`true`,children:t===`light`?`☀️`:`🌙`}),W.jsx(gu.default,{onChange:e,checked:t===`dark`,checkedIcon:!1,uncheckedIcon:!1,onColor:n.accent,handleDiameter:20,height:26,width:46,"aria-label":`Toggle dark mode`})]})},df=({toggleTheme:e})=>W.jsxs(ma,{children:[W.jsx(`div`,{children:W.jsx(mu,{bg:`dark`,variant:`dark`,expand:`md`,fixed:`top`,children:W.jsxs(ol,{children:[W.jsxs(mu.Brand,{as:no,to:`/home`,children:[W.jsx(`img`,{src:`https://ruimpinho.github.io/favicon.ico`,width:`36`,alt:``,className:`me-2`}),`Rui Pinho`]}),W.jsxs(`div`,{className:`d-flex align-items-center gap-2`,children:[W.jsx(`div`,{className:`d-md-none`,children:W.jsx(uf,{toggleTheme:e})}),W.jsx(mu.Toggle,{"aria-label":`Toggle navigation`})]}),W.jsxs(mu.Collapse,{children:[W.jsxs(ru,{className:`ms-auto`,children:[W.jsx(ru.Link,{as:no,to:`/home`,children:`Home`}),W.jsx(ru.Link,{as:no,to:`/about`,children:`About`}),W.jsx(ru.Link,{as:no,to:`/contact`,children:`Contact`})]}),W.jsx(`div`,{className:`d-none d-md-flex ms-md-3`,children:W.jsx(uf,{toggleTheme:e})})]})]})})}),W.jsx(`div`,{children:W.jsxs(pa,{children:[W.jsx(fa,{path:`/`,exact:!0,component:nf}),W.jsx(fa,{path:`/home`,component:nf}),W.jsx(fa,{path:`/about`,component:af}),W.jsx(fa,{path:`/contact`,component:lf})]})})]}),ff=z.div`
+`,ud=`Senior IT Project Manager and Scrum Master with around 9 years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to medical technology.`,dd=[{years:`2026 - Today`,role:`Senior IT Project Manager`,company:`Skill-Up Technologies`,url:`https://skillup.tech/`,logo:`/company-skillup.png`,bullets:[`Leading the development of Ecossistema de Aprendizagem, an e-learning initiative designed to transform digital education in Portugal.`],media:[{label:`Ecossistema de Aprendizagem`,image:`/ea-project-preview.png`,url:`https://ea.eduqa.pt/`}],inlineLinks:[{label:`Ecossistema de Aprendizagem`,url:`https://ea.eduqa.pt/`}]},{years:`2025 - 2026`,role:`Senior Project Manager`,company:`Sovos`,url:`https://sovos.com/`,logo:`/company-sovos.svg`,bullets:[`Led 40+ end-to-end e-invoicing and tax compliance projects, managing scope, timelines, budget and risks across clients, internal teams and external partners.`,`Managed the project lifecycle from kick-off to closure, focusing on quality, predictability and customer satisfaction.`,`Delivered ERP integrations and ensured compliance with local and international regulatory requirements.`,`Mentored junior PMs and drove continuous process improvement initiatives.`]},{years:`2021 - 2024`,role:`IT Project Manager`,company:`Broadvoice`,url:`https://www.broadvoice.com/`,logo:`/company-broadvoice.avif`,bullets:[`Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).`,`Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.`,`Scrum Master in the DevOps team, driving Agile delivery through daily stand-ups, sprint reviews and retrospectives.`,`Led internal development initiatives and external collaborations with significant business and productivity impact.`],inlineLinks:[{label:`TWIN`,url:`https://www.it.pt/Projects/Index/4750`}],tags:[`Kubernetes`,`AWS`,`Microsoft Azure`,`Grafana`,`GitHub`,`Jira`,`Confluence`]},{years:`2017 - 2021`,role:`Project Manager & Junior Frontend Developer`,company:`Sensing Future Technologies`,url:`http://www.sensingfuture.com/`,logo:`/company-sensingfuture.svg`,bullets:[`Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.`,`Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world's largest radiology congress.`,`Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).`,`Developed corporate and project websites and features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).`,`Prepared medical certification documentation (ISO 13485 and ISO 9001).`,`Managed marketing strategy, email campaigns, SEO, video editing (Final Cut Pro X) and blog writing.`],media:[{label:`ROSE demo`,image:`https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg`,url:`https://youtu.be/b-PXUVOqjZY`},{label:`RSNA 2019, Chicago`,image:`/rsna-2019.jpg`,url:`https://www.facebook.com/media/set/?set=a.1417249335088935&type=3`},{label:`PhysioSensing`,image:`https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg`,url:`http://www.physiosensing.net/`},{label:`LEAVES`,image:`/leaves-project.jpg`,url:`https://www.aal-europe.eu/projects/leaves/`},{label:`BodyCare`,image:`/bodycare-project.jpg`,url:`https://sensingfuture.com/en/innovation/`}],links:[{name:`Horizon Europe`,url:`https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en`},{name:`AAL Europe`,url:`http://www.aal-europe.eu/`},{name:`Sensing Future videos`,url:`https://www.youtube.com/c/SensingfuturePtCoimbra/videos`}]},{years:`2014 - 2015`,role:`Research Fellow`,company:`Dept. of Chemical Engineering, University of Coimbra`,url:`https://www.uc.pt/en/fctuc/deq`,logo:`/company-university-coimbra.png`,bullets:[`Developed and extensively tested an innovative medical device for my Master's thesis: soft contact lenses with improved oxygen capacity.`,`Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.`],media:[{label:`Master's thesis`,image:`/masters-thesis.jpg`,url:`https://estudogeral.uc.pt/handle/10316/36257`}]}],fd=[{title:`Global remote leadership`,text:`Led cross-functional teams in fully remote, distributed and asynchronous international environments since 2019.`},{title:`Stakeholder strategy`,text:`Strategic planning, public speaking and management of complex stakeholder ecosystems.`},{title:`Business development`,text:`Startup experience with hands-on business development and B2B sales to accelerate revenue growth.`}],pd=[[`Project & stakeholder management`,5],[`Agile, Scrum, SAFe, Waterfall`,5],[`Atlassian Jira, Confluence, Miro, Trello`,5],[`Microsoft Project, SharePoint, Power BI, Salesforce`,4],[`Git, GitHub, macOS, Windows, Linux`,3],[`HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React`,3],[`SQL, C#, WPF, Python, Arduino`,2]],md=[[`Portuguese`,5,`C2, Native`],[`English`,4,`Fluent (C1)`],[`Spanish`,2,`Basic`],[`French`,2,`Basic`]],hd=[{name:`Scrum Master Accredited Certification™`,url:`https://www.scrum-institute.org/badges/11521747165825`},{name:`Learning GDPR (LinkedIn Learning)`,url:`https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/`}],gd=[{name:`Ecossistema de Aprendizagem`,year:`2026`,image:`/ea-project-preview.png`,text:`Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.`,note:`Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.`,linkLabel:`Official website`,url:`https://ea.eduqa.pt/`},{name:`TWIN`,year:`2021 - 2023`,image:`/company-broadvoice.avif`,imageMode:`contain`,text:`Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.`,note:`€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.`,linkLabel:`About TWIN`,url:`https://www.it.pt/Projects/Index/4750`},{name:`BodyCare`,year:`2021 - 2022`,image:`/bodycare-project.jpg`,text:`Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, managed the project and coordinated its stakeholders.`,note:`Funded by SmartX, the European Smart Textiles Accelerator.`,linkLabel:`About BodyCare`,url:`https://sensingfuture.com/en/innovation/`},{name:`LEAVES`,year:`2020 - 2023`,image:`/leaves-project.jpg`,text:`Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future's part of the project and built its full website.`,note:`€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.`,linkLabel:`About LEAVES`,url:`https://www.aal-europe.eu/projects/leaves/`},{name:`PhysioSensing`,year:`2017 - 2021`,video:`mAHisGCOYgw`,text:`Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.`,linkLabel:`Official website`,url:`http://www.physiosensing.net/`},{name:`ROSE`,year:`2017 - 2020`,video:`b-PXUVOqjZY`,text:`Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.`,note:`€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.`,linkLabel:`About ROSE`,url:`https://rose.las.ipn.pt/`,moreLinks:[{label:`Video`,url:`https://youtu.be/b-PXUVOqjZY`},{label:`RSNA photos`,url:`https://www.facebook.com/media/set/?set=a.1417249335088935&type=3`}]},{name:`ABB Ball Dealer`,year:`2013 - 2014`,video:`tyQr7PQp8zw`,text:`University project: user interface in C# to control an ABB robot.`,linkLabel:`Watch the video`,url:`https://youtu.be/tyQr7PQp8zw`}],_d=`/assets/logo512-Cg6mUCUK.png`,ef=e((e=>{l();var t=d(),n=60103;if(e.Fragment=60107,typeof Symbol==`function`&&Symbol.for){var r=Symbol.for;n=r(`react.element`),e.Fragment=r(`react.fragment`)}var i=t.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,a=Object.prototype.hasOwnProperty,o={key:!0,ref:!0,__self:!0,__source:!0};function s(e,t,r){var s,c={},l=null,u=null;for(s in r!==void 0&&(l=``+r),t.key!==void 0&&(l=``+t.key),t.ref!==void 0&&(u=t.ref),t)a.call(t,s)&&!o.hasOwnProperty(s)&&(c[s]=t[s]);if(e&&e.defaultProps)for(s in t=e.defaultProps)c[s]===void 0&&(c[s]=t[s]);return{$$typeof:n,type:e,key:l,ref:u,props:c,_owner:i.current}}e.jsx=s,e.jsxs=s})),W=e(((e,t)=>{t.exports=ef()}))(),tf=({text:e,links:t})=>{let n=t?.find(({label:t})=>e.includes(t));if(!n)return W.jsx(W.Fragment,{children:e});let r=e.indexOf(n.label);return W.jsxs(W.Fragment,{children:[e.slice(0,r),W.jsx(`a`,{href:n.url,target:`_blank`,rel:`noopener noreferrer`,children:n.label}),e.slice(r+n.label.length)]})},nf=()=>W.jsxs(_u,{children:[W.jsxs(U,{children:[W.jsx(`img`,{src:_d,alt:`Rui Pinho`}),W.jsx(`h1`,{children:`Rui Pinho`}),W.jsx(`h2`,{children:`Senior IT Project Manager`}),W.jsx(`p`,{children:ud}),W.jsxs(sd,{children:[W.jsx(`a`,{className:`primary`,href:`/Rui-Pinho-CV.pdf`,download:!0,children:`Download CV`}),W.jsx(`a`,{href:`https://www.linkedin.com/in/rmapinho/`,target:`_blank`,rel:`noopener noreferrer`,children:`LinkedIn`}),W.jsx(no,{to:`/contact`,children:`Contact`})]})]}),W.jsxs(ed,{children:[W.jsx(`h2`,{children:`Experience`}),dd.map(e=>W.jsxs(td,{children:[W.jsxs(`div`,{className:`job-meta`,children:[W.jsx(`div`,{className:`year`,children:e.years}),W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:W.jsx(`img`,{src:e.logo,alt:e.company})})]}),W.jsxs(`div`,{className:`content`,children:[W.jsx(`h3`,{children:e.role}),W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:e.company}),W.jsx(`ul`,{children:e.bullets.map(t=>W.jsx(`li`,{children:W.jsx(tf,{text:t,links:e.inlineLinks})},t))}),e.tags&&W.jsx(`ul`,{className:`tags`,"aria-label":`Tools and technologies`,children:e.tags.map(e=>W.jsx(`li`,{children:e},e))}),e.media&&W.jsx(`div`,{className:`media`,children:e.media.map(({label:e,image:t,url:n})=>W.jsxs(`a`,{href:n,target:`_blank`,rel:`noopener noreferrer`,children:[W.jsx(`img`,{src:t,alt:``,loading:`lazy`}),e]},n))}),e.links&&W.jsx(`p`,{children:e.links.map((e,t)=>W.jsxs(g.default.Fragment,{children:[t>0&&` · `,W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:e.name})]},e.url))})]})]},e.company))]})]}),rf=({name:e,level:t,note:n})=>W.jsxs(ld,{level:t,children:[W.jsxs(`div`,{children:[W.jsx(`span`,{children:e}),n&&W.jsx(`small`,{children:n})]}),W.jsx(`div`,{className:`track`,role:`meter`,"aria-label":e,"aria-valuemin":0,"aria-valuemax":5,"aria-valuenow":t,children:W.jsx(`div`,{})})]}),af=()=>W.jsxs(_u,{children:[W.jsxs(cd,{children:[W.jsxs(`section`,{children:[W.jsx(`h2`,{children:`Skills`}),pd.map(([e,t])=>W.jsx(rf,{name:e,level:t},e))]}),W.jsxs(`section`,{children:[W.jsx(`h2`,{children:`Languages`}),md.map(([e,t,n])=>W.jsx(rf,{name:e,level:t,note:n},e)),W.jsx(`h2`,{children:`Certifications`}),W.jsx(`ul`,{children:hd.map(({name:e,url:t})=>W.jsx(`li`,{children:W.jsx(`a`,{href:t,target:`_blank`,rel:`noopener noreferrer`,children:e})},e))})]})]}),W.jsxs(ed,{children:[W.jsx(`h2`,{children:`Leadership & Business`}),W.jsx(`ul`,{children:fd.map(({title:e,text:t})=>W.jsxs(`li`,{children:[W.jsxs(`strong`,{children:[e,`:`]}),` `,t]},e))})]}),W.jsx(`h2`,{style:{textAlign:`center`},children:`Projects`}),W.jsx(nd,{children:gd.map(e=>W.jsxs(rd,{children:[e.image?W.jsx(`a`,{className:`project-preview ${e.imageMode||``}`,href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:W.jsx(`img`,{src:e.image,alt:`${e.name} preview`})}):e.video?W.jsx(`iframe`,{src:`https://www.youtube.com/embed/${e.video}`,title:e.name,loading:`lazy`,allow:`encrypted-media; picture-in-picture`,allowFullScreen:!0}):null,W.jsxs(`div`,{className:`project-info`,children:[W.jsxs(`h4`,{children:[e.name,W.jsx(`small`,{className:`project-year`,children:e.year})]}),W.jsx(`p`,{children:e.text}),e.note&&W.jsx(`p`,{className:`project-note`,children:e.note}),W.jsxs(`div`,{className:`project-links`,children:[W.jsx(`a`,{href:e.url,target:`_blank`,rel:`noopener noreferrer`,children:e.linkLabel}),e.moreLinks?.map(({label:e,url:t})=>W.jsx(`a`,{href:t,target:`_blank`,rel:`noopener noreferrer`,children:e},t))]})]})]},e.name))}),W.jsxs(ed,{className:`compact`,children:[W.jsx(`h2`,{children:`Education`}),W.jsxs(td,{children:[W.jsxs(`div`,{className:`job-meta`,children:[W.jsx(`div`,{className:`year`,children:`2010 - 2015`}),W.jsx(`a`,{href:`https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/`,target:`_blank`,rel:`noopener noreferrer`,children:W.jsx(`img`,{src:`/company-university-coimbra.png`,alt:`University of Coimbra`})})]}),W.jsxs(`div`,{className:`content`,children:[W.jsx(`h3`,{children:`MSc in Biomedical Engineering`}),W.jsx(`a`,{href:`https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/`,target:`_blank`,rel:`noopener noreferrer`,children:`University of Coimbra`}),W.jsx(`p`,{children:`Specialization in Biomedical Instrumentation and Biomaterials.`})]})]})]})]}),of=`rmapinho@gmail.com`,sf=({path:e})=>W.jsx(`svg`,{viewBox:`0 0 16 16`,width:`18`,height:`18`,fill:`currentColor`,"aria-hidden":`true`,children:W.jsx(`path`,{d:e})}),cf={linkedin:`M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z`,github:`M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8`},lf=()=>{let[e,t]=(0,g.useState)(!1);return W.jsxs(_u,{children:[W.jsxs(id,{children:[W.jsx(`h1`,{children:`Let's connect`}),W.jsx(`p`,{children:`For opportunities or questions, get in touch.`}),W.jsxs(`div`,{className:`email`,children:[W.jsx(`a`,{href:`mailto:${of}`,children:of}),W.jsx(`button`,{type:`button`,onClick:async()=>{await navigator.clipboard.writeText(of),t(!0),setTimeout(()=>t(!1),2e3)},"aria-live":`polite`,children:e?`Copied`:`Copy`})]})]}),W.jsxs(od,{children:[W.jsxs(`a`,{href:`https://www.linkedin.com/in/rmapinho/`,target:`_blank`,rel:`noopener noreferrer`,children:[W.jsx(sf,{path:cf.linkedin}),`LinkedIn`]}),W.jsxs(`a`,{className:`dark`,href:`https://github.com/ruimpinho/`,target:`_blank`,rel:`noopener noreferrer`,children:[W.jsx(sf,{path:cf.github}),`GitHub`]}),W.jsx(`a`,{className:`outline`,href:`/Rui-Pinho-CV.pdf`,download:!0,children:`Download CV`})]}),W.jsxs(ad,{children:[W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Location`}),W.jsx(`dd`,{children:W.jsx(`a`,{href:`https://www.google.com/maps/search/?api=1&query=Vale+de+Cambra%2C+Aveiro%2C+Portugal`,target:`_blank`,rel:`noopener noreferrer`,children:`Vale de Cambra, Aveiro, Portugal`})})]}),W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Time zone`}),W.jsx(`dd`,{children:`Western European Time (Lisbon, London), with flexible hours to overlap with the US East Coast.`})]}),W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Remote work`}),W.jsx(`dd`,{children:`Leading international, distributed teams remotely since 2019.`})]}),W.jsxs(`div`,{children:[W.jsx(`dt`,{children:`Languages`}),W.jsx(`dd`,{children:`Portuguese (native) and English (fluent). Basic Spanish and French.`})]})]})]})},uf=({toggleTheme:e})=>{let{title:t,colors:n}=(0,g.useContext)(cr);return W.jsxs(`div`,{className:`d-flex align-items-center gap-2`,children:[W.jsx(`span`,{"aria-hidden":`true`,children:t===`light`?`☀️`:`🌙`}),W.jsx(gu.default,{onChange:e,checked:t===`dark`,checkedIcon:!1,uncheckedIcon:!1,onColor:n.accent,handleDiameter:20,height:26,width:46,"aria-label":`Toggle dark mode`})]})},df=({toggleTheme:e})=>W.jsxs(ma,{children:[W.jsx(`div`,{children:W.jsx(mu,{bg:`dark`,variant:`dark`,expand:`md`,fixed:`top`,children:W.jsxs(ol,{children:[W.jsxs(mu.Brand,{as:no,to:`/home`,children:[W.jsx(`img`,{src:`https://ruimpinho.github.io/favicon.ico`,width:`36`,alt:``,className:`me-2`}),`Rui Pinho`]}),W.jsxs(`div`,{className:`d-flex align-items-center gap-2`,children:[W.jsx(`div`,{className:`d-md-none`,children:W.jsx(uf,{toggleTheme:e})}),W.jsx(mu.Toggle,{"aria-label":`Toggle navigation`})]}),W.jsxs(mu.Collapse,{children:[W.jsxs(ru,{className:`ms-auto`,children:[W.jsx(ru.Link,{as:no,to:`/home`,children:`Home`}),W.jsx(ru.Link,{as:no,to:`/about`,children:`About`}),W.jsx(ru.Link,{as:no,to:`/contact`,children:`Contact`})]}),W.jsx(`div`,{className:`d-none d-md-flex ms-md-3`,children:W.jsx(uf,{toggleTheme:e})})]})]})})}),W.jsx(`div`,{children:W.jsxs(pa,{children:[W.jsx(fa,{path:`/`,exact:!0,component:nf}),W.jsx(fa,{path:`/home`,component:nf}),W.jsx(fa,{path:`/about`,component:af}),W.jsx(fa,{path:`/contact`,component:lf})]})})]}),ff=z.div`
   margin-top: auto;
   height: 80px;
   background: ${e=>e.theme.colors.background};
