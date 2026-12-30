@@ -16,7 +16,7 @@ const Home: FC = () => (
     <HeroSection>
       <img src={ruipic} alt="Rui Pinho" />
       <h1 {...nameGlow}><span>Rui Pinho</span></h1>
-      <h2>Senior IT Project Manager</h2>
+      <h2>Senior Technical Project Manager</h2>
       <p>{summary}</p>
       <Actions>
         <Link className="primary" to="/projects">Main projects</Link>
