@@ -8,8 +8,10 @@ const HOME: [number, number] = [-8.39, 40.85];
 const VIEW = { lon: -12, lat: 32 };
 // Places Rui works with or can work with remotely.
 const PLACES: [string, number, number][] = [
-  ['New York', -74, 40.7], ['Florida', -81.5, 28.1], ['Texas', -97.7, 30.3], ['Ireland', -6.3, 53.3], ['United Kingdom', -0.1, 51.5],
-  ['Netherlands', 4.9, 52.4], ['Germany', 13.4, 52.5], ['Switzerland', 8.5, 47.4], ['Finland', 24.9, 60.2], ['United Arab Emirates', 55.3, 25.2],
+  ['New York', -74, 40.7], ['Florida', -81.5, 28.1], ['Texas', -97.7, 30.3], ['California', -119.4, 36.5],
+  ['Colombia', -74.1, 4.7], ['Brazil', -46.6, -23.6], ['Morocco', -7.6, 33.6], ['Spain', -3.7, 40.4], ['France', 2.4, 48.9], ['Italy', 12.5, 41.9],
+  ['Ireland', -6.3, 53.3], ['United Kingdom', -0.1, 51.5],
+  ['Netherlands', 4.9, 52.4], ['Germany', 13.4, 52.5], ['Switzerland', 8.5, 47.4], ['Finland', 24.9, 60.2], ['United Arab Emirates', 55.3, 25.2], ['India', 77.6, 13],
 ];
 
 // Land tones: ice, sand, three greens and Portugal.
@@ -32,11 +34,11 @@ const route = ([lon, lat]: [number, number]): Point[] => {
     const t = i / 40;
     const u = Math.sin((1 - t) * angle) / Math.sin(angle);
     const v = Math.sin(t * angle) / Math.sin(angle);
-    const lift = 1 + 0.19 * angle * Math.sin(Math.PI * t);
+    const lift = 1 + 0.13 * angle * Math.sin(Math.PI * t);
     return [0, 1, 2].map((k) => (u * a[k] + v * b[k]) * lift) as Point;
   });
 };
-const ROUTES = PLACES.map(([name, lon, lat]) => ({ name, end: onSphere(lon, lat), path: route([lon, lat]) }));
+const ROUTES = PLACES.map(([, lon, lat]) => ({ end: onSphere(lon, lat), path: route([lon, lat]) }));
 
 type Land = { tone: number; rings: Point[][] }[];
 let land: Land | undefined;
@@ -79,9 +81,9 @@ const Globe: FC = () => {
         el.height = el.width;
       }
       const { sea, land: tones, border } = palette.current;
-      const { lon, lat, pointer, drag } = view.current;
+      const { lon, lat } = view.current;
       const c = size / 2;
-      const r = c * 0.965;
+      const r = c * 0.832; // the margin leaves room for the raised routes
       const [sinLon, cosLon, sinLat, cosLat] = [Math.sin(lon * rad), Math.cos(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad)];
       const project = ([x, y, z]: Point): Point => {
         const east = x * cosLon - z * sinLon;
@@ -123,7 +125,7 @@ const Globe: FC = () => {
       ctx.fillStyle = shade;
       ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.fill();
 
-      const routes = ROUTES.map(({ name, end, path }) => ({ name, end: project(end), path: path.map(project) }));
+      const routes = ROUTES.map(({ end, path }) => ({ end: project(end), path: path.map(project) }));
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
       ctx.lineWidth = 1.3;
       ctx.setLineDash([4, 4]);
@@ -157,21 +159,6 @@ const Globe: FC = () => {
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(px(home), py(home), 4 + beat * 13, 0, 7); ctx.stroke();
         }
-      }
-
-      const near = pointer && !drag && [...routes, { name: 'Portugal', end: home }]
-        .map(({ name, end }) => ({ name, end, away: Math.hypot(px(end) - pointer.x, py(end) - pointer.y) }))
-        .filter(({ end, away }) => end[2] > 0 && away < 16)
-        .sort((a, b) => a.away - b.away)[0];
-      if (near) {
-        ctx.font = '600 13px system-ui, sans-serif';
-        const width = ctx.measureText(near.name).width + 16;
-        const x = Math.max(4, Math.min(px(near.end) - width / 2, size - width - 40));
-        const y = py(near.end) - 36;
-        ctx.fillStyle = 'rgba(9, 20, 40, 0.9)';
-        ctx.fillRect(x, y, width, 25);
-        ctx.fillStyle = '#fff';
-        ctx.fillText(near.name, x + 8, y + 17);
       }
     };
 
@@ -229,17 +216,16 @@ const Globe: FC = () => {
   const move = (event: PointerEvent<HTMLCanvasElement>) => {
     const v = view.current;
     const now = place(event);
-    if (v.drag && v.pointer) {
-      const scale = 115 / event.currentTarget.clientWidth;
+    if (!v.drag) return;
+    if (v.pointer) {
+      const scale = 133 / event.currentTarget.clientWidth;
       const lon = (v.pointer.x - now.x) * scale;
       turn(lon, (now.y - v.pointer.y) * scale);
       v.speed = Math.max(-0.12, Math.min(0.12, lon / 16));
     }
     v.pointer = now;
-    redraw.current();
   };
   const up = () => { view.current.drag = false; };
-  const leave = () => { view.current.pointer = null; redraw.current(); };
   const key = (event: KeyboardEvent) => {
     const step = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[event.key];
     if (!step) return;
@@ -251,7 +237,7 @@ const Globe: FC = () => {
     <canvas
       ref={canvas} className="globe" role="img" tabIndex={0}
       aria-label={`Globe with connections between Portugal and ${PLACES.map(([name]) => name).join(', ')}. Drag it or use the arrow keys to turn it.`}
-      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={leave} onKeyDown={key}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
     />
   );
 };

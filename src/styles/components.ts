@@ -483,6 +483,7 @@ export const ContactDetails = styled.dl`
     position: relative;
     grid-column: 1 / -1;
     overflow: hidden;
+    overflow: clip; /* focusing the globe must not scroll the card */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -495,23 +496,23 @@ export const ContactDetails = styled.dl`
   .globe {
     position: absolute;
     top: 50%;
-    right: -34px;
-    width: 500px;
-    height: 500px;
+    right: -74px;
+    width: 580px;
+    height: 580px;
     border-radius: 50%;
     transform: translateY(-50%);
     cursor: grab;
     touch-action: pan-y;
 
     &:active { cursor: grabbing; }
-    &:focus-visible { outline: 3px solid ${props => props.theme.colors.accent}; outline-offset: -6px; }
+    &:focus-visible { outline: 3px solid ${props => props.theme.colors.accent}; outline-offset: -44px; }
   }
 
   @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);
 
     .place { min-height: 0; padding: 1.5rem; }
-    .globe { position: static; display: block; width: 100%; height: auto; aspect-ratio: 1; margin-top: 1.5rem; transform: none; }
+    .globe { position: static; display: block; width: 116%; height: auto; aspect-ratio: 1; margin: 0 -8% -8%; transform: none; }
   }
 `;
 
