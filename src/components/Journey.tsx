@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { ExperienceBullet } from './Job';
+import ExperienceBullet from './ExperienceBullet';
+import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
 import { scrollToStop } from '../utils/journey';
 import { experience, slug } from '../content';
@@ -34,7 +35,7 @@ const Journey: FC = () => (
                 {job.media && (
                   <div className="shots">
                     {job.media.slice(0, 3).map(({ label, image, url }) => (
-                      <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}><img src={image} alt="" loading="lazy" /></a>
+                      <SiteLink key={url} href={url} aria-label={label}><img src={image} alt="" loading="lazy" /></SiteLink>
                     ))}
                   </div>
                 )}

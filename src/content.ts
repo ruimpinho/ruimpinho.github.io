@@ -24,9 +24,6 @@ export const stats = [
   { prefix: '€', value: 200, suffix: 'k+', label: 'raised with funding proposals I wrote' },
 ];
 
-// Only the PhysioSensing videos Rui made, as an unlisted YouTube queue.
-const PHYSIOSENSING_VIDEOS = 'https://www.youtube.com/watch_videos?video_ids=7RcUp3XAz-M,-ds5tULi4QI,PJLUsWSKqPM,TMjMQRec3nQ,mAHisGCOYgw,7eeCMfxcwlI,XqyNens29ks,rB5Mb8KS5rE,FufLv_9wNtk,gswdrBT9dv8,Ode0puq6qwU,VwHmJonIZWc,kb8TqvHxkVE,KcaNlzRx14U,vbX6_doKucA,UOq3Q8va3X8';
-
 // Public tender document, hosted by the Directorate-General for Education.
 const RED_SPEC = 'https://www.dge.mec.pt/sites/default/files/Noticias_documentos/ce_clpq_01_2025_dge_red_prr.pdf';
 
@@ -40,10 +37,13 @@ export const experience = [
       'Reporting to the sales team, the software architecture team and the company\'s management.',
     ],
     media: [
-      { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: 'https://ea.eduqa.pt/' },
-      { label: 'Recursos Educativos Digitais', image: '/red-resources.jpg', url: 'https://lms.gired.pt/' },
+      { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
+      { label: 'Recursos Educativos Digitais', image: '/red-resources.jpg', url: '/projects/recursos-educativos-digitais-red' },
     ],
-    inlineLinks: [{ label: 'Ecossistema de Aprendizagem', url: 'https://ea.eduqa.pt/' }],
+    inlineLinks: [
+      { label: 'Ecossistema de Aprendizagem', url: '/projects/ecossistema-de-aprendizagem' },
+      { label: 'Recursos Educativos Digitais (RED)', url: '/projects/recursos-educativos-digitais-red' },
+    ],
   },
   {
     years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
@@ -89,7 +89,7 @@ export const experience = [
       'Wrote product requirements (PRDs), development notes and other PMO documents, and helped the whole company adopt one simple Confluence structure of initiatives, epics and stories.',
       'Presented team performance to the leadership every quarter, compared with previous quarters and with other teams.',
     ],
-    inlineLinks: [{ label: 'TWIN', url: 'https://www.it.pt/Projects/Index/4750' }],
+    inlineLinks: [{ label: 'TWIN', url: '/projects/twin' }],
     tags: ['Node.js', 'Docker', 'Kubernetes', 'Service orchestration', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
   },
   {
@@ -104,17 +104,22 @@ export const experience = [
     ],
     media: [
       { label: 'Company website', image: '/sensingfuture-website.jpg', url: 'https://sensingfuture.com/' },
-      { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: 'https://youtu.be/b-PXUVOqjZY' },
-      { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: '/projects/rose' },
-      { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: 'http://www.physiosensing.net/' },
-      { label: 'LEAVES', image: '/leaves-project.jpg', url: 'https://www.aal-europe.eu/projects/leaves/' },
-      { label: 'BodyCare', image: '/bodycare-project.jpg', url: 'https://sensingfuture.com/en/innovation/' },
+      { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: '/projects/rose' },
+      { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: '/projects/rose#rsna' },
+      { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: '/projects/physiosensing' },
+      { label: 'LEAVES', image: '/leaves-project.jpg', url: '/projects/leaves' },
+      { label: 'BodyCare', image: '/bodycare-project.jpg', url: '/projects/bodycare' },
+    ],
+    inlineLinks: [
+      { label: 'RSNA 2019', url: '/projects/rose#rsna' },
+      { label: 'ROSE', url: '/projects/rose' },
+      { label: 'PhysioSensing', url: '/projects/physiosensing' },
     ],
     links: [
       { name: 'Company video, with the team', url: 'https://sensingfuture.com/uploads/sensing-future-showcase-full-opt.mp4' },
       { name: 'Horizon Europe', url: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en' },
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
-      { name: 'Videos I made', url: 'https://www.youtube.com/@sensingfuture/playlists' },
+      { name: 'Videos I made', url: '/projects/physiosensing#videos' },
     ],
     tags: ['HTML', 'CSS', 'JavaScript', 'React', 'C#', 'WPF', 'Final Cut Pro X', 'ISO 13485', 'ISO 9001'],
   },
@@ -241,6 +246,8 @@ interface Project {
   moreLinks?: { label: string; url: string }[];
   video?: string;
   gallery?: { src: string; alt: string; fit?: 'contain' }[];
+  photos?: { src: string; alt: string }[];
+  videoGroups?: { title: string; text: string; videos: { id: string; title: string }[] }[];
   image?: string;
   imageMode?: 'cover' | 'contain';
   diagram?: boolean;
@@ -248,6 +255,15 @@ interface Project {
   details: { facts: [string, string][]; did: string[]; result?: string };
   tour?: { title: string; text: string; image?: string; alt?: string; points: [string, string][] };
 }
+
+// From the company's public album of the congress.
+export const rsnaPhotos = [
+  'The team at the ROSE stand', 'The stand, with the doctor station', 'Trying the doctor station', 'The robot arm during a demonstration',
+  'Showing the patient station', 'Visitors following a remote exam', 'Preparing a demonstration', 'ROSE on the presentation screen',
+  'Presenting the first clinical results', 'McCormick Place, in Chicago', 'The main entrance hall', 'Between sessions',
+  'The exhibition hall', 'The exhibition hall, with other companies',
+].map((alt, i) => ({ src: `/rsna/${String(i + 1).padStart(2, '0')}.jpg`, alt }));
+rsnaPhotos.unshift({ src: '/rsna/00.jpg', alt: 'Welcome to RSNA 2019' });
 
 // Most recent first.
 export const projects: Project[] = [
@@ -364,9 +380,36 @@ export const projects: Project[] = [
     name: 'PhysioSensing', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF, and made its protocol, app and virtual reality videos.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',
-    moreLinks: [
-      { label: 'Videos I made', url: PHYSIOSENSING_VIDEOS },
-      { label: 'All playlists', url: 'https://www.youtube.com/@sensingfuture/playlists' },
+    videoGroups: [
+      {
+        title: 'Balance protocols', text: 'Clinical tests of balance. The patient stands on the platform, and the software shows and records the result in real time.',
+        videos: [
+          { id: 'FufLv_9wNtk', title: 'Fall Risk' },
+          { id: '7eeCMfxcwlI', title: 'Sensory Interaction on Balance (mCTSIB)' },
+          { id: 'XqyNens29ks', title: 'Romberg Test' },
+          { id: 'Ode0puq6qwU', title: 'Body Sway' },
+          { id: 'KcaNlzRx14U', title: 'Rhythmic Weight Shift' },
+          { id: 'VwHmJonIZWc', title: 'Weight Bearing Squat' },
+          { id: 'kb8TqvHxkVE', title: 'Unilateral Stance' },
+          { id: 'rB5Mb8KS5rE', title: 'Balance Error Scoring System (BESS)' },
+        ],
+      },
+      {
+        title: 'Virtual reality', text: 'LibraVR takes the assessment and the exercises into virtual scenes, from a supermarket to a game.',
+        videos: [
+          { id: '-ds5tULi4QI', title: 'Assessment' },
+          { id: '7RcUp3XAz-M', title: 'Training exercises' },
+          { id: 'PJLUsWSKqPM', title: 'Rehabilitation games' },
+        ],
+      },
+      {
+        title: 'Gait and foot pressure', text: 'Pressure maps of the feet, standing still or walking, and the set-up of the software.',
+        videos: [
+          { id: 'TMjMQRec3nQ', title: 'Podo software' },
+          { id: 'UOq3Q8va3X8', title: 'Gait assessment app' },
+          { id: 'vbX6_doKucA', title: 'Installation instructions' },
+        ],
+      },
     ],
     details: {
       facts: [['Role', 'Junior Frontend Developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2021'], ['Technology', 'C# and WPF']],
@@ -386,9 +429,7 @@ export const projects: Project[] = [
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
-    moreLinks: [
-      { label: 'Video', url: 'https://youtu.be/b-PXUVOqjZY' },
-    ],
+    photos: rsnaPhotos,
     details: {
       facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Period', '2017 - 2020'], ['Budget', '€1,045,440, of which €746,980 from the EU'], ['Partners', 'University of Coimbra, Luz Saúde, Instituto Pedro Nunes'], ['Approach', 'Waterfall']],
       did: [

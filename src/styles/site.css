@@ -112,6 +112,7 @@ h1, h2, h3 { font-stretch: 116%; font-weight: 800; letter-spacing: -0.02em; text
 .numbers li > span { color: #0b1430 !important; font-weight: 600; }
 .latest { max-width: 1240px; margin: 0 auto; padding: 6rem 1.5rem; }
 .latest h2 { margin: 0 0 2rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; }
+.latest .more { padding: 0.9rem 1.7rem; border-radius: 999px; background: #2440d8; color: #fff; }
 .latest > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 1.25rem; }
 .latest > div a { overflow: hidden; border-radius: 28px; background: var(--panel); color: var(--text); }
 .latest > div a:hover { opacity: 1; }
@@ -150,6 +151,7 @@ main.page > div, main.page > article { padding-top: 7.5rem; }
 .case .video iframe { aspect-ratio: 16 / 9; }
 .case .video button { position: relative; aspect-ratio: 14 / 9; padding: 0; background: none; }
 .case .video img { height: 100%; object-fit: cover; object-position: 52% center; }
+.case .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; scroll-margin-top: 230px; }
 .case .video span { position: absolute; bottom: 1.5rem; left: 1.5rem; padding: 0.8rem 1.35rem; border-radius: 999px; background: var(--path); color: #0b1430; font-weight: 700; }
 .case-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 3rem 5rem; margin-top: 3.5rem; }
 .case-facts > div { padding-block: 0.8rem; border-top: 1px solid var(--line); }

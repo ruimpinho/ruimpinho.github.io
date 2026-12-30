@@ -1,22 +1,10 @@
 import React, { FC } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PageContainer, TimelineItem } from '../styles/components';
+import ExperienceBullet from './ExperienceBullet';
+import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
 import { experience, slug } from '../content';
-
-export const ExperienceBullet: FC<{ text: string; links?: { label: string; url: string }[] }> = ({ text, links }) => {
-  const phraseLink = links?.find(({ label }) => text.includes(label));
-  if (!phraseLink) return <>{text}</>;
-
-  const linkStart = text.indexOf(phraseLink.label);
-  return (
-    <>
-      {text.slice(0, linkStart)}
-      <a href={phraseLink.url} target="_blank" rel="noopener noreferrer">{phraseLink.label}</a>
-      {text.slice(linkStart + phraseLink.label.length)}
-    </>
-  );
-};
 
 // One page per job, with everything the journey on the home page leaves out.
 const Job: FC = () => {
@@ -55,16 +43,16 @@ const Job: FC = () => {
         {job.media && (
           <div className="media">
             {job.media.map(({ label, image, url }) => (
-              <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+              <SiteLink key={url} href={url}>
                 <img src={image} alt="" loading="lazy" />
                 <span>{label}<Arrow /></span>
-              </a>
+              </SiteLink>
             ))}
           </div>
         )}
         {job.links && (
           <div className="project-links">
-            {job.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Arrow /></a>)}
+            {job.links.map((link) => <SiteLink key={link.url} href={link.url}>{link.name}<Arrow /></SiteLink>)}
           </div>
         )}
         {job.tags && (

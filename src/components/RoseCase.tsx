@@ -1,5 +1,7 @@
 import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Gallery from './Gallery';
+import { rsnaPhotos } from '../content';
 
 const VIDEO_ID = 'b-PXUVOqjZY';
 
@@ -82,6 +84,7 @@ const RoseCase: FC = () => {
           <p>
             We finished a working MVP and exhibited it in Chicago at RSNA 2019, the world’s largest radiology congress.
           </p>
+          <Gallery id="rsna" className="photos" label="RSNA 2019">{rsnaPhotos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>
           <p className="project-links">
             <a href="https://rose.las.ipn.pt/" target="_blank" rel="noopener noreferrer">Official project site (in Portuguese)</a>
           </p>

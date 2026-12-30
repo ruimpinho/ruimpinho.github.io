@@ -1,21 +1,34 @@
-import React, { FC, useRef } from 'react';
+import React, { FC, useRef, useState } from 'react';
 import { Slides } from '../styles/components';
 import { Arrow } from './Icon';
 
 // Pictures and videos that scroll sideways, one at a time.
-const Gallery: FC<{ label: string }> = ({ label, children }) => {
+const Gallery: FC<{ label: string; id?: string; className?: string }> = ({ label, id, className = '', children }) => {
   const strip = useRef<HTMLDivElement>(null);
-  const next = () => {
+  const [current, setCurrent] = useState(0);
+  const total = React.Children.toArray(children).length;
+  const go = (step: number) => {
     const el = strip.current;
-    if (!el) return;
-    const last = el.scrollLeft + el.clientWidth * 1.5 > el.scrollWidth;
-    el.scrollTo({ left: last ? 0 : el.scrollLeft + el.clientWidth });
+    if (el) el.scrollTo({ left: ((current + step + total) % total) * el.clientWidth });
   };
 
   return (
-    <Slides className="slides">
-      <div className="strip" ref={strip} tabIndex={0} role="group" aria-label={`${label}, scrollable`}>{children}</div>
-      <button type="button" onClick={next} aria-label="Next picture"><Arrow /></button>
+    <Slides className={`slides ${className}`} id={id}>
+      <div
+        className="strip"
+        ref={strip}
+        tabIndex={0}
+        role="group"
+        aria-label={`${label}, scrollable`}
+        onScroll={({ currentTarget: el }) => setCurrent(Math.round(el.scrollLeft / el.clientWidth))}
+      >
+        {children}
+      </div>
+      <div className="controls">
+        <button type="button" className="previous" onClick={() => go(-1)} aria-label="Previous picture"><Arrow /></button>
+        <span aria-live="polite">{current + 1} / {total}</span>
+        <button type="button" onClick={() => go(1)} aria-label="Next picture"><Arrow /></button>
+      </div>
     </Slides>
   );
 };
