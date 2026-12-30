@@ -352,7 +352,7 @@ export const projects: Project[] = [
     details: { facts: [], did: [] },
   },
   {
-    name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg',
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
