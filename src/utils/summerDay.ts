@@ -8,10 +8,10 @@ const PEAK = 2300;
 const clouds: Record<number, number> = {
   9.75: 0.5, 10.25: 0.6, 10.5: 0.45, 11: 0.5, 11.5: 0.45, 11.75: 0.6, 14.25: 0.45, 14.5: 0.7, 15.25: 0.5, 16: 0.45, 16.25: 0.6, 17.25: 0.45,
 };
-// Average power of each period. The automation pauses the 1,000 W heater under clouds, and the oven's thermostat cycles.
+// Average power of each period. The automation pauses the 1,000 W heater under clouds, and the oven takes about 2,000 W for an hour.
 // Both cases add up to 2 kWh of hot water.
 const heaterOn: Record<number, number> = { 10: 1000, 10.25: 550, 10.5: 500, 10.75: 1000, 11: 550, 11.25: 1000, 11.5: 700, 11.75: 700, 12: 1000, 12.25: 1000 };
-const ovenOn: Record<number, number> = { 13: 1400, 13.25: 1100, 13.5: 700 };
+const ovenOn: Record<number, number> = { 13: 1950, 13.25: 1950, 13.5: 2050, 13.75: 2050 };
 const standby = [110, 135, 120, 150, 125, 140, 115];
 
 export const summerDay: Period[] = Array.from({ length: 48 }, (_, i) => {

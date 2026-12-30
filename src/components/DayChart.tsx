@@ -3,7 +3,7 @@ import { smartHome } from '../content';
 import { summerDay } from '../utils/summerDay';
 
 const HEIGHT = 255;
-const pixels = (watts: number) => (watts / 2900) * 230;
+const pixels = (watts: number) => (watts / 3500) * 230;
 const layers = [
   { key: 'home', name: 'Fridge, lights and plugs' },
   { key: 'oven', name: 'Oven' },
@@ -48,7 +48,7 @@ const DayChart: FC = () => {
           ? 'Simulated summer day with the automation, in watts. The water heater runs between 10:00 and 13:00 when there is sun, and the EV charges with fewer amps during clouds, so almost all the solar production is used.'
           : 'The same day without the automation, in watts. The EV charges at a fixed 5 A and the water heater runs from 10:00 to 12:00 under clouds. Together they buy energy from the grid, while part of the later solar production is wasted.'}
       >
-        {[0, 500, 1000, 1500, 2000, 2500].map((tick) => (
+        {[0, 500, 1000, 1500, 2000, 2500, 3000].map((tick) => (
           <g key={tick}><line x1="46" x2="640" y1={HEIGHT - pixels(tick)} y2={HEIGHT - pixels(tick)} /><text x="40" y={HEIGHT + 4 - pixels(tick)} textAnchor="end">{tick}</text></g>
         ))}
         {summerDay.map(({ time, solar, home, oven, heater, ev, fixedHeater, fixedEv, unused, wasted }, i) => {
@@ -71,8 +71,9 @@ const DayChart: FC = () => {
         })}
         <polyline points={summerDay.map(({ solar }, i) => `${55.4 + i * 12.25},${HEIGHT - pixels(solar)}`).join(' ')} />
         <g className="on-fill">
-          <text x="197" textAnchor="middle"><tspan x="197" y="184">Water</tspan><tspan x="197" dy="17">heater</tspan></text>
-          <text x="313" y="204" textAnchor="middle">Oven</text>
+          <text x="197" textAnchor="middle"><tspan x="197" y="200">Water</tspan><tspan x="197" dy="17">heater</tspan></text>
+          <text x="319" y="188" textAnchor="middle">Oven</text>
+          <text x="399" textAnchor="middle"><tspan x="399" y="200">EV</tspan><tspan x="399" dy="17">charging</tspan></text>
         </g>
         <g className="callout"><text x="452" y="50" textAnchor="middle">Clouds</text></g>
       </svg>

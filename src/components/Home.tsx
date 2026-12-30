@@ -4,7 +4,7 @@ import Journey from './Journey';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Stats from './Stats';
-import { Arrow, Icon, icons } from './Icon';
+import { Arrow } from './Icon';
 import { PageContainer, TimelineSection } from '../styles/components';
 import nameGlow from '../utils/nameGlow';
 import { summary, projects } from '../content';
@@ -19,9 +19,8 @@ const Home: FC = () => (
         <h2>Senior IT Project Manager</h2>
         <p>{summary}</p>
         <div className="cover-links">
-          <a className="solid" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
-          <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
-          <Link to="/contact">Contact</Link>
+          <Link className="solid" to="/projects">Main projects</Link>
+          <a href="/Rui-Pinho-CV.pdf" download>Download CV</a>
         </div>
       </div>
     </section>
@@ -54,7 +53,6 @@ const Home: FC = () => (
           </Link>
         ))}
       </div>
-      <Link className="more" to="/projects">Find more about the projects I was involved in<Arrow /></Link>
     </section>
   </>
 );

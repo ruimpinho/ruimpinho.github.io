@@ -96,7 +96,7 @@ const RoseCase: FC = () => {
       </div>
 
       <section className="case-steps">
-        <h2>Steps I followed</h2>
+        <h2>Project phases</h2>
         <Phases phases={phases} />
       </section>
     </article>
