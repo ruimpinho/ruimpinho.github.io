@@ -1,10 +1,7 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  margin-top: auto;
   height: 80px;
   background: ${props => props.theme.colors.background};
   border-top: 1px solid ${props => props.theme.colors.border};

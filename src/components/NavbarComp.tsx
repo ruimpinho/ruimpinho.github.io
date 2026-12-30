@@ -4,7 +4,6 @@ import { Navbar, Nav, Container } from 'react-bootstrap';
 import Home from './Home';
 import About from './About';
 import Contact from './Contact';
-import codinglogo from '../codinglogo.png';
 
 interface NavbarCompProps {
   toggleTheme: () => void;
@@ -17,10 +16,10 @@ const NavbarComp: FC<NavbarCompProps> = () => {
         <Navbar bg="dark" variant="dark" expand="md" fixed="top">
           <Container>
             <Navbar.Brand as={Link} to="/home">
-              <img src={codinglogo} width="40px" alt="Rui Pinho Logo" />
+              <img src="/logo192b.png" width="36" alt="" className="me-2" />
               Rui Pinho
             </Navbar.Brand>
-            <Navbar.Toggle />
+            <Navbar.Toggle aria-label="Toggle navigation" />
             <Navbar.Collapse>
               <Nav className="ms-auto">
                 <Nav.Link as={Link} to="/home">
@@ -30,7 +29,7 @@ const NavbarComp: FC<NavbarCompProps> = () => {
                   About
                 </Nav.Link>
                 <Nav.Link as={Link} to="/contact">
-                  Contacts
+                  Contact
                 </Nav.Link>
               </Nav>
             </Navbar.Collapse>

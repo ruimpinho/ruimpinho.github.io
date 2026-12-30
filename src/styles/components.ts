@@ -12,8 +12,12 @@ export const PageContainer = styled.div`
 
 export const HeroSection = styled.section`
   text-align: center;
-  padding: 4rem 0 6rem;
-  margin-bottom: 4rem;
+  padding: 2rem 0;
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+  }
 
   h1 {
     font-size: clamp(2.5rem, 8vw, 4rem);
@@ -42,42 +46,6 @@ export const HeroSection = styled.section`
   }
 `;
 
-export const FeatureGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin: 4rem 0;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-`;
-
-export const FeatureCard = styled.div`
-  background: ${props => props.theme.colors.surface};
-  border: 1px solid ${props => props.theme.colors.border};
-  border-radius: 16px;
-  padding: 2rem;
-  transition: all 0.3s ease;
-
-  &:hover {
-    border-color: ${props => props.theme.colors.accent};
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-    transform: translateY(-4px);
-  }
-
-  h3 {
-    margin-top: 0;
-    color: ${props => props.theme.colors.text};
-  }
-
-  p {
-    font-size: 0.95rem;
-    margin-bottom: 1rem;
-  }
-`;
-
 export const TimelineSection = styled.section`
   margin: 4rem 0;
 
@@ -103,7 +71,8 @@ export const TimelineItem = styled.div`
   }
 
   @media (max-width: 768px) {
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
     padding: 1.5rem;
   }
 
@@ -116,6 +85,16 @@ export const TimelineItem = styled.div`
 
   .content {
     flex: 1;
+    min-width: 0;
+
+    h3 {
+      font-size: 1.25rem;
+      margin: 0 0 0.25rem;
+    }
+
+    ul {
+      margin: 0.75rem 0 0 1.1rem;
+    }
 
     h4 {
       margin-top: 0;
@@ -136,7 +115,7 @@ export const TimelineItem = styled.div`
 
 export const ProjectsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 2.5rem;
   margin: 4rem 0;
 
@@ -234,5 +213,63 @@ export const ListItem = styled.li`
     &:hover {
       opacity: 0.7;
     }
+  }
+`;
+
+export const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
+  a {
+    padding: 0.7rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid ${props => props.theme.colors.accent};
+    font-weight: 600;
+  }
+
+  a.primary {
+    background: ${props => props.theme.colors.accent};
+    color: white;
+  }
+`;
+
+export const Columns = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 3rem;
+
+  h2 {
+    font-size: 1.75rem;
+  }
+`;
+
+export const Bar = styled.div<{ level: number }>`
+  margin-bottom: 1.1rem;
+
+  > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  small {
+    color: ${props => props.theme.colors.textSecondary};
+    white-space: nowrap;
+  }
+
+  .track {
+    height: 8px;
+    border-radius: 4px;
+    background: ${props => props.theme.colors.border};
+    overflow: hidden;
+  }
+
+  .track > div {
+    height: 100%;
+    width: ${props => props.level * 20}%;
+    background: ${props => props.theme.colors.accent};
   }
 `;

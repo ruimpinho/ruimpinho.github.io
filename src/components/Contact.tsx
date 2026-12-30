@@ -8,10 +8,15 @@ const Contact: FC = () => {
       <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
         <h1>Let's Connect</h1>
         <p style={{ fontSize: '1.1rem', marginTop: '1rem' }}>
-          I'm always interested in hearing from people. Whether you have an opportunity, question, or just want to say hi, feel free to reach out!
+          Based in Aveiro, Portugal. For opportunities or questions, get in touch.
         </p>
 
         <ContactButtons>
+          <a href="mailto:rmapinho@gmail.com">
+            <Button variant="primary" style={{ width: '100%' }}>
+              ✉️ rmapinho@gmail.com
+            </Button>
+          </a>
           <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer">
             <Button variant="primary" style={{ width: '100%' }}>
               💼 LinkedIn Profile
