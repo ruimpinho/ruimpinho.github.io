@@ -4,7 +4,7 @@ export const summary =
 
 export const experience = [
   {
-    years: '2026 - Today', role: 'Senior IT Project Manager', company: 'SkillUp.tech', url: 'https://skillup.tech/', logo: '/company-skillup.png',
+    years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
       'Leading the development of EA (Ecossistema de Aprendizagem), an e-learning initiative designed to transform digital education in Portugal.',
     ],
@@ -32,6 +32,7 @@ export const experience = [
     years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
     bullets: [
       'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
+      'Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
       'Wrote funding proposals that raised over €200k for R&D activities (Horizon Europe, AAL, PT2020).',
       'Developed corporate and project websites and features for PhysioSensing (HTML, CSS, JavaScript, React, C#, WPF).',
       'Prepared medical certification documentation (ISO 13485 and ISO 9001).',
@@ -47,10 +48,10 @@ export const experience = [
   {
     years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',
     bullets: [
-      'Built and extensively tested an innovative medical device.',
+      'Developed and extensively tested an innovative medical device for my Master\'s thesis: soft contact lenses with improved oxygen capacity.',
       'Applied particle size analysis (DLS), electron microscopy (SEM/TEM), contact angle and transmittance analysis, bulk copolymerization and sol-gel methods.',
     ],
-    links: [{ name: 'Research record', url: 'https://estudogeral.sib.uc.pt/handle/10316/36257?locale=en' }],
+    links: [{ name: 'Read the thesis', url: 'https://estudogeral.uc.pt/handle/10316/36257' }],
   },
 ];
 
@@ -84,12 +85,17 @@ export const languages: [string, number, string][] = [
   ['Portuguese', 5, 'C2, Native'],
   ['English', 4, 'Fluent (C1)'],
   ['Spanish', 2, 'Basic'],
+  ['French', 2, 'Basic'],
 ];
 
 export const certifications = [
   {
     name: 'Scrum Master Accredited Certification™',
     url: 'https://www.scrum-institute.org/badges/11521747165825',
+  },
+  {
+    name: 'Learning GDPR (LinkedIn Learning)',
+    url: 'https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/',
   },
 ];
 
@@ -106,13 +112,13 @@ interface Project {
 }
 
 export const projects: Project[] = [
-  { name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png', text: 'Digital learning initiative by SkillUp.tech, bringing curriculum-aligned resources and interactive activities together for students, teachers and families in Portugal.', linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/' },
+  { name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png', text: 'Digital learning initiative by Skill-Up Technologies, bringing curriculum-aligned resources and interactive activities together for students, teachers and families in Portugal.', linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/' },
   {
     name: 'GoContact Twin', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid provisioning of services and orchestrated communications for stateful applications with latency and jitter requirements.',
     linkLabel: 'Official TWIN project details', url: 'https://www.it.pt/Projects/Index/4750',
     details: [
-      'Timeline: 31 Jan 2021 - 30 Jun 2023. Funding programme: Portugal 2020 / COMPETE 2020.',
+      'Funding programme: Portugal 2020 / COMPETE 2020.',
       'Eligible costs: €950,340.16 total; €195,024.89 for Instituto de Telecomunicações.',
       'FEDER / COMPETE 2020 funding: €565,397.97 total; €146,268.67 for Instituto de Telecomunicações.',
       'Reference: POCI-01-0247-FEDER-069557. Partners: GOTELECOM, LDA (lead) and Instituto de Telecomunicações.',
@@ -123,7 +129,7 @@ export const projects: Project[] = [
     text: 'Robotic tele-ecography enabling remote ultrasound exams through robotic tele-manipulation, with lightweight patient-side robotics and haptic feedback.',
     linkLabel: 'Official ROSE project site', url: 'https://rose.las.ipn.pt/',
     details: [
-      'Timeline: 1 Jan 2017 - 30 Jun 2020 (approved 16 Nov 2016).',
+      'Final MVP exhibited at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
       'Eligible cost: €1,045,439.94. EU FEDER funding: €746,979.55.',
       'Reference: CENTRO-01-0247-FEDER-017958. Beneficiary: Sensing Future Technologies.',
       'Consortium: Sensing Future Technologies, University of Coimbra, Luz Saúde and Instituto Pedro Nunes.',
