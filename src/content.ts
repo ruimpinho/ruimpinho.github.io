@@ -32,7 +32,7 @@ export const experience = [
     years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
       'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
-      'Working directly with the technical team and implementing changes on the website myself, so that it meets the public specification.',
+      'Following the needs of the platform continuously with all the project\'s stakeholders, and making sure that every request gets a timely response, from analysis to implementation with the technical team.',
       'Combining project management with IT and artificial intelligence to help build the future of education in Portugal.',
       'Reporting to the sales team, the software architecture team and the company\'s management.',
     ],
@@ -303,7 +303,7 @@ export const projects: Project[] = [
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
-    text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
+    text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project, follow the needs of the platform with its stakeholders and respond to their requests on time.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
     moreLinks: [{ label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/244023-2025' }],
@@ -311,7 +311,8 @@ export const projects: Project[] = [
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside REDs, its sister project with the interactive resources.',
-        'Turn the public specification into delivered features with the technical team, and implement changes on the platform myself.',
+        'Follow the needs of the platform continuously with the project\'s stakeholders, with a timely response to every request.',
+        'Turn the public specification into delivered features, working hands-on with the technical team.',
         'Implement the taxonomies behind search and discovery, by subject, school year and curriculum.',
         'Manage the content lifecycle, from planning and publication to data quality and consistency.',
         'Coordinate the stakeholders who supply the resources, from delivery to publication.',
