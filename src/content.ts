@@ -106,6 +106,7 @@ export const experience = [
       { name: 'AAL Europe', url: 'http://www.aal-europe.eu/' },
       { name: 'Videos I made', url: 'https://www.youtube.com/@sensingfuture/playlists' },
     ],
+    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'C#', 'WPF', 'Final Cut Pro X'],
   },
   {
     years: '2014 - 2015', role: 'Research Fellow', company: 'Dept. of Chemical Engineering, University of Coimbra', short: 'University of Coimbra', url: 'https://www.uc.pt/en/fctuc/deq', logo: '/company-university-coimbra.png',

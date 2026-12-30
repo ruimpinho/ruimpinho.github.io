@@ -63,11 +63,6 @@ const Home: FC = () => (
                 </ul>
               </div>
             )}
-            {job.tags && (
-              <ul className="tags" aria-label="Tools and technologies">
-                {job.tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-            )}
             {job.media && (
               <div className="media">
                 {job.media.map(({ label, image, url }) => (
@@ -82,6 +77,11 @@ const Home: FC = () => (
               <div className="project-links">
                 {job.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Arrow /></a>)}
               </div>
+            )}
+            {job.tags && (
+              <ul className="tags" aria-label="Tools and technologies">
+                {job.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
             )}
           </div>
         </TimelineItem>
