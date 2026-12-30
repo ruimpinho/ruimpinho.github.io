@@ -33,18 +33,6 @@ const About: FC = () => (
       </ul>
     </TimelineSection>
 
-    <TimelineSection>
-      <h2>Education</h2>
-      <TimelineItem>
-        <div className="year">2010 - 2015</div>
-        <div className="content">
-          <h3>MSc in Biomedical Engineering</h3>
-          <a href="https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/" target="_blank" rel="noopener noreferrer">University of Coimbra</a>
-          <p>Specialization in Biomedical Instrumentation and Biomaterials.</p>
-        </div>
-      </TimelineItem>
-    </TimelineSection>
-
     <h2 style={{ textAlign: 'center' }}>Projects</h2>
     <ProjectsGrid>
       {projects.map((p) => (
@@ -60,11 +48,29 @@ const About: FC = () => (
             <h4>{p.name}<small className="project-year">{p.year}</small></h4>
             <p>{p.text}</p>
             {p.note && <p className="project-note">{p.note}</p>}
-            <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
+            <div className="project-links">
+              <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
+              {p.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+            </div>
           </div>
         </ProjectCard>
       ))}
     </ProjectsGrid>
+
+    <TimelineSection className="compact">
+      <h2>Education</h2>
+      <TimelineItem>
+        <div className="job-meta">
+          <div className="year">2010 - 2015</div>
+          <img src="/company-university-coimbra.png" alt="" />
+        </div>
+        <div className="content">
+          <h3>MSc in Biomedical Engineering</h3>
+          <a href="https://www.uc.pt/en/fctuc/df/teaching/biomedical-engineering/" target="_blank" rel="noopener noreferrer">University of Coimbra</a>
+          <p>Specialization in Biomedical Instrumentation and Biomaterials.</p>
+        </div>
+      </TimelineItem>
+    </TimelineSection>
   </PageContainer>
 );
 

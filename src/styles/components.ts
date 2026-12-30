@@ -58,6 +58,11 @@ export const TimelineSection = styled.section`
     margin-bottom: 3rem;
     text-align: center;
   }
+
+  &.compact h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+  }
 `;
 
 export const TimelineItem = styled.div`
@@ -131,18 +136,55 @@ export const TimelineItem = styled.div`
       display: inline-block;
       margin-top: 0.5rem;
     }
+
+    .media {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .media a {
+      font-size: 0.85rem;
+      line-height: 1.35;
+    }
+
+    .media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 0.4rem;
+      border: 1px solid ${props => props.theme.colors.border};
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* Portrait cover: show the title rather than the top edge. */
+    .media img[src='/masters-thesis.jpg'] {
+      object-position: center 78%;
+    }
   }
 `;
 
 export const ProjectsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2.5rem;
-  margin: 4rem 0;
+  margin: 3rem 0 4rem;
+
+  > * {
+    flex: 0 1 calc((100% - 5rem) / 3);
+    min-width: min(320px, 100%);
+  }
 
   @media (max-width: 768px) {
-    grid-template-columns: 1fr;
     gap: 2rem;
+
+    > * {
+      flex-basis: 100%;
+    }
   }
 `;
 
@@ -216,10 +258,70 @@ export const ProjectCard = styled.div`
       font-size: 0.85rem;
     }
 
-    > a {
-      display: inline-block;
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
       margin-top: 0.9rem;
     }
+  }
+`;
+
+export const ContactIntro = styled.div`
+  text-align: center;
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    font-weight: 600;
+  }
+
+  button {
+    padding: 0.3rem 0.9rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 8px;
+    background: ${props => props.theme.colors.surface};
+    color: ${props => props.theme.colors.text};
+    font-size: 0.9rem;
+  }
+`;
+
+export const ContactDetails = styled.dl`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 3rem auto 0;
+
+  > div {
+    padding: 1.5rem;
+    border: 1px solid ${props => props.theme.colors.border};
+    border-radius: 12px;
+    background: ${props => props.theme.colors.surface};
+  }
+
+  dt {
+    margin-bottom: 0.35rem;
+    color: ${props => props.theme.colors.text};
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: ${props => props.theme.colors.textSecondary};
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
   }
 `;
 
@@ -228,7 +330,8 @@ export const ContactButtons = styled.div`
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 2rem;
+  max-width: 800px;
+  margin: 2rem auto 0;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -239,9 +342,10 @@ export const ContactButtons = styled.div`
     flex: 1 1 0;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.6rem;
     min-width: 0;
-    padding: 0.875rem 2rem;
+    padding: 0.875rem 1.25rem;
+    white-space: nowrap;
     background: ${props => props.theme.colors.accent};
     color: white;
     border: none;
@@ -260,6 +364,16 @@ export const ContactButtons = styled.div`
 
     &:active {
       transform: translateY(0);
+    }
+
+    &.outline {
+      background: transparent;
+      color: ${props => props.theme.colors.accent};
+      box-shadow: inset 0 0 0 1px ${props => props.theme.colors.accent};
+
+      &:hover {
+        color: ${props => props.theme.colors.accent};
+      }
     }
 
     &.dark {

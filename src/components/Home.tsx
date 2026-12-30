@@ -44,6 +44,16 @@ const Home: FC = () => (
             <h3>{job.role}</h3>
             <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
+            {job.media && (
+              <div className="media">
+                {job.media.map(({ label, image, url }) => (
+                  <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                    <img src={image} alt="" loading="lazy" />
+                    {label}
+                  </a>
+                ))}
+              </div>
+            )}
             {job.links && (
               <p>
                 {job.links.map((link, index) => (
