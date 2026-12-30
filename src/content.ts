@@ -101,40 +101,50 @@ export const certifications = [
 
 interface Project {
   name: string;
-  year?: string;
+  year: string;
   text: string;
+  note?: string;
   linkLabel: string;
   url: string;
   video?: string;
   image?: string;
   imageMode?: 'cover' | 'contain';
-  details?: string[];
 }
 
+// Most recent first.
 export const projects: Project[] = [
-  { name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png', text: 'Digital learning initiative by Skill-Up Technologies, bringing curriculum-aligned resources and interactive activities together for students, teachers and families in Portugal.', linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/' },
   {
-    name: 'GoContact Twin', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
-    text: 'Hybrid provisioning of services and orchestrated communications for stateful applications with latency and jitter requirements.',
-    linkLabel: 'Official TWIN project details', url: 'https://www.it.pt/Projects/Index/4750',
-    details: [
-      'Funding programme: Portugal 2020 / COMPETE 2020.',
-      'Eligible costs: €950,340.16 total; €195,024.89 for Instituto de Telecomunicações.',
-      'FEDER / COMPETE 2020 funding: €565,397.97 total; €146,268.67 for Instituto de Telecomunicações.',
-      'Reference: POCI-01-0247-FEDER-069557. Partners: GOTELECOM, LDA (lead) and Instituto de Telecomunicações.',
-    ],
+    name: 'EA | Ecossistema de Aprendizagem', year: '2026', image: '/ea-project-preview.png',
+    text: 'Digital learning platform with curriculum-aligned resources and interactive activities for students, teachers and families in Portugal.',
+    linkLabel: 'Open EA', url: 'https://ea.eduqa.pt/',
   },
   {
-    name: 'ROSE | Robot Sensing for Tele-Ecography', year: '2017 - 2020', video: 'b-PXUVOqjZY',
-    text: 'Robotic tele-ecography enabling remote ultrasound exams through robotic tele-manipulation, with lightweight patient-side robotics and haptic feedback.',
-    linkLabel: 'Official ROSE project site', url: 'https://rose.las.ipn.pt/',
-    details: [
-      'Final MVP exhibited at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
-      'Eligible cost: €1,045,439.94. EU FEDER funding: €746,979.55.',
-      'Reference: CENTRO-01-0247-FEDER-017958. Beneficiary: Sensing Future Technologies.',
-      'Consortium: Sensing Future Technologies, University of Coimbra, Luz Saúde and Instituto Pedro Nunes.',
-    ],
+    name: 'TWIN', year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
+    note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
+    linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
   },
-  { name: 'PhysioSensing', video: 'mAHisGCOYgw', text: 'New features for medical device software used to assess balance and gait (WPF, SQL).', linkLabel: 'PhysioSensing website', url: 'http://www.physiosensing.net/' },
-  { name: 'ABB Ball Dealer', video: 'tyQr7PQp8zw', text: 'University side project: user interface in C# to control an ABB robot.', linkLabel: 'Watch ABB Ball Dealer video', url: 'https://youtu.be/tyQr7PQp8zw' },
+  {
+    // leaves-project.eu has expired and now hosts a casino site: don't link to it.
+    name: 'LEAVES', year: '2020 - 2023', image: '/leaves-project.jpg',
+    text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I built the project website.',
+    note: 'European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
+    linkLabel: 'About LEAVES', url: 'https://www.era-learn.eu/network-information/networks/aal-2/sustainable-smart-solutions-for-ageing-well/optimizing-the-mental-health-and-resilience-of-older-adults-that-have-lost-their-spouse-via-blended-online-therapy',
+  },
+  {
+    name: 'PhysioSensing', year: '2017 - 2021', video: 'mAHisGCOYgw',
+    text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
+    linkLabel: 'About PhysioSensing', url: 'http://www.physiosensing.net/',
+  },
+  {
+    name: 'ROSE', year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    text: 'Robotic system for remote ultrasound exams over the internet. I managed the project and co-developed its software.',
+    note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
+    linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
+  },
+  {
+    name: 'ABB Ball Dealer', year: '2013 - 2014', video: 'tyQr7PQp8zw',
+    text: 'University project: user interface in C# to control an ABB robot.',
+    linkLabel: 'Watch the video', url: 'https://youtu.be/tyQr7PQp8zw',
+  },
 ];
