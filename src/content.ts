@@ -430,6 +430,7 @@ export const projects: Project[] = [
     name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     gallery: [
       { src: '/rose-cover.jpg', alt: 'ROSE, Robot Sensing for Tele-Ecography' },
+      { src: '/rose-video.jpg', alt: 'A doctor using the ROSE doctor station, with the ultrasound image on screen' },
       { src: '/rsna-2019.jpg', alt: 'The ROSE team at RSNA 2019 in Chicago' },
     ],
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
