@@ -104,6 +104,7 @@ const SmartHome: FC = () => {
 
   return (
     <>
+      <figure className="flow"><Flow /></figure>
       {shot(rooms[0])}
       <ul className="numbers-row">{facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</ul>
 
@@ -122,10 +123,7 @@ const SmartHome: FC = () => {
       <section>
         <h2>Everything works together</h2>
         <p className="lead">Home Assistant brings all the devices into one system that decides, acts and keeps me informed.</p>
-        <div className="split">
-          <ul>{together.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
-          <Flow />
-        </div>
+        <ul className="split">{together.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
         <h3>Energy as an example</h3>
         <SummerChart />
         <SolarChart />

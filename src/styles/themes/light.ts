@@ -9,6 +9,7 @@ const light = {
     text: '#1D1D1F',
     textSecondary: '#5D6470',
     border: '#DDE2E9',
+    dots: '#C4CDD9',
     accent: '#0071E3',
   },
 };

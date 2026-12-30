@@ -1,5 +1,5 @@
 import React, { FC, useContext, useLayoutEffect, useState } from 'react';
-import { HashRouter as Router, Switch, Route, Link, NavLink, useLocation } from 'react-router-dom';
+import { Switch, Route, Redirect, Link, NavLink, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container } from 'react-bootstrap';
 import ReactSwitch from 'react-switch';
 import { ThemeContext } from 'styled-components';
@@ -9,6 +9,8 @@ import Contact from './Contact';
 import ProjectPage from './ProjectPage';
 import Search from './Search';
 import { Icon, icons } from './Icon';
+import { CaseStudy } from '../styles/components';
+import { pages } from '../pages';
 
 interface NavbarCompProps {
   toggleTheme: () => void;
@@ -35,21 +37,26 @@ const ThemeToggle: FC<{ toggleTheme: () => void }> = ({ toggleTheme }) => {
   );
 };
 
+const NotFound: FC = () => <CaseStudy><h1>Page not found</h1><Link to="/">Back to the start</Link></CaseStudy>;
+
 const Pages: FC = () => {
   const { pathname } = useLocation();
   // The braces matter: scrollTo returns a Promise in recent browsers, which React would treat as a cleanup.
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    const page = pages.find(({ path }) => path === pathname.replace(/(.)[-/]$/, '$1'));
+    document.title = page ? page.title : 'Page not found | Rui Pinho';
   }, [pathname]);
 
   return (
     <main key={pathname} className="page">
       <Switch>
         <Route path="/" exact component={Home} />
-        <Route path="/home" component={Home} />
+        <Redirect from="/home" to="/" />
         <Route path="/projects/:id" component={ProjectPage} />
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
+        <Route component={NotFound} />
       </Switch>
     </main>
   );
@@ -61,11 +68,11 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
   const close = () => setExpanded(false);
 
   return (
-    <Router>
+    <>
       <div>
         <Navbar variant={title === 'dark' ? 'dark' : 'light'} expand="md" fixed="top" expanded={expanded} onToggle={() => setExpanded(!expanded)}>
           <Container>
-            <Navbar.Brand as={Link} to="/home" onClick={close}>
+            <Navbar.Brand as={Link} to="/" onClick={close}>
               <img src="/favicon.ico" width="36" alt="" className="me-2" />
               Rui Pinho
             </Navbar.Brand>
@@ -78,7 +85,7 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
             </div>
             <Navbar.Collapse>
               <Nav className="ms-auto">
-                <Nav.Link as={NavLink} onClick={close} to="/home" isActive={(_: unknown, { pathname }: { pathname: string }) => pathname === '/' || pathname === '/home'}>
+                <Nav.Link as={NavLink} onClick={close} to="/" isActive={(_: unknown, { pathname }: { pathname: string }) => pathname === '/'}>
                   Home
                 </Nav.Link>
                 <Nav.Link as={NavLink} onClick={close} to="/about">
@@ -96,7 +103,7 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
         </Navbar>
       </div>
       <Pages />
-    </Router>
+    </>
   );
 };
 

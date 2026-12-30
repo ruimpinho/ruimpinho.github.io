@@ -3,9 +3,9 @@
 export const yearsOfExperience = new Date().getFullYear() - 2017;
 
 export const summary =
-  `Senior IT Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology.`;
+  `Senior IT Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology. Based in Portugal and working remotely with international teams since 2019.`;
 
-export const slug = (name: string) => name.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+export const slug = (name: string) => name.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/-$/, '').toLowerCase();
 
 export const stats = [
   { prefix: '', value: yearsOfExperience, suffix: '', label: 'years of experience' },
@@ -59,10 +59,10 @@ export const experience = [
       { name: 'Sonae', logo: 'sonae.png', width: 72, height: 20 },
       { name: 'Galp', logo: 'galp.png', width: 52, height: 24 },
       { name: 'PRIO', logo: 'prio.png', width: 57, height: 20 },
-      { name: 'Amer Sports', logo: 'amersports.svg', width: 113, height: 13 },
+      { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
       { name: 'TMP - Transportes Metropolitanos do Porto', logo: 'tmp.svg', width: 63, height: 18 },
       { name: 'Lusomorango', logo: 'lusomorango.png', width: 98, height: 16 },
-      { name: 'Science4you', logo: 'science4you.png', width: 80, height: 28 },
+      { name: 'Amer Sports', logo: 'amersports.svg', width: 113, height: 13 },
       { name: 'eSPap', logo: 'espap.png', width: 69, height: 20 },
     ],
     tags: ['Salesforce', 'E-invoicing', 'Tax compliance', 'ERP integrations'],
@@ -236,7 +236,7 @@ interface Project {
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', topics: ['IT', 'Education'], year: '2026', image: '/ea-resources.jpg',
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
@@ -268,7 +268,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education', 'AI'], year: '2026', image: '/red-resources.jpg',
+    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education'], year: '2026', image: '/red-resources.jpg',
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
@@ -296,13 +296,13 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home', 'AI'], year: '2022 - 2026', diagram: true, title: 'A smart home platform, built from A to Z',
+    name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home'], year: '2022 - 2026', diagram: true, title: 'A smart home platform, built from A to Z',
     text: 'A custom smart home platform that I planned, built and run on my own, in two homes. I designed the interface, with an illustrated background for each room and energy dashboards. Surplus solar power is shared between the water heater and the car, with adaptive load balancing.',
     note: 'Personal project.',
     details: { facts: [], did: [] },
   },
   {
-    name: 'TWIN', topics: ['IT', 'Cloud', 'R&D'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
+    name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/company-broadvoice.avif', imageMode: 'contain',
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',

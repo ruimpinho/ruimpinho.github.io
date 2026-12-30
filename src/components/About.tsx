@@ -71,6 +71,12 @@ const About: FC = () => {
 
   return (
     <PageContainer>
+      <h1 className="visually-hidden">Skills, Agile, Scrum and projects</h1>
+      <TimelineSection id="tools">
+        <h2>Tools and technologies</h2>
+        <Tools />
+      </TimelineSection>
+
       <Panel as={Columns}>
         <section id="skills">
           <h2>Skills</h2>
@@ -83,11 +89,6 @@ const About: FC = () => {
           <ul>{certifications.map(({ name, url }) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
         </section>
       </Panel>
-
-      <TimelineSection id="tools">
-        <h2>Tools and technologies</h2>
-        <Tools />
-      </TimelineSection>
 
       <TimelineSection id="leadership">
         <h2>Leadership &amp; Business</h2>

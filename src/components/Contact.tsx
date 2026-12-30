@@ -32,6 +32,7 @@ const LocalTime: FC = () => {
     const timer = setInterval(() => setNow(new Date()), 10000);
     return () => clearInterval(timer);
   }, []);
+  if (typeof document === 'undefined') return null; // the built pages carry no clock
   return <>{now.toLocaleTimeString('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit' })}, {difference(now)}.</>;
 };
 
@@ -62,11 +63,11 @@ const Contact: FC = () => {
           <dt>Local time</dt>
           <dd><LocalTime /></dd>
           <dt>Time zone</dt>
-          <dd>Western European Time (Lisbon, London), with flexible hours to overlap with the US East Coast. <Globe /></dd>
+          <dd>Western European Time (Lisbon, London), with flexible hours to overlap with the US East Coast, Eastern Europe and other time zones. <Globe /></dd>
         </div>
         <div>
           <dt>Remote work</dt>
-          <dd>Leading international, distributed teams remotely since 2019.</dd>
+          <dd>Leading international, distributed teams remotely since 2019. Open to full-time roles and B2B contracts with companies worldwide.</dd>
         </div>
         <div>
           <dt>Languages</dt>

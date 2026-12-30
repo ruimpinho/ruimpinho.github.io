@@ -1,0 +1,34 @@
+import { projects, slug } from './content';
+
+export interface Page { path: string; title: string; description: string; hidden?: boolean }
+
+const name = 'Rui Pinho, Senior IT Project Manager';
+
+// Search results show about 155 characters, so longer texts stop at the last full word.
+const short = (text: string) => (text.length <= 155 ? text : `${text.slice(0, 152).replace(/[\s,.;:]+\S*$/, '')}...`);
+
+// The title and description of every page, for search engines, link previews and the browser tab.
+// Hidden pages stay on the site, but are kept out of search engines.
+export const pages: Page[] = [
+  {
+    path: '/',
+    title: 'Rui Pinho | Remote Senior IT Project Manager, Portugal',
+    description: 'Senior IT Project Manager and Scrum Master in Portugal, leading remote international teams in SaaS, cloud, e-invoicing and public sector projects.',
+  },
+  {
+    path: '/about',
+    title: `Skills, Agile, Scrum and projects | ${name}`,
+    description: 'Agile, Scrum, SAFe and Waterfall delivery, stakeholder and budget management, AI tools and technical background of Rui Pinho, Senior IT Project Manager.',
+  },
+  {
+    path: '/contact',
+    title: `Contact | ${name}, remote from Portugal`,
+    description: 'Contact Rui Pinho, Senior IT Project Manager in Portugal, for remote full-time roles or B2B contracts with companies worldwide.',
+  },
+  ...projects.map((project) => ({
+    path: `/projects/${slug(project.name)}`,
+    title: `${project.title || project.name} | ${name}`,
+    description: short(project.text),
+    hidden: project.diagram,
+  })),
+];

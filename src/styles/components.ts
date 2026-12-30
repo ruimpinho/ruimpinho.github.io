@@ -56,10 +56,15 @@ export const HeroSection = styled.section`
   h1 {
     font-size: clamp(2.5rem, 8vw, 4rem);
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, ${props => props.theme.colors.text}, ${props => props.theme.colors.accent});
+    width: fit-content;
+    margin-inline: auto;
+    background: linear-gradient(100deg, ${props => props.theme.colors.text}, ${props => props.theme.colors.accent} 34%, #0F9D8A 67%, #F59E0B) 0 0 / 300% 100%;
+    transition: background-position 0.8s cubic-bezier(0.2, 0, 0, 1);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+
+    &:hover { background-position: 100% 0; }
   }
 
   p {
@@ -77,6 +82,13 @@ export const HeroSection = styled.section`
     object-fit: cover;
     margin: 2rem auto;
     border: 2px solid ${props => props.theme.colors.border};
+    transition: transform 0.5s cubic-bezier(0.2, 0, 0, 1), border-color 0.5s, box-shadow 0.5s;
+
+    &:hover {
+      transform: scale(1.06);
+      border-color: ${props => props.theme.colors.accent};
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+    }
 
     @media (max-width: 480px) {
       width: 180px;
@@ -486,28 +498,20 @@ export const ContactDetails = styled.dl`
     right: -34px;
     width: 500px;
     height: 500px;
-    overflow: visible;
+    border-radius: 50%;
     transform: translateY(-50%);
+    cursor: grab;
+    touch-action: pan-y;
 
-    .sea { fill: ${props => props.theme.colors.background}; stroke: ${props => props.theme.colors.border}; }
-    .land { fill: ${props => props.theme.colors.textSecondary}; opacity: 0.28; }
-    .home { fill: ${props => props.theme.colors.accent}; }
-    .stop, .packet { fill: ${props => props.theme.colors.accent}; }
-    .route { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 1.8; stroke-dasharray: 5 5; opacity: 0.65; }
-    .pulse { fill: none; stroke: ${props => props.theme.colors.accent}; stroke-width: 2; transform-box: fill-box; transform-origin: center; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .pulse { animation: pulse 2.6s ease-out infinite; }
-      @keyframes pulse { from { transform: scale(0.8); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
-    }
-    @media (prefers-reduced-motion: reduce) { .packet { display: none; } }
+    &:active { cursor: grabbing; }
+    &:focus-visible { outline: 3px solid ${props => props.theme.colors.accent}; outline-offset: -6px; }
   }
 
   @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);
 
     .place { min-height: 0; padding: 1.5rem; }
-    .globe { position: static; display: block; width: 118%; height: auto; margin: 1rem 0 -1rem -9%; transform: none; }
+    .globe { position: static; display: block; width: 100%; height: auto; aspect-ratio: 1; margin-top: 1.5rem; transform: none; }
   }
 `;
 
@@ -1137,7 +1141,12 @@ export const FlowChart = styled.svg`
   .tile { fill: #fff; stroke: ${props => props.theme.colors.border}; stroke-width: 1.5; }
   .icon { stroke: #1B2333; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .wire { stroke: ${props => props.theme.colors.accent}; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
-  .wire.out { stroke: #1C8A4B; }
+  .wire.out { stroke: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; }
+
+  @media (max-width: 600px) {
+    text { font-size: 21px; }
+    .detail { display: none; }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .wire { animation: flow 1.2s linear infinite; }
@@ -1252,16 +1261,17 @@ export const CaseStudy = styled.article`
     .shot:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 
+  .flow { margin: 2.5rem 0 1.25rem; }
+  .flow svg { max-height: 620px; border: 1px solid ${props => props.theme.colors.border}; border-radius: 24px; }
+
   .split {
     display: grid;
     margin-top: 1.5rem;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 2rem 3rem;
+    gap: 0 3rem;
 
     li { padding: 0.9rem 0; border-top: 1px solid ${props => props.theme.colors.border}; }
     li strong { display: block; }
-    svg { border-radius: 20px; }
   }
   .split + h3 { margin: 3rem 0 0; font-size: 1.5rem; }
   .split + h3 + .chart { margin-top: 1.25rem; }

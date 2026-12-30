@@ -18,7 +18,7 @@ const span = (years: string) => {
 };
 
 const groups = [
-  { label: 'Roles', path: '/home', items: experience.map((job) => ({ name: job.short || job.company, years: job.years, id: slug(job.company) })) },
+  { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.short || job.company, years: job.years, id: slug(job.company) })) },
   { label: 'Delivery', path: '/about', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
   { label: 'Projects', path: '/about', items: projects.map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
 ];
