@@ -41,13 +41,14 @@ const RoseCase: FC = () => {
 
       <div className="case-body">
         <dl className="case-facts">
-          <div><dt className="visually-hidden">Logo</dt><dd><img src="/rose-logo.png" alt="ROSE logo" width="230" height="103" /></dd></div>
+          <div><dt className="visually-hidden">Logo</dt><dd><img className="picture" src="/rose-cover.jpg" alt="ROSE, Robot Sensing for Tele-Ecography" width="850" height="560" /></dd></div>
           <div><dt>My role</dt><dd>Project manager and developer</dd></div>
           <div><dt>Company</dt><dd>Sensing Future Technologies</dd></div>
           <div><dt>Period</dt><dd>2017 - 2020</dd></div>
           <div><dt>Budget</dt><dd>€1,045,440, of which €746,980 from the EU (FEDER)</dd></div>
           <div><dt>Partners</dt><dd>University of Coimbra, Luz Saúde, Instituto Pedro Nunes</dd></div>
           <div><dt>Approach</dt><dd>Waterfall</dd></div>
+          <div><dt>Funding</dt><dd>Centro 2020, through Portugal 2020 and the EU (ERDF)<img className="seal" src="/funding/centro2020.png" alt="Centro 2020, Portugal 2020 and the European Regional Development Fund" width="497" height="40" /></dd></div>
         </dl>
 
         <div className="case-text">

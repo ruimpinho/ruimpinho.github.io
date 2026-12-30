@@ -15,6 +15,8 @@ const back = '/projects';
 const ProjectPage: FC = () => {
   const { id } = useParams<{ id: string }>();
   const index = projects.findIndex(({ name }) => slug(name) === slug(id));
+  // The project was called RED before, so its old address still works.
+  if (id === 'recursos-educativos-digitais-red') return <Redirect to={`/projects/${id}s`} />;
   if (index < 0) return <Redirect to="/" />;
 
   const project = projects[index];
@@ -30,13 +32,17 @@ const ProjectPage: FC = () => {
 
       {project.diagram ? <SmartHome /> : (
         <>
-          <div className={`project-cover ${project.imageMode || ''}`}>
-            {project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
-          </div>
+          {/* A picture that is only the logo is shown small, next to the facts. */}
+          {project.image !== project.logo?.image && (
+            <div className={`project-cover ${project.imageMode || ''}`}>
+              {project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
+            </div>
+          )}
           <div className="columns">
             <div>
-              {project.logo && <img className="project-logo" src={project.logo} alt={`${project.name} logo`} width="409" height="183" />}
+              {project.logo && <img className={`project-logo ${project.logo.background ? 'mark' : ''}`} src={project.logo.image} alt={`${project.name} logo`} style={{ background: project.logo.background }} />}
               <dl>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+              {project.seals && <div className="seals">{project.seals.map(({ image, alt, width, height, background }) => <img key={image} src={image} alt={alt} width={width} height={height} style={{ background }} loading="lazy" />)}</div>}
             </div>
             <div>
               <h2>What I did</h2>

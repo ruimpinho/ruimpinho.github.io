@@ -157,7 +157,9 @@ main.page > div, main.page > article { padding-top: 7.5rem; }
 .case .video iframe { aspect-ratio: 16 / 9; }
 .case .video button { position: relative; aspect-ratio: 14 / 9; padding: 0; background: none; }
 .case .video img { height: 100%; object-fit: cover; object-position: 52% center; }
-.case-facts img { max-width: 100%; height: auto; padding: 1rem 1.25rem; border-radius: 16px; background: #fff; }
+.case-facts img { display: block; max-width: 100%; height: auto; border-radius: 16px; }
+.case-facts .picture { width: 230px; }
+.case-facts .seal { margin-top: 0.8rem; padding: 0.9rem 1rem; background: #fff; }
 .case-steps { margin-top: 4rem; }
 .case-steps ol, .case-steps ul { padding: 0; list-style: none; }
 .case .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; scroll-margin-top: 230px; }

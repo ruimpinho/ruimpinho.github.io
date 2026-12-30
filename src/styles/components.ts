@@ -1357,7 +1357,10 @@ export const CaseStudy = styled.article`
   .integrations .arrow { margin-left: 0.4rem; }
   .integrations img { flex: none; padding: 4px; border: 1px solid ${props => props.theme.colors.border}; border-radius: 10px; background: #fff; object-fit: contain; }
 
-  .project-logo { display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: 16px; background: #fff; }
+  .project-logo { display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 1.5rem; border-radius: 16px; }
+  .project-logo.mark { height: 116px; padding: 1.1rem 1.25rem; object-fit: scale-down; }
+  .seals { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .seals img { box-sizing: content-box; width: auto; max-width: calc(100% - 2rem); height: auto; max-height: 60px; padding: 0.9rem 1rem; border-radius: 14px; background: #fff; }
 
   .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; scroll-margin-top: 230px; }
 
