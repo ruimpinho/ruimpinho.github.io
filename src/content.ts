@@ -129,21 +129,20 @@ export const experience = [
 ];
 
 export const scrum = {
-  title: 'Scrum Master in a global, remote SaaS company',
-  where: 'Broadvoice, 2021 - 2024',
-  text: 'I was the Scrum Master of the DevOps team behind a cloud contact center platform, with people spread across several time zones.',
+  title: 'How I keep distributed teams moving',
+  text: 'As Scrum Master of a DevOps team spread across several time zones, I learned to keep the routine light and useful.',
   events: [
     { name: 'Daily stand-ups', text: 'kept a distributed team aligned and blockers visible.' },
     { name: 'Sprint reviews', text: 'showed finished work to stakeholders and gathered feedback.' },
     { name: 'Retrospectives', text: 'turned what we learned into the next improvement.' },
   ],
-  today: 'Today, both national education projects I work on follow a Scrum-based approach. I treat each iteration as a step up in value, with the return on investment (ROI) in view.',
+  today: 'I have carried that knowledge and experience with me to this day. I treat each iteration as a step up in value, and keep Return on Investment (ROI) among my priorities.',
 };
 
 // How the work was delivered over the years, for the roadmap.
 export const methods = [
-  { name: 'Waterfall', spans: ['2017 - 2020'] },
-  { name: 'Agile and Scrum', spans: ['2021 - 2024', '2026 - Today'] },
+  { name: 'Waterfall', spans: ['2017 - 2023'] },
+  { name: 'Agile and Scrum', spans: ['2019 - Today'] },
 ];
 
 export const strengths = [
@@ -161,7 +160,7 @@ export const strengths = [
   },
   {
     title: 'Return on investment',
-    text: 'I plan with the budget and the return on investment (ROI) in mind, and have managed projects with a combined budget above €6M.',
+    text: 'I plan with the budget and Return on Investment (ROI) in mind, and have managed projects with a combined budget above €6M.',
   },
   {
     title: 'Oversight of results',
@@ -174,9 +173,19 @@ export const strengths = [
 ];
 
 // Levels go from 1 to 5.
+export const phases = [
+  { name: 'Initiation', text: 'Goals, stakeholders and business case' },
+  { name: 'Planning', text: 'Requirements, specifications, budget and risks' },
+  { name: 'Execution', text: 'Teams, suppliers and deliverables' },
+  { name: 'Monitoring', text: 'Progress, quality, cost and changes' },
+  { name: 'Closure', text: 'Acceptance, handover and lessons learned' },
+];
+export const safeNote = 'I also have exposure to the SAFe (Scaled Agile Framework) mindset, which aligns several Agile teams around shared goals.';
 export const skills: [string, number][] = [
   ['Project & stakeholder management', 5],
-  ['Agile, Scrum, SAFe, Waterfall', 5],
+  ['Agile, Scrum, Waterfall', 5],
+  ['Risk and budget management', 4],
+  ['Functional analysis, requirements and specifications', 4],
   ['Atlassian Jira, Confluence, Miro, Trello', 5],
   ['AI for productivity and automation: Claude, ChatGPT', 4],
   ['Salesforce, Odoo and other CRMs', 4],
@@ -232,6 +241,7 @@ interface Project {
   text: string;
   note?: string;
   topics: string[];
+  featured?: boolean;
   linkLabel?: string;
   url?: string;
   moreLinks?: { label: string; url: string }[];
@@ -247,7 +257,7 @@ interface Project {
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', topics: ['IT', 'Education'], year: '2026', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education'], year: '2026', image: '/ea-resources.jpg',
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
@@ -308,7 +318,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Smart Home Automations', short: 'Smart home', topics: ['IT', 'Smart home'], year: '2022 - Today', diagram: true,
-    text: 'Home automation with a return for the people who live there. One simple interface runs the whole house, surplus solar power heats the water and charges the car, and local storage reduces monthly subscriptions. Planned, built and run on my own in two homes, with Home Assistant.',
+    text: 'Home automation with a return for the people who live there. One simple interface runs the whole house, surplus solar power heats the water and charges the electric vehicle (EV), and local storage reduces monthly subscriptions. Planned, built and run on my own in two homes, with Home Assistant.',
     note: 'Personal project.',
     details: { facts: [], did: [] },
   },
@@ -318,7 +328,7 @@ export const projects: Project[] = [
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
     linkLabel: 'About TWIN', url: 'https://www.it.pt/Projects/Index/4750',
     details: {
-      facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Period', '2021 - 2023'], ['Budget', '€950k'], ['Partner', 'Instituto de Telecomunicações'], ['Funding', 'COMPETE 2020']],
+      facts: [['Role', 'IT Project Manager'], ['Company', 'Broadvoice'], ['Period', '2021 - 2023'], ['Budget', '€950k'], ['Partner', 'Instituto de Telecomunicações'], ['Funding', 'COMPETE 2020'], ['Approach', 'Waterfall']],
       did: [
         'Managed the project between the company and the research institute.',
         'Coordinated distributed IT teams across several time zones.',
@@ -342,7 +352,7 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
+    name: 'LEAVES', featured: true, topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg',
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: '€2.5M European AAL project with nine partners from the Netherlands, Switzerland and Portugal.',
     linkLabel: 'About LEAVES', url: 'https://www.aal-europe.eu/projects/leaves/',
@@ -373,7 +383,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'ROSE', topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     text: 'Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.',
     note: '€1M project with the University of Coimbra, Luz Saúde and Instituto Pedro Nunes, co-funded by the EU. Exhibited at RSNA 2019 in Chicago.',
     linkLabel: 'About ROSE', url: 'https://rose.las.ipn.pt/',
@@ -407,9 +417,17 @@ export const projects: Project[] = [
 ];
 
 export const smartHome = {
+  // 2026: 2,882 kWh produced and 733 kWh exported, so 75% was used at home.
+  roi: 'I estimate that the automation raised the yearly Return on Investment (ROI) of the solar panels from about 5% to about 13%. They pay for themselves in about 8 years, instead of 20.',
+  roiNote: 'Estimate based on the energy produced and used at home in 2026 and the current price per kWh, assuming that 30% would be used at home without the automation.',
+  day: {
+    before: 'The water heater and the EV ran at other times, so most of the solar production was wasted.',
+    after: 'While the water is heating, the EV charges with fewer amps. It also slows down when the oven is on or a cloud passes, and speeds up again afterwards. How much depends on the day.',
+    note: 'Both charts simulate the same day with the rules of my automation, in watts. On a real December morning, seven 15-minute net metering periods in a row closed between 0 and 22 Wh.',
+  },
   facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   returns: [
-    { name: 'More from the solar investment', text: 'Surplus power heats the water and charges the car first, so the house buys less from the grid with the same panels.' },
+    { name: 'More from the solar investment', text: 'Surplus power heats the water and charges the EV first, so the house buys less from the grid with the same panels.' },
     { name: 'Fewer monthly subscriptions', text: 'Most of the information is stored and processed at home, in a small home lab, instead of in paid external services.' },
     { name: 'Easy and fun to use', text: 'One clear interface replaces a separate app for each brand, so everyone at home can use it.' },
     { name: 'Investment in stages', text: 'A test in a virtual machine came first, at no extra cost. Dedicated hardware came only once the idea had proved useful.' },
@@ -417,7 +435,7 @@ export const smartHome = {
   steps: [
     { name: 'Prove it works', text: 'I started with Home Assistant in a virtual machine, using UTM on macOS, to test the idea at no extra cost.' },
     { name: 'Give it a home', text: 'Once it proved useful, I moved everything to a dedicated home server that runs day and night.' },
-    { name: 'Connect everything', text: 'I integrated solar panels, energy meters, the car, lights, plugs, appliances, media and electricity market prices.' },
+    { name: 'Connect everything', text: 'I integrated solar panels, energy meters, the electric vehicle (EV), lights, plugs, appliances, media and electricity market prices.' },
     { name: 'Design the interface', text: 'I built the dashboards room by room, with custom backgrounds, live figures and charts.' },
     { name: 'Automate and measure', text: 'I wrote the automations, with AI assistants helping me refine them, and corrected them against real energy data.' },
     { name: 'Do it again', text: 'I have set up smart homes in two houses, so this is a repeatable process and not a one-off.' },
@@ -429,9 +447,9 @@ export const smartHome = {
     { name: 'Kitchen', image: '/smart-home/kitchen.jpg', text: 'Lights, heating and music.' },
   ],
   together: [
-    { name: 'Many brands, one system', text: 'Lights, plugs, appliances, speakers, TV, energy meters, solar panels and the car all work from the same interface.' },
+    { name: 'Many brands, one system', text: 'Lights, plugs, appliances, speakers, TV, energy meters, solar panels and the EV all work from the same interface.' },
     { name: 'Comfort in every room', text: 'Each room has its own lights, with brightness and colour temperature, from the dashboard or a remote.' },
-    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption. Hot water comes first, and the car takes the rest.' },
+    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption. The water heater comes first, and the EV takes the rest.' },
     { name: 'Messages that matter', text: 'My phone tells me when the water is hot, and warns me in the afternoon if it is not.' },
     { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time.' },
   ],
@@ -442,10 +460,12 @@ export const smartHome = {
   ],
 };
 
-// Small things built to learn or to try an idea. The code is private, so they only show a picture.
-export const petProjects = [
-  { name: 'Cartuga, a car marketplace', year: '2026', image: '/pets/cartuga.jpg', tags: ['Next.js', 'React', 'Supabase', 'Stripe'] },
-  { name: 'My previous portfolio', year: '2021', image: '/pets/portfolio.jpg', tags: ['React', 'SCSS', 'Material UI'] },
-  { name: 'Technical documentation page', year: '2021', image: '/pets/documentation.jpg', tags: ['HTML', 'CSS'] },
-  { name: 'Personal landing page', year: '2021', image: '/pets/landing.jpg', tags: ['HTML', 'CSS'] },
-];
+// Small things built to learn or to try an idea. The code is private, so they only show pictures.
+export const petProjects = {
+  name: 'Small pet projects', year: '2021 - 2026',
+  text: 'Small things I built to learn or to try an idea: a car marketplace prototyped with AI (Next.js, Supabase and Stripe) and earlier personal websites (React, SCSS, HTML and CSS).',
+  images: [
+    { src: '/pets/cartuga.jpg', alt: 'Home page of Cartuga, a car marketplace prototype' },
+    { src: '/pets/portfolio.jpg', alt: 'Home page of my previous portfolio' },
+  ],
+};

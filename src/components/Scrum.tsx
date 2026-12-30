@@ -29,7 +29,6 @@ const Scrum: FC = () => (
   <ScrumBoard>
     <div>
       <h3>{scrum.title}</h3>
-      <p className="where">{scrum.where}</p>
       <p>{scrum.text}</p>
       <ul>{scrum.events.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
       <p>{scrum.today}</p>

@@ -2,7 +2,9 @@ import React, { FC, KeyboardEvent, PointerEvent, useContext, useEffect, useRef }
 import { ThemeContext } from 'styled-components';
 import { reducedMotion } from '../utils/motion';
 
-type Point = [number, number, number];
+// A place on the sphere, with its longitude and Mercator height for the flat map.
+type Point = [number, number, number, number, number];
+type Spot = [number, number, number];
 
 const HOME: [number, number] = [-8.39, 40.85];
 const VIEW = { lon: -12, lat: 32 };
@@ -27,8 +29,11 @@ const PALETTES = {
 };
 
 const rad = Math.PI / 180;
+const between = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+const smooth = (value: number) => { const t = between(value, 0, 1); return t * t * (3 - 2 * t); };
+const mercator = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (between(lat, -84, 84) * rad) / 2));
 const onSphere = (lon: number, lat: number): Point => [
-  Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad),
+  Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad), lon * rad, mercator(lat),
 ];
 
 // The shortest way over the sphere, slightly raised so it reads as a connection.
@@ -41,7 +46,8 @@ const route = ([lon, lat]: [number, number]): Point[] => {
     const u = Math.sin((1 - t) * angle) / Math.sin(angle);
     const v = Math.sin(t * angle) / Math.sin(angle);
     const lift = 1 + 0.13 * angle * Math.sin(Math.PI * t);
-    return [0, 1, 2].map((k) => (u * a[k] + v * b[k]) * lift) as Point;
+    const [x, y, z] = [0, 1, 2].map((k) => u * a[k] + v * b[k]);
+    return [x * lift, y * lift, z * lift, Math.atan2(x, z), mercator(Math.asin(y) / rad)] as Point;
   });
 };
 const ROUTES = PLACES.map(([, lon, lat]) => ({ end: onSphere(lon, lat), path: route([lon, lat]) }));
@@ -67,13 +73,13 @@ const Globe: FC = () => {
   const { title } = useContext(ThemeContext);
   const palette = useRef(PALETTES.light);
   palette.current = PALETTES[title === 'dark' ? 'dark' : 'light'];
-  const view = useRef({ ...VIEW, zoom: 1, intro: -1, sway: 0, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false, pinch: 0 });
+  const view = useRef({ ...VIEW, zoom: 1, intro: -1, sway: 0, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false, pinch: 0, pinched: false });
   const fingers = useRef(new Map<number, { x: number; y: number }>());
   const redraw = useRef<() => void>(() => undefined);
 
   const zoomBy = (factor: number) => {
     const v = view.current;
-    v.zoom = Math.max(1, Math.min(MAX_ZOOM, v.zoom * factor));
+    v.zoom = between(v.zoom * factor, 1, MAX_ZOOM);
     v.intro = -1; // zooming by hand ends the opening
     v.speed = 0;
     v.touched = performance.now();
@@ -137,23 +143,43 @@ const Globe: FC = () => {
       const base = c * 0.832; // the margin leaves room for the raised routes
       const r = base * zoom;
       const [sinLon, cosLon, sinLat, cosLat] = [Math.sin(lon * rad), Math.cos(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad)];
-      const project = ([x, y, z]: Point): Point => {
-        const east = x * cosLon - z * sinLon;
-        const front = x * sinLon + z * cosLon;
-        return [east, y * cosLat - front * sinLat, y * sinLat + front * cosLat];
+      // Like online maps: a flat map up close, which curves into a globe while zooming out.
+      const flat = smooth((zoom - 1.15) / 0.75);
+      const middle = mercator(lat);
+      let near = 0; // the last longitude, so a shape never breaks where the map wraps around
+      const project = ([x, y, z, spotLon, spotLat]: Point, surface = false): Spot => {
+        let east = x * cosLon - z * sinLon;
+        const depth = x * sinLon + z * cosLon;
+        let up = y * cosLat - depth * sinLat;
+        const front = y * sinLat + depth * cosLat;
+        if (surface && front < 0) { // land behind the globe rests on its edge
+          const edge = Math.hypot(east, up) || 1;
+          east /= edge;
+          up /= edge;
+        }
+        if (!flat) return [east, up, front];
+        const gap = spotLon - lon * rad;
+        near = gap - 2 * Math.PI * Math.round((gap - near) / (2 * Math.PI));
+        return [east + (near * cosLat - east) * flat, up + ((spotLat - middle) * cosLat - up) * flat, front + (1 - front) * flat];
       };
-      const px = (p: Point) => c + p[0] * r;
-      const py = (p: Point) => c - p[1] * r;
+      const shape = (points: Point[], surface = false) => { near = 0; return points.map((p) => project(p, surface)); };
+      const px = (p: Spot) => c + p[0] * r;
+      const py = (p: Spot) => c - p[1] * r;
       // Routes rise above the surface, so they stay visible a little past the edge.
-      const shown = (p: Point) => p[2] > 0 || Math.hypot(p[0], p[1]) > 1;
-      const dot = (p: Point, radius: number) => { ctx.beginPath(); ctx.arc(px(p), py(p), radius, 0, 7); ctx.fill(); };
+      const shown = (p: Spot) => p[2] > 0 || Math.hypot(p[0], p[1]) > 1;
+      const dot = (p: Spot, radius: number) => { ctx.beginPath(); ctx.arc(px(p), py(p), radius, 0, 7); ctx.fill(); };
 
       ctx.setTransform(density, 0, 0, density, 0, 0);
       ctx.clearRect(0, 0, size, size);
-      // Up close the globe is seen through a circle, which opens for the routes at the end.
-      const open = Math.min(Math.max((1.04 - zoom) / 0.04, 0), 1);
+      // Up close the map fills a square. Its corners round into a circle, which opens for the routes at the end.
+      const open = between((1.04 - zoom) / 0.04, 0, 1);
+      const square = smooth((zoom - 1.45) / 0.45);
+      const half = base * (1.04 - 0.04 * square) + (c - base * 1.04) * open;
       ctx.save();
-      ctx.beginPath(); ctx.arc(c, c, base * 1.04 + (c - base * 1.04) * open, 0, 7); ctx.clip();
+      ctx.beginPath();
+      if (square && ctx.roundRect) ctx.roundRect(c - half, c - half, half * 2, half * 2, half + (16 - half) * square);
+      else ctx.arc(c, c, half, 0, 7);
+      ctx.clip();
       const ocean = ctx.createRadialGradient(c - r * 0.35, c - r * 0.4, r * 0.1, c, c, r);
       sea.forEach((color, i) => ocean.addColorStop(i / 2, color));
       ctx.fillStyle = ocean;
@@ -164,24 +190,21 @@ const Globe: FC = () => {
       land?.forEach(({ tone, rings }) => {
         ctx.fillStyle = tones[tone];
         rings.forEach((ring) => {
-          const points = ring.map(project);
+          const points = shape(ring, true);
           if (!points.some((p) => p[2] > 0)) return;
           ctx.beginPath();
-          points.forEach((p) => {
-            const edge = p[2] < 0 ? Math.hypot(p[0], p[1]) || 1 : 1; // points behind the globe rest on its edge
-            ctx.lineTo(c + (p[0] / edge) * r, c - (p[1] / edge) * r);
-          });
+          points.forEach((p) => ctx.lineTo(px(p), py(p)));
           ctx.closePath(); ctx.fill(); ctx.stroke();
         });
       });
 
       const shade = ctx.createRadialGradient(c - r * 0.3, c - r * 0.35, r * 0.5, c, c, r);
       shade.addColorStop(0, 'rgba(4, 20, 45, 0)');
-      shade.addColorStop(1, 'rgba(4, 20, 45, 0.34)');
+      shade.addColorStop(1, `rgba(4, 20, 45, ${0.34 * (1 - flat)})`);
       ctx.fillStyle = shade;
       ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.fill();
 
-      const routes = ROUTES.map(({ end, path }) => ({ end: project(end), path: path.map(project) }));
+      const routes = ROUTES.map(({ end, path }) => ({ end: shape([end])[0], path: shape(path) }));
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
       ctx.lineWidth = 1.3;
       ctx.setLineDash([4, 4]);
@@ -194,7 +217,7 @@ const Globe: FC = () => {
 
       ctx.fillStyle = '#fff';
       routes.forEach(({ end }) => { if (end[2] > 0) dot(end, 2.6); });
-      const home = project(onSphere(...HOME));
+      const home = shape([onSphere(...HOME)])[0];
       if (home[2] > 0) dot(home, 3.4);
 
       if (!still) {
@@ -205,7 +228,7 @@ const Globe: FC = () => {
             const at = t * (path.length - 1);
             const from = path[Math.floor(at)];
             const to = path[Math.ceil(at)];
-            const p = from.map((value, k) => value + (to[k] - value) * (at % 1)) as Point;
+            const p = from.map((value, k) => value + (to[k] - value) * (at % 1)) as Spot;
             if (shown(p)) dot(p, 1.7);
           });
         });
@@ -299,16 +322,21 @@ const Globe: FC = () => {
     if (fingers.current.size > 1) {
       const [a, b] = [...fingers.current.values()];
       const distance = Math.hypot(a.x - b.x, a.y - b.y);
-      if (v.pinch) zoomBy(distance / v.pinch);
-      v.pinch = distance;
-      v.pointer = null;
+      const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (v.pinch && v.pointer) {
+        const scale = 137 / event.currentTarget.clientWidth / v.zoom;
+        turn(((v.pointer.x - middle.x) * scale) / Math.max(Math.cos(v.lat * rad), 0.4), (middle.y - v.pointer.y) * scale);
+        zoomBy(distance / v.pinch);
+      }
+      Object.assign(v, { pinch: distance, pointer: middle, pinched: true });
       return;
     }
+    if (v.pinched) return; // the finger that stays after a pinch must not move the map
     if (v.pointer) {
       // A page scroll that starts on the globe must not end the opening.
       if (v.intro >= 0 && Math.abs(now.x - v.pointer.x) < 5) return;
-      const scale = 133 / event.currentTarget.clientWidth / v.zoom;
-      const lon = (v.pointer.x - now.x) * scale;
+      const scale = 137 / event.currentTarget.clientWidth / v.zoom;
+      const lon = ((v.pointer.x - now.x) * scale) / Math.max(Math.cos(v.lat * rad), 0.4);
       turn(lon, (now.y - v.pointer.y) * scale);
       v.speed = Math.max(-0.12, Math.min(0.12, lon / 16));
     }
@@ -316,8 +344,8 @@ const Globe: FC = () => {
   };
   const up = (event: PointerEvent<HTMLCanvasElement>) => {
     fingers.current.delete(event.pointerId);
-    // The finger that stays goes on turning the globe from where it is.
-    Object.assign(view.current, { drag: fingers.current.size > 0, pointer: null, pinch: 0 });
+    const held = fingers.current.size > 0;
+    Object.assign(view.current, { drag: held, pointer: null, pinch: 0, pinched: held && view.current.pinched });
   };
   const key = (event: KeyboardEvent) => {
     const zoom = !event.ctrlKey && !event.metaKey && { '+': 1.25, '=': 1.25, '-': 0.8 }[event.key];

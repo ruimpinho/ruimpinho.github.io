@@ -1,22 +1,34 @@
-import React, { FC } from 'react';
+import React, { FC, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { PetGrid } from '../styles/components';
+import { ProjectCard } from '../styles/components';
+import { Arrow } from './Icon';
 import { petProjects } from '../content';
 
-const PetProjects: FC = () => (
-  <PetGrid>
-    <p>Small things I built to learn or to try an idea, with Next.js, React, Supabase, Stripe, SCSS, HTML and CSS.</p>
-    <ul className="pets">
-      {petProjects.map(({ name, year, image, tags }) => (
-        <li key={name}>
-          <div className="picture"><img src={image} alt={`${name} screenshot`} loading="lazy" width="800" height="450" /></div>
-          <h3>{name}<small>{year}</small></h3>
-          <ul className="tags" aria-label="Technologies">{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-        </li>
-      ))}
-    </ul>
-    <p>Would you like to know more about any of them? <Link to="/contact">Get in touch</Link>.</p>
-  </PetGrid>
-);
+// One card for all the small things, the same size as the others. The pictures scroll sideways.
+const PetProjects: FC = () => {
+  const gallery = useRef<HTMLDivElement>(null);
+  const next = () => {
+    const el = gallery.current;
+    if (!el) return;
+    const last = el.scrollLeft + el.clientWidth * 1.5 > el.scrollWidth;
+    el.scrollTo({ left: last ? 0 : el.scrollLeft + el.clientWidth });
+  };
+
+  return (
+    <ProjectCard id="pet-projects" className="project reveal pets">
+      <div className="project-preview">
+        <div className="gallery" ref={gallery} tabIndex={0} role="group" aria-label="Pictures, scrollable">
+          {petProjects.images.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" width="800" height="450" />)}
+        </div>
+        <button type="button" onClick={next} aria-label="Next picture"><Arrow /></button>
+      </div>
+      <div className="project-info">
+        <h4>{petProjects.name}<small className="project-year">{petProjects.year}</small></h4>
+        <p>{petProjects.text}</p>
+        <div className="project-links"><Link to="/contact">Get in touch to know more<Arrow /></Link></div>
+      </div>
+    </ProjectCard>
+  );
+};
 
 export default PetProjects;

@@ -10,7 +10,7 @@ const INPUTS = [
   { name: 'LLMs', text: 'AI' },
 ];
 const OUTPUTS = [
-  { name: 'Car charging', logo: 'tesla', detail: 'Adaptive load balancing' },
+  { name: 'EV charging', logo: 'tesla', detail: 'Adaptive load balancing' },
   { name: 'Water heater', icon: 'M-12-16h24v28h-24zM-6 12v5M6 12v5M0-10c5 6 6 8 6 10a6 6 0 0 1-12 0c0-2 1-4 6-10z' },
   { name: 'Lights', logo: 'ikea' },
   { name: 'Phone alerts', icon: 'M-9-17h18a3 3 0 0 1 3 3v28a3 3 0 0 1-3 3h-18a3 3 0 0 1-3-3v-28a3 3 0 0 1 3-3zM-3 12h6' },
