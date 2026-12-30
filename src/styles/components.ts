@@ -538,6 +538,7 @@ export const ContactCard = styled.form`
   }
   textarea { resize: vertical; }
 
+  .done { margin: 0; padding: 0.9rem 1rem; border: 1px solid ${props => props.theme.colors.accent}; border-radius: 8px; color: ${props => props.theme.colors.text}; font-weight: 600; }
   .trap { position: absolute; left: -9999px; width: 1px; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
   .send p { flex: 1 1 260px; margin: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
@@ -557,36 +558,27 @@ export const ContactCard = styled.form`
 `;
 
 export const ToolsBand = styled.div`
-  > p { max-width: 46rem; }
+  > p { max-width: 46rem; margin-bottom: 1.5rem; }
 
-  .band {
-    overflow: hidden;
-    margin: 1.75rem 0 1rem;
+  .row-band {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    user-select: none;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
-  .track { display: flex; width: max-content; animation: slide 80s linear infinite; }
-  .band:hover .track, .paused .track { animation-play-state: paused; }
-  @keyframes slide { to { transform: translateX(-50%); } }
+  .row-band::-webkit-scrollbar { display: none; }
 
-  ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; opacity: 0.85; }
   li { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.75rem 2.75rem 0.75rem 0; color: ${props => props.theme.colors.textSecondary}; font-weight: 600; white-space: nowrap; }
-
-  button {
-    min-height: 40px;
-    padding: 0 1rem;
-    border: 1px solid ${props => props.theme.colors.border};
-    border-radius: 999px;
-    background: ${props => props.theme.colors.surface};
-    color: ${props => props.theme.colors.text};
-    font-size: 0.9rem;
-  }
+  li svg { opacity: 0.85; }
 
   @media (prefers-reduced-motion: reduce) {
-    .band { -webkit-mask-image: none; mask-image: none; }
-    .track { width: auto; animation: none; }
-    ul { flex-wrap: wrap; }
-    .copy, button { display: none; }
+    .row-band { -webkit-mask-image: none; mask-image: none; }
+    ul { flex: 1; flex-wrap: wrap; }
+    .copy { display: none; }
   }
 `;
 

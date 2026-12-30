@@ -162,21 +162,25 @@ export const skills: [string, number][] = [
   ['AI for productivity and automation: Claude, ChatGPT', 4],
   ['Salesforce, Odoo and other CRMs', 4],
   ['Microsoft Project, SharePoint, Power BI', 4],
-  ['Git, GitHub, macOS, Windows, Linux', 3],
+  ['Git, GitHub, Xcode, macOS, Windows, Linux', 3],
   ['HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React', 3],
   ['SQL, C#, WPF, Python, Arduino', 2],
 ];
 
 // Each icon is a symbol in public/tools.svg.
 export const tools = {
-  text: 'I run projects in Jira and Confluence, and use AI assistants every day. Connected to my project tools, they help me analyse information, build automations and take routine project work off my hands.',
-  items: [
-    ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Miro', 'miro'], ['Trello', 'trello'],
-    ['Microsoft 365', 'microsoft'], ['Power BI', 'powerbi'], ['Salesforce', 'salesforce'], ['Odoo', 'odoo'],
-    ['GitHub', 'github'], ['Git', 'git'], ['Docker', 'docker'], ['Kubernetes', 'kubernetes'], ['AWS', 'amazonaws'], ['Azure', 'microsoftazure'],
-    ['Grafana', 'grafana'], ['Node.js', 'nodedotjs'], ['React', 'react'], ['TypeScript', 'typescript'], ['JavaScript', 'javascript'],
-    ['HTML', 'html5'], ['CSS', 'css3'], ['Sass', 'sass'], ['Bootstrap', 'bootstrap'], ['SQL', 'sql'], ['C#', 'csharp'], ['Python', 'python'],
-    ['Arduino', 'arduino'], ['Home Assistant', 'homeassistant'], ['Linux', 'linux'], ['macOS', 'apple'],
+  text: 'Technology changes fast, and I change with it. I follow the latest AI models closely, try them early in real project work and keep what improves the result. This habit of learning and adapting lets me lead senior-level projects with more speed, better information and full responsibility for each decision.',
+  rows: [
+    [
+      ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Miro', 'miro'], ['Trello', 'trello'],
+      ['Microsoft 365', 'microsoft'], ['Power BI', 'powerbi'], ['Salesforce', 'salesforce'], ['Odoo', 'odoo'], ['Grafana', 'grafana'],
+      ['Docker', 'docker'], ['Kubernetes', 'kubernetes'], ['AWS', 'amazonaws'], ['Azure', 'microsoftazure'],
+    ],
+    [
+      ['GitHub', 'github'], ['Git', 'git'], ['React', 'react'], ['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['Node.js', 'nodedotjs'],
+      ['HTML', 'html5'], ['CSS', 'css3'], ['Sass', 'sass'], ['Bootstrap', 'bootstrap'], ['Xcode', 'xcode'], ['SQL', 'sql'], ['C#', 'csharp'],
+      ['Python', 'python'], ['Arduino', 'arduino'], ['Home Assistant', 'homeassistant'], ['Linux', 'linux'],
+    ],
   ],
 };
 

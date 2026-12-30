@@ -1,50 +1,42 @@
 import React, { FC, FormEvent, useState } from 'react';
 import { ContactCard } from '../styles/components';
 
-// The form service sends the message and an automatic reply. It needs one confirmation from the inbox
-// before it works, so until this is true the form opens the visitor's own email app instead.
+// FormSubmit delivers the message and sends the automatic reply. It uses no key or password, only the public
+// address below, and checks that the sender is a person. Turn it on after confirming the address in the inbox;
+// until then the form opens the visitor's own email app, and ?formtest tries the service without showing it to anyone.
 const SERVICE_READY = false;
-const REPLY = 'Hi,\n\nThank you for visiting my website and for your message. I have received it and will reply as soon as possible.\n\nRui Pinho';
+const REPLY = 'Thank you for visiting my website and for your message. I have received it and will reply as soon as possible. Rui Pinho';
+
+const params = new URLSearchParams(window.location.search);
+const viaService = SERVICE_READY || params.has('formtest');
 
 const ContactForm: FC<{ email: string }> = ({ email }) => {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'opened' | 'failed'>('idle');
+  const [opened, setOpened] = useState(false);
+  const sent = params.has('sent');
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    if (data._honey) return;
-    const subject = `${data.topic}, from ${data.name}`;
+    const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
+    const subject = `${field('topic')}, from ${field('name')}`;
 
-    if (!SERVICE_READY) {
-      const company = data.company ? `, ${data.company}` : '';
-      const body = `${data.message}\n\n${data.name}${company}\n${data.email}`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus('opened');
+    if (viaService) {
+      (form.elements.namedItem('_subject') as HTMLInputElement).value = subject;
       return;
     }
 
-    setStatus('sending');
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: subject, _template: 'table', _autoresponse: REPLY }),
-      });
-      const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
-      form.reset();
-      setStatus('sent');
-    } catch {
-      setStatus('failed');
-    }
+    event.preventDefault();
+    const company = field('company') && `, ${field('company')}`;
+    const body = `${field('message')}\n\n${field('name')}${company}\n${field('email')}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
   };
 
   return (
-    <ContactCard onSubmit={submit}>
-      <label>Name<input name="name" autoComplete="name" required /></label>
-      <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-      <label><span>Company <small>(optional)</small></span><input name="company" autoComplete="organization" /></label>
+    <ContactCard onSubmit={submit} action={viaService ? `https://formsubmit.co/${email}` : undefined} method="POST">
+      {sent && <p className="wide done" role="status">Thank you. Your message was sent, and a confirmation is on its way to your inbox.</p>}
+      <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
+      <label>Email<input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
+      <label><span>Company <small>(optional)</small></span><input name="company" autoComplete="organization" maxLength={100} /></label>
       <label>
         Subject
         <select name="topic" defaultValue="Job opportunity">
@@ -53,16 +45,23 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
       </label>
       <label className="wide">
         Message
-        <textarea name="message" rows={5} required defaultValue={'Hi Rui,\n\nI\'d like to get in touch to discuss an opportunity.'} />
+        <textarea name="message" rows={5} maxLength={4000} required defaultValue={'Hi Rui,\n\nI\'d like to get in touch to discuss an opportunity.'} />
       </label>
-      <input className="trap" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {viaService && (
+        <>
+          <input type="hidden" name="_subject" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_autoresponse" value={REPLY} />
+          <input type="hidden" name="_next" value={`${window.location.origin}/?sent#/contact`} />
+          <input className="trap" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        </>
+      )}
       <div className="wide send">
-        <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending' : 'Send message'}</button>
+        <button type="submit">Send message</button>
         <p role="status">
-          {status === 'sent' && 'Thank you. Your message was sent, and a confirmation is on its way to your inbox.'}
-          {status === 'opened' && 'Your email app should now be open, with the message ready to send.'}
-          {status === 'failed' && <>The message was not sent. Please write to <a href={`mailto:${email}`}>{email}</a>.</>}
-          {(status === 'idle' || status === 'sending') && <>{!SERVICE_READY && 'Opens your email app with the message ready. '}Or write to <a href={`mailto:${email}`}>{email}</a>.</>}
+          {opened ? 'Your email app should now be open, with the message ready to send.' : (
+            <>{viaService ? 'Sent through FormSubmit, after a quick check against spam. ' : 'Opens your email app with the message ready. '}Or write to <a href={`mailto:${email}`}>{email}</a>.</>
+          )}
         </p>
       </div>
     </ContactCard>
