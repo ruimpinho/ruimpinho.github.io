@@ -55,7 +55,7 @@ const ProjectPage: FC = () => {
         </>
       )}
 
-      <Link className="next" to={`/projects/${slug(next.name)}`}><small>Next project</small>{next.name}<Arrow /></Link>
+      <Link className="next" to={`/projects/${slug(next.name)}`}><small>Next project</small>{next.title || next.name}<Arrow /></Link>
     </CaseStudy>
   );
 };

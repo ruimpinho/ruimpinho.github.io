@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
-import { AboutMe, PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid } from '../styles/components';
+import { AboutMe, PageContainer, Panel, TimelineSection, TimelineItem, Columns, Bar, StrengthsGrid, Phases } from '../styles/components';
 import Tools from './Tools';
-import { aboutMe, skills, languages, certifications, strengths } from '../content';
+import { aboutMe, skills, languages, certifications, strengths, phases, safeNote } from '../content';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
   <Bar level={level}>
@@ -18,7 +18,10 @@ const About: FC = () => {
       <h1 className="visually-hidden">Skills, tools and education</h1>
       <AboutMe id="me">
         <h2>Who I am</h2>
-        {aboutMe.map((text) => <p key={text}>{text}</p>)}
+        <div>
+          <div>{aboutMe.map((text) => <p key={text}>{text}</p>)}</div>
+          <img src="/rui-santorini.jpg" alt="Rui sitting on a terrace in Santorini, next to a Greek flag, looking at the sea" width="758" height="1265" />
+        </div>
       </AboutMe>
 
       <TimelineSection id="tools">
@@ -34,10 +37,18 @@ const About: FC = () => {
         <section id="languages">
           <h2>Languages</h2>
           {languages.map(([name, level, note]) => <Level key={name} name={name} level={level} note={note} />)}
-          <h2>Certifications</h2>
+          <h2 className="spaced">Certifications</h2>
           <ul>{certifications.map(({ name, url }) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
         </section>
       </Panel>
+
+      <TimelineSection id="phases">
+        <h2>Project phases</h2>
+        <Phases>
+          {phases.map(({ name, text }) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
+        </Phases>
+        <p>{safeNote}</p>
+      </TimelineSection>
 
       <TimelineSection id="leadership">
         <h2>Leadership &amp; Business</h2>

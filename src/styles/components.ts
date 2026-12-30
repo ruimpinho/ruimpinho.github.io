@@ -81,8 +81,8 @@ export const HeroSection = styled.section`
   }
 
   img {
-    width: 240px;
-    height: 240px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
     object-fit: cover;
     margin: 2rem auto;
@@ -328,6 +328,19 @@ export const ProjectsGrid = styled.div`
       flex-basis: 100%;
     }
   }
+
+  /* All projects: the main ones get more room. */
+  @media (min-width: 1000px) {
+    &.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; }
+    &.bento > * { grid-column: span 2; min-width: 0; }
+    &.bento > :nth-child(-n + 2) { grid-column: span 3; }
+    &.bento > .big { grid-column: span 4; }
+    &.bento > .big .project-preview, &.bento > .big iframe { aspect-ratio: 2 / 1; }
+    &.bento > .wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+    &.bento > .wide .project-info { padding: 2rem 2.5rem; }
+    &.bento > .wide h4, &.bento > .big h4 { font-size: 1.6rem; }
+    &.bento > .wide p, &.bento > .big p { font-size: 1.05rem; }
+  }
 `;
 
 export const ProjectCard = styled.div`
@@ -412,6 +425,16 @@ export const ProjectCard = styled.div`
       object-fit: contain;
       padding: 2rem;
     }
+  }
+
+  &.pets .project-preview {
+    position: relative;
+
+    .gallery { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .gallery::-webkit-scrollbar { display: none; }
+    img { flex: 0 0 100%; scroll-snap-align: start; object-position: top; transform: none; }
+    button { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
+    button svg { margin: 0; transform: rotate(45deg); }
   }
 
   .project-info {
@@ -509,7 +532,6 @@ export const ContactDetails = styled.dl`
     right: -74px;
     width: 580px;
     height: 580px;
-    border-radius: 50%;
     transform: translateY(-50%);
     cursor: grab;
     touch-action: pan-y;
@@ -578,48 +600,14 @@ export const ContactCard = styled.form`
 `;
 
 export const AboutMe = styled(TimelineSection)`
-  > p { max-width: 46rem; margin: 0 auto 1rem; font-size: 1.1rem; line-height: 1.7; }
-  > p:last-child { margin-bottom: 0; }
-  > h2 { margin-bottom: 1.5rem; }
-`;
+  > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); align-items: center; gap: 2rem 4rem; max-width: 980px; margin: 0 auto; }
+  p { margin: 0 0 1.1rem; font-size: 1.1rem; line-height: 1.75; }
+  p:last-child { margin-bottom: 0; }
+  img { display: block; width: 100%; height: auto; border-radius: 20px; }
 
-export const PetGrid = styled.div`
-  > p { max-width: 46rem; }
-
-  .pets {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-    gap: 1.5rem;
-    margin: 1.75rem 0;
-    padding: 0;
-    list-style: none;
-
-    > li { margin: 0; }
-  }
-
-  .picture { overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 12px; }
-  .picture img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1); }
-  .picture:hover img { transform: scale(1.04); }
-  h3 { margin: 0.9rem 0 0; font-size: 1.05rem; }
-  h3 small { display: block; margin-top: 0.2rem; color: ${props => props.theme.colors.textSecondary}; font-size: 0.9rem; font-weight: 500; }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0.7rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tags li {
-    margin: 0;
-    padding: 0.2rem 0.7rem;
-    border: 1px solid ${props => props.theme.colors.border};
-    border-radius: 6px;
-    background: ${props => props.theme.colors.background};
-    color: ${props => props.theme.colors.textSecondary};
-    font-size: 0.85rem;
+  @media (max-width: 800px) {
+    > div { grid-template-columns: minmax(0, 1fr); }
+    img { max-width: 340px; margin: 0 auto; }
   }
 `;
 
@@ -768,6 +756,10 @@ export const Columns = styled.div`
 
   h2 {
     font-size: 1.75rem;
+  }
+
+  h2.spaced {
+    margin-top: 3rem;
   }
 `;
 
@@ -941,6 +933,29 @@ export const SearchDialog = styled.dialog`
   .panel > p {
     margin: 0;
     padding: 0.75rem 1.4rem 1.5rem;
+  }
+`;
+
+// The classic phases of a project, joined by a line: across on wide screens, down on phones.
+export const Phases = styled.ol`
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+
+  li { position: relative; margin: 0; padding: 2rem 1.25rem 0 0; }
+  li::before { content: ''; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: ${props => props.theme.colors.accent}; }
+  li:not(:last-child)::after { content: ''; position: absolute; top: 7px; left: 24px; right: 8px; height: 2px; background: ${props => props.theme.colors.border}; }
+  h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+  p { margin: 0; font-size: 0.95rem; }
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    li { padding: 0 0 1.5rem 2rem; }
+    li::before { top: 4px; }
+    li:not(:last-child)::after { top: 26px; bottom: 2px; left: 7px; right: auto; width: 2px; height: auto; }
   }
 `;
 
@@ -1359,7 +1374,9 @@ export const CaseStudy = styled.article`
     text { fill: ${props => props.theme.colors.textSecondary}; font-size: 13px; }
     line { stroke: ${props => props.theme.colors.border}; }
     rect.used { fill: ${props => props.theme.colors.accent}; }
-    rect.sent { fill: #E09600; }
+    rect.sent { fill: #E09600; fill-opacity: 0.38; }
+    figcaption .sent::before { opacity: 0.38; }
+    figcaption .solar::before { height: 4px; margin-bottom: 4px; border-radius: 2px; }
     rect.heat { fill: #D1495B; }
     figcaption .heat::before { background: #D1495B; }
     rect.oven { fill: #0E9384; }
@@ -1371,12 +1388,6 @@ export const CaseStudy = styled.article`
     .on-fill { pointer-events: none; }
     .on-fill text { fill: #fff; font-weight: 700; }
     .callout text { fill: ${props => props.theme.colors.text}; font-weight: 700; }
-    .compare { display: grid; gap: 1.1rem; margin: 0; }
-    .compare div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; }
-    .compare dt { color: ${props => props.theme.colors.text}; font-weight: 600; }
-    .compare dd { margin: 0; color: ${props => props.theme.colors.text}; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .compare i { grid-column: 1 / -1; height: 30px; border-radius: 4px; background: #E09600; }
-    .compare .now i { background: ${props => props.theme.colors.accent}; }
     polyline { fill: none; stroke: #E09600; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   }
 

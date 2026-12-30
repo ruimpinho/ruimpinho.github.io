@@ -9,6 +9,9 @@ import { withTransition } from '../utils/motion';
 import { projects, slug } from '../content';
 
 const topics = ['All', ...new Set(projects.flatMap((p) => p.topics))];
+// The main projects come first when all are shown; a filter keeps them by date.
+const rank = (p: typeof projects[number]) => (p.year === '2026' ? 0 : p.diagram ? 1 : p.featured ? 2 : 3);
+const mainFirst = [...projects].sort((a, b) => rank(a) - rank(b));
 
 const Projects: FC = () => {
   const [topic, setTopic] = useState('All');
@@ -29,9 +32,9 @@ const Projects: FC = () => {
             <button key={name} type="button" aria-pressed={name === topic} onClick={() => filter(name)}>{name}</button>
           ))}
         </Chips>
-        <ProjectsGrid>
-          {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
-            <ProjectCard key={p.name} id={slug(p.name)} className="project reveal" style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
+        <ProjectsGrid className={topic === 'All' ? 'bento' : ''}>
+          {(topic === 'All' ? mainFirst : projects.filter((p) => p.topics.includes(topic))).map((p) => (
+            <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram ? 'wide' : p.featured ? 'big' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
               {p.image ? (
                 <div className={`project-preview ${p.imageMode || ''}`}>
                   <img src={p.image} alt={`${p.name} preview`} />
@@ -42,7 +45,7 @@ const Projects: FC = () => {
                 <Flow />
               ) : null}
               <div className="project-info">
-                <h4>{p.name}<small className="project-year">{p.year}</small></h4>
+                <h4>{p.title || p.name}<small className="project-year">{p.year}</small></h4>
                 <p>{p.text}</p>
                 {p.note && <p className="project-note">{p.note}</p>}
                 <div className="project-links">
@@ -53,12 +56,8 @@ const Projects: FC = () => {
               </div>
             </ProjectCard>
           ))}
+          {topic === 'All' && <PetProjects />}
         </ProjectsGrid>
-      </TimelineSection>
-
-      <TimelineSection id="pet-projects">
-        <h2>Small pet projects</h2>
-        <PetProjects />
       </TimelineSection>
     </PageContainer>
   );
