@@ -206,7 +206,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Smart home with Home Assistant', short: 'Home Assistant', topics: ['IT', 'Smart home', 'AI'], year: '2022 - 2026', diagram: true,
-    text: 'My own smart home. Solar panels charge the car through Tesla Fleet, with adaptive load balancing. Shelly EM meters and OMIE market prices guide energy use and contracts, and camera automations use LLMs to classify threats and recognise familiar faces.',
+    text: 'My own smart home, with 100+ devices and services and 28 automations. Surplus solar power is shared between the water heater and the car, with adaptive load balancing. Shelly EM meters and OMIE market prices guide energy use and contracts, and camera automations use LLMs to classify threats and recognise familiar faces.',
     note: 'Personal project.',
   },
   {
