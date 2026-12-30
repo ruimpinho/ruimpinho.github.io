@@ -37,7 +37,7 @@ const About: FC = () => {
         <section id="languages">
           <h2>Languages</h2>
           {languages.map(([name, level, note]) => <Level key={name} name={name} level={level} note={note} />)}
-          <h2 className="spaced">Certifications</h2>
+          <h2 className="spaced">Certifications and training</h2>
           <ul>{certifications.map(({ name, url }) => <li key={name}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}</li>)}</ul>
         </section>
       </Panel>

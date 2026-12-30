@@ -11,6 +11,19 @@ import { projects, slug } from '../content';
 
 const topics = ['All', ...new Set(projects.flatMap((p) => p.topics))];
 
+const isWide = (p: typeof projects[number]) => Boolean(p.diagram || p.featured);
+
+// Between the full-width cards, the others share rows of two or three, so no row is left with a gap.
+const widths = (wide: boolean[]) => wide.map((full, i) => {
+  if (full) return 'wide';
+  const start = wide.lastIndexOf(true, i) + 1;
+  const end = wide.indexOf(true, i);
+  const count = (end < 0 ? wide.length : end) - start;
+  if (count === 1) return 'wide';
+  const halves = [0, 4, 2][count % 3];
+  return i - start < halves ? 'half' : '';
+});
+
 const Projects: FC = () => {
   const [topic, setTopic] = useState('All');
   const filter = (next: string) => {
@@ -21,6 +34,9 @@ const Projects: FC = () => {
     else done();
   };
 
+  const shown = projects.filter((p) => topic === 'All' || p.topics.includes(topic));
+  const width = widths([...shown.map(isWide), ...(topic === 'All' ? [false] : [])]);
+
   return (
     <PageContainer>
       <TimelineSection id="projects">
@@ -30,9 +46,9 @@ const Projects: FC = () => {
             <button key={name} type="button" aria-pressed={name === topic} onClick={() => filter(name)}>{name}</button>
           ))}
         </Chips>
-        <ProjectsGrid className={topic === 'All' ? 'bento' : ''}>
-          {projects.filter((p) => topic === 'All' || p.topics.includes(topic)).map((p) => (
-            <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${p.diagram || p.featured ? 'wide' : ''}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
+        <ProjectsGrid className="bento">
+          {shown.map((p, i) => (
+            <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${width[i]}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
               {p.image ? (
                 <div className={`project-preview ${p.imageMode || ''}`}>
                   <img src={p.image} alt={`${p.name} preview`} />

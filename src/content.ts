@@ -230,6 +230,8 @@ export const certifications: { name: string; url?: string }[] = [
     name: 'Learning GDPR (LinkedIn Learning)',
     url: 'https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/',
   },
+  { name: 'Generative AI for Project Management (MoOngy, 2026)' },
+  { name: 'Entrepreneurship, 50-hour course (IEFP, 2025)' },
   { name: 'Cybersecurity and Digital Platforms (IEFP, 2021)' },
   { name: 'Microsoft Innovative Educator (Microsoft, 2021)' },
 ];
@@ -273,7 +275,7 @@ rsnaPhotos.unshift({ src: '/rsna/00.jpg', alt: 'Welcome to RSNA 2019' });
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education'], year: '2026', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/ea-resources.jpg',
     text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and implement changes on the website.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
@@ -305,7 +307,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education'], year: '2026', image: '/gired.jpg',
+    name: 'Recursos Educativos Digitais (RED)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/gired.jpg',
     text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
