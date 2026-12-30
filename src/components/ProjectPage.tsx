@@ -5,6 +5,7 @@ import { Arrow } from './Icon';
 import Gallery from './Gallery';
 import SmartHome from './SmartHome';
 import Video from './Video';
+import VideoWall from './VideoWall';
 import { projects, slug } from '../content';
 
 const back = '/projects';
@@ -37,13 +38,14 @@ const ProjectPage: FC = () => {
               <h2>What I did</h2>
               <ul>{did.map((item) => <li key={item}>{item}</li>)}</ul>
               {result && <><h2>The result</h2><p>{result}</p></>}
-              {project.gallery && <Gallery label={project.name}>{project.gallery.map(({ src, alt, fit }) => <img key={src} className={fit} src={src} alt={alt} loading="lazy" />)}</Gallery>}
+              {project.photos && <Gallery id="rsna" className="photos" label="RSNA 2019">{project.photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>}
               <div className="project-links">
                 {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">{project.linkLabel}<Arrow /></a>}
                 {project.moreLinks?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}
               </div>
             </div>
           </div>
+          {project.videoGroups && <VideoWall groups={project.videoGroups} />}
           {project.tour && (
             <section className={`tour ${project.tour.image ? '' : 'wide'}`}>
               <div>

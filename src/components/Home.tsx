@@ -1,6 +1,8 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PageContainer, HeroSection, TimelineSection, TimelineItem, Actions } from '../styles/components';
+import ExperienceBullet from './ExperienceBullet';
+import SiteLink from './SiteLink';
 import { Arrow, Icon, icons } from './Icon';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
@@ -8,20 +10,6 @@ import Stats from './Stats';
 import { summary, experience, slug } from '../content';
 import nameGlow from '../utils/nameGlow';
 import ruipic from '../portrait.jpg';
-
-const ExperienceBullet: FC<{ text: string; links?: { label: string; url: string }[] }> = ({ text, links }) => {
-  const phraseLink = links?.find(({ label }) => text.includes(label));
-  if (!phraseLink) return <>{text}</>;
-
-  const linkStart = text.indexOf(phraseLink.label);
-  return (
-    <>
-      {text.slice(0, linkStart)}
-      <a href={phraseLink.url} target="_blank" rel="noopener noreferrer">{phraseLink.label}</a>
-      {text.slice(linkStart + phraseLink.label.length)}
-    </>
-  );
-};
 
 const Home: FC = () => (
   <PageContainer>
@@ -32,8 +20,8 @@ const Home: FC = () => (
       <p>{summary}</p>
       <Actions>
         <a className="primary" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
-        <a className="primary" href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
-        <Link to="/contact">Contact</Link>
+        <a className="quiet" href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
+        <Link className="quiet" to="/contact">Contact</Link>
       </Actions>
     </HeroSection>
     <Stats />
@@ -74,16 +62,16 @@ const Home: FC = () => (
             {job.media && (
               <div className="media">
                 {job.media.map(({ label, image, url }) => (
-                  <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                  <SiteLink key={url} href={url}>
                     <img src={image} alt="" loading="lazy" />
                     <span>{label}<Arrow /></span>
-                  </a>
+                  </SiteLink>
                 ))}
               </div>
             )}
             {job.links && (
               <div className="project-links">
-                {job.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Arrow /></a>)}
+                {job.links.map((link) => <SiteLink key={link.url} href={link.url}>{link.name}<Arrow /></SiteLink>)}
               </div>
             )}
             {job.tags && (
@@ -95,7 +83,7 @@ const Home: FC = () => (
         </TimelineItem>
       ))}
       <Actions>
-        <Link to="/projects">Find more about the projects I was involved in<Arrow /></Link>
+        <Link className="primary" to="/projects">Find more about the projects I was involved in<Arrow /></Link>
       </Actions>
     </TimelineSection>
 

@@ -43,13 +43,15 @@ const ThemeToggle: FC<{ toggleTheme: () => void }> = ({ toggleTheme }) => {
 const NotFound: FC = () => <CaseStudy><h1>Page not found</h1><Link to="/">Back to the start</Link></CaseStudy>;
 
 const Pages: FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   // The braces matter: scrollTo returns a Promise in recent browsers, which React would treat as a cleanup.
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     const page = pages.find(({ path }) => path === pathname.replace(/(.)[-/]$/, '$1'));
     document.title = page ? page.title : 'Page not found | Rui Pinho';
-  }, [pathname]);
+    // A link such as /projects/rose#rsna opens at that part of the page.
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+  }, [pathname, hash]);
 
   return (
     <main key={pathname} className="page">
@@ -78,7 +80,7 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
         <Navbar variant={title === 'dark' ? 'dark' : 'light'} expand="md" fixed="top" expanded={expanded} onToggle={() => setExpanded(!expanded)}>
           <Container>
             <Navbar.Brand as={Link} to="/" onClick={close}>
-              <img src="/favicon.ico" width="36" alt="" className="me-2" />
+              <img src="/logo192b.png" width="34" height="34" alt="" className="me-2 rounded" />
               Rui Pinho
             </Navbar.Brand>
             <div className="nav-tools d-flex align-items-center gap-2 order-md-3">

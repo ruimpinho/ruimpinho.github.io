@@ -731,8 +731,14 @@ export const Actions = styled.div`
   a .arrow { margin: 0 0 0 0.5rem; vertical-align: 0; }
 
   a.primary {
-    background: ${props => props.theme.colors.accent};
+    border-color: #1f5fd6;
+    background: #1f5fd6;
     color: white;
+  }
+
+  a.quiet {
+    border-color: ${props => props.theme.colors.border};
+    color: ${props => props.theme.colors.text};
   }
 `;
 
@@ -936,8 +942,29 @@ export const Slides = styled.div`
   .strip > * { flex: 0 0 100%; width: 100%; height: 100%; aspect-ratio: auto; scroll-snap-align: start; }
   .strip > img { display: block; object-fit: cover; object-position: top; }
   .strip > img.contain { padding: 12%; object-fit: contain; object-position: center; }
-  > button { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
-  > button svg { margin: 0; transform: rotate(45deg); }
+  .controls { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 0.35rem; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .controls button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+  .controls button:hover { background: rgba(255, 255, 255, 0.2); }
+  .controls svg { margin: 0; transform: rotate(45deg); }
+  .controls .previous svg { transform: rotate(225deg); }
+
+  &.photos { aspect-ratio: 4 / 3; background: #15171c; }
+  &.photos .strip > img { object-fit: contain; object-position: center; }
+`;
+
+// Videos that play in place, a few per row.
+export const VideoGrid = styled.div`
+  margin-top: 3.5rem;
+
+  h2 { margin: 0 0 0.5rem; }
+  > p { max-width: 720px; color: ${props => props.theme.colors.textSecondary}; }
+  ul { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 1.5rem 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  li:has(iframe) { grid-column: 1 / -1; }
+  button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 16px; background: #000; }
+  button img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; }
+  li > span { display: block; margin-top: 0.6rem; font-weight: 600; }
+  .play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: #fff; transform: translate(-50%, -50%); }
 `;
 
 // The five phases of a project, as linked rings with what was done in each one.
@@ -1328,7 +1355,7 @@ export const CaseStudy = styled.article`
   .brands li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
   .brands img { padding: 3px; border-radius: 7px; background: #fff; object-fit: contain; }
 
-  .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; }
+  .slides { margin: 1.5rem 0 2.5rem; border-radius: 20px; scroll-margin-top: 230px; }
 
   .shot {
     display: block;
