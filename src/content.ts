@@ -3,7 +3,9 @@
 export const yearsOfExperience = new Date().getFullYear() - 2017;
 
 export const summary =
-  `Senior Technical Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology. Based in Portugal and working remotely with international teams since 2019.`;
+  `I lead IT, e-invoicing and EU co-funded projects from kick-off to go\u2011live, with distributed, cross-functional teams and both Agile and Waterfall delivery. ${yearsOfExperience} years of experience, based in Portugal and working remotely with international teams since 2019.`;
+
+export const availability = 'Available for remote roles, full-time or B2B';
 
 export const aboutMe = [
   "I'm Rui, based in the north of Portugal. I have always been passionate about technology, and what I enjoy most is using it to build things that make people's lives a little better.",
@@ -42,8 +44,8 @@ export const experience: Job[] = [
     bullets: [
       'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
       'Aligning all the project\'s stakeholders with the technical team, from analysis to implementation.',
-      'Running both projects with full ownership, and reporting directly to the executive team (CEO, CTO and CFO).',
-      'Combining project management with IT and artificial intelligence to help build the future of education in Portugal.',
+      'Running both projects with full ownership, and reporting directly to C-level management.',
+      'Leveraging AI tools to increase my productivity and output in the day-to-day management of both projects.',
     ],
     media: [
       { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
@@ -322,7 +324,7 @@ export const projects: Project[] = [
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
-    text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project, follow the needs of the platform with its stakeholders and respond to their requests on time.',
+    text: 'National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and align its stakeholders with the technical team.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
     moreLinks: [{ label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/244023-2025' }],
@@ -336,7 +338,7 @@ export const projects: Project[] = [
         'Manage the content lifecycle, from planning and publication to data quality and consistency.',
         'Coordinate the stakeholders who supply the resources, from delivery to publication.',
         'Turn usability, accessibility and load test reports into improvements to the platform.',
-        'Run the project with full ownership, and report directly to the executive team (CEO, CTO and CFO).',
+        'Run the project with full ownership, and report directly to C-level management.',
       ],
       result: 'The platform is online and open to the public.',
     },

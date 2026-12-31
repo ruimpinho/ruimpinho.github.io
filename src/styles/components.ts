@@ -39,6 +39,7 @@ export const HeroSection = styled.section`
     > :nth-child(3) { animation-delay: 0.14s; }
     > :nth-child(4) { animation-delay: 0.2s; }
     > :nth-child(5) { animation-delay: 0.26s; }
+    > :nth-child(6) { animation-delay: 0.32s; }
 
     /* The hero steps back as the page scrolls. */
     @supports (animation-timeline: scroll()) {
@@ -101,12 +102,17 @@ export const HeroSection = styled.section`
     }
   }
 
+  p:not(.available) { margin-bottom: 1rem; }
+  .available { color: ${props => props.theme.colors.text}; font-size: 1.05rem; font-weight: 600; }
+
   /* On a phone, the buttons fit on the first screen. */
   @media (max-width: 480px) {
     padding: 0 0 1.5rem;
     h1 { margin-bottom: 0.75rem; }
     h2 { margin-bottom: 0.75rem; }
-    p { margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.6; }
+    p { font-size: 1.1rem; line-height: 1.6; }
+    p:not(.available) { margin-bottom: 0.75rem; }
+    .available { margin-bottom: 1.25rem; font-size: 1rem; }
   }
 `;
 
@@ -1163,7 +1169,7 @@ export const RoadmapChart = styled.section`
     h3 { margin: 0; color: ${props => props.theme.colors.text}; font-size: 1.2rem; }
     p { display: flex; gap: 1.25rem; margin: 0; color: inherit; font-size: 0.8rem; }
     span { display: inline-flex; align-items: center; gap: 0.5rem; }
-    a { display: inline-flex; align-items: center; gap: 0.5rem; margin: -0.4rem 0; padding: 0.4rem 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    a { display: inline-flex; align-items: center; gap: 0.5rem; margin: -0.4rem 0; padding: 0.4rem 0; color: inherit; text-decoration: none; }
     a:hover { color: ${props => props.theme.colors.text}; }
     .shape { --tip: 5px; position: relative; width: 34px; height: 12px; border-radius: 3px; }
     .agile .shape { background: repeating-linear-gradient(to right, #177A42 0 10px, transparent 10px 12px); }

@@ -2,7 +2,7 @@
 
 Source of my portfolio: **[ruimpinho.github.io](https://ruimpinho.github.io)**
 
-I lead complex software projects with many people involved, from e-invoicing and cloud platforms to national education and medical technology. I am based in Portugal, have worked remotely with international teams since 2019, and am open to full-time roles or B2B contracts.
+I lead IT, e-invoicing and EU co-funded projects from kick-off to go-live, with distributed, cross-functional teams. I am based in Portugal, have worked remotely with international teams since 2019, and am open to full-time roles or B2B contracts.
 
 ## Start here
 
@@ -14,7 +14,7 @@ I lead complex software projects with many people involved, from e-invoicing and
 
 ## About this site
 
-I planned, designed and built it, with AI assistants as part of the work.
+I planned, designed and built it, using AI tools to work faster.
 
 - **Fast and easy to find:** every page is written as plain HTML at build time, so it can be read without JavaScript.
 - **Accessible:** keyboard navigation, labels for screen readers, reduced motion, and light and dark themes.
