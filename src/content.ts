@@ -164,30 +164,19 @@ export const scrum = {
   today: 'I have carried that knowledge and experience with me to this day. I treat each iteration as a step up in value, and keep Return on Investment (ROI) and stakeholder satisfaction as my priorities.',
 };
 
+// Only what the summary, the numbers and the skills do not say already.
 export const strengths = [
-  {
-    title: 'Global remote leadership',
-    text: 'Led cross-functional teams in fully remote, distributed and asynchronous international environments since 2019.',
-  },
-  {
-    title: 'Stakeholder strategy',
-    text: 'Strategic planning, public speaking and management of complex stakeholder ecosystems.',
-  },
   {
     title: 'Autonomy from A to Z',
     text: 'I take projects from idea to result with little supervision, within the agreed timeline.',
   },
   {
-    title: 'Return on investment',
-    text: 'I plan with the budget and Return on Investment (ROI) in mind, and have managed projects with a combined budget above €6M.',
-  },
-  {
-    title: 'Oversight of results',
-    text: 'I supervise what teams and suppliers deliver, compare it with what was agreed and raise the bar in each iteration.',
+    title: 'Results and return',
+    text: 'I plan with Return on Investment (ROI) in mind, compare what teams and suppliers deliver with what was agreed, and raise the bar in each iteration.',
   },
   {
     title: 'Business development',
-    text: 'Startup experience with hands-on business development and B2B sales to accelerate revenue growth.',
+    text: 'Startup experience, with hands-on business development, B2B sales and public speaking.',
   },
 ];
 
