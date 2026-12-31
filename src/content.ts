@@ -279,7 +279,7 @@ interface Project {
   title?: string;
   // What the letters of the name stand for.
   meaning?: string;
-  // Words in "What I did" that link to another project page.
+  // Words in "Main responsibilities" that link to another project page.
   mention?: { words: string; project: string };
   details: { facts: [string, string][]; about?: string; did: string[]; result?: string };
   tour?: { title: string; text: string; image?: string; alt?: string; picture?: { src: string; alt: string; width: number; height: number }; article?: string; points: [string, string][] };

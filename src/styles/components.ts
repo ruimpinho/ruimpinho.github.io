@@ -155,12 +155,12 @@ const backButton = css`
 
 // The way to related projects, at the end of each project.
 export const ProjectLinks = styled.nav`
-  margin: 5rem 0 1rem;
+  margin: clamp(4.5rem, 9vw, 7rem) 0 1rem;
   text-align: center;
 
   p { margin: 0 0 0.75rem; color: ${props => props.theme.colors.textSecondary}; font-size: 1.1rem; }
   ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.75rem; margin: 0; padding: 0; list-style: none; }
-  li a { display: inline-flex; align-items: center; gap: 0.7rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; }
+  li a { display: inline-flex; align-items: center; gap: 0.7rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 700; }
   ${backButton}
   .back { margin-top: 2.25rem; }
 `;
@@ -817,6 +817,8 @@ export const Columns = styled.div`
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 3rem;
 
+  section { view-timeline: --levels block; }
+
   h2 {
     font-size: 1.75rem;
   }
@@ -855,9 +857,20 @@ export const Bar = styled.div<{ level: number }>`
     border-radius: 4px;
     transform-origin: left;
 
+    /* The bars fill as their section scrolls in, and are full once all of it is on the screen. */
     @media (prefers-reduced-motion: no-preference) {
-      animation: fill 1.1s cubic-bezier(0.05, 0.7, 0.1, 1) 0.2s backwards;
+      @supports (animation-timeline: view()) {
+        animation: fill linear both;
+        animation-timeline: --levels;
+        animation-range: entry 20% entry 95%;
+      }
     }
+  }
+
+  /* In one column the section is taller than the screen, so each bar follows its own place. */
+  @media (max-width: 768px) {
+    view-timeline: --levels block;
+    .track > div { animation-range: entry 0% cover 25%; }
   }
 `;
 
@@ -1040,33 +1053,50 @@ export const VideoGrid = styled.div`
   .play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: #fff; transform: translate(-50%, -50%); }
 `;
 
-// The five phases of a project, as linked rings with what was done in each one.
+// The five phases of a project: a ring for each one, joined by a line, over a card with what was done.
 export const PhaseMap = styled.ol`
+  --ring: 156px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0 0.6rem;
-  margin-top: 2rem;
+  gap: 1.25rem;
+  margin-top: 3rem;
 
-  > li { padding-bottom: 1.25rem; border-radius: 0 0 16px 16px; background: linear-gradient(transparent 90px, ${props => props.theme.colors.panel} 90px); text-align: center; }
-  .ring { --on: ${props => props.theme.colors.accent}; --off: ${props => props.theme.colors.border}; position: relative; display: grid; place-content: center; width: calc(100% + 1.6rem); aspect-ratio: 1; margin: 0 -0.8rem; border-radius: 50%; background: linear-gradient(var(--on) 50%, var(--off) 50%); }
+  > li { position: relative; padding: 0 1.1rem 1.75rem; border-radius: 16px; background: linear-gradient(transparent calc(var(--ring) / 2), ${props => props.theme.colors.panel} 0); text-align: center; }
+  > li:not(:last-child)::before { content: ''; position: absolute; top: calc(var(--ring) / 2 - 2px); left: 50%; width: calc(100% + 1.25rem); height: 4px; background: ${props => props.theme.colors.border}; }
+  .ring { --on: ${props => props.theme.colors.accent}; --off: ${props => props.theme.colors.border}; position: relative; display: grid; place-content: center; width: var(--ring); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: linear-gradient(var(--on) 50%, var(--off) 50%); }
   > li:nth-child(even) .ring { background: linear-gradient(var(--off) 50%, var(--on) 50%); }
-  .ring::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: ${props => props.theme.colors.panel}; }
-  h3 { position: relative; max-width: 9.5rem; margin: 0; font-size: 1.05rem; line-height: 1.25; }
-  .number { position: relative; color: ${props => props.theme.colors.link}; font-size: 1.7rem; font-weight: 800; line-height: 1.3; }
-  > li > ul { display: grid; gap: 0.9rem; padding: 1.25rem 0.9rem 0; }
-  ul li { color: ${props => props.theme.colors.textSecondary}; font-size: 0.92rem; line-height: 1.45; }
-  ul strong { display: block; color: ${props => props.theme.colors.text}; font-size: 1rem; }
+  .ring::before { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: ${props => props.theme.colors.panel}; }
+  h3 { position: relative; max-width: 7.5rem; margin: 0; font-size: 0.95rem; line-height: 1.25; }
+  .number { position: relative; color: ${props => props.theme.colors.link}; font-size: 1.5rem; font-weight: 800; line-height: 1.3; }
+  > li > ul { display: grid; gap: 1.4rem; padding: 1.75rem 0 0; }
+  ul li { margin: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.92rem; line-height: 1.5; overflow-wrap: break-word; }
+  ul strong { display: block; margin-bottom: 0.2rem; color: ${props => props.theme.colors.text}; font-size: 1rem; line-height: 1.3; }
 
-  @media (max-width: 960px) {
+  /* Five columns need room. Below that, one row for each phase. */
+  @media (max-width: 1100px) {
+    --ring: 132px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    margin-top: 2rem;
 
-    > li { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 16px; background: ${props => props.theme.colors.panel}; text-align: left; }
-    .ring { width: 100%; margin: 0; text-align: center; }
-    .ring::before { inset: 9px; }
-    h3 { max-width: 6.4rem; font-size: 0.82rem; }
-    .number { font-size: 1.15rem; }
+    > li { display: grid; grid-template-columns: var(--ring) minmax(0, 1fr); align-items: center; gap: 2rem; padding: 1.5rem; background: ${props => props.theme.colors.panel}; text-align: left; }
+    > li:not(:last-child)::before { display: none; }
+    .ring { margin: 0; text-align: center; }
+    .ring::before { inset: 8px; }
+    h3 { max-width: 6.6rem; font-size: 0.85rem; }
+    .number { font-size: 1.2rem; }
     > li > ul { padding: 0; }
+  }
+
+  @media (min-width: 640px) and (max-width: 1100px) {
+    > li > ul { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem 2rem; }
+  }
+
+  @media (max-width: 480px) {
+    --ring: 112px;
+    .ring::before { inset: 6px; }
+    > li { gap: 1.1rem; padding: 1.1rem; }
+    h3 { max-width: 5.6rem; font-size: 0.7rem; }
+    .number { font-size: 1.05rem; }
   }
 `;
 
@@ -1251,13 +1281,13 @@ export const RoadmapChart = styled.section`
     }
   }
 
-  /* The dates do not fit inside the shortest bars; the axis is enough. */
-  /* The years stand up, so each one fits in full. */
+  /* Smaller screens show every second year. */
   @media (max-width: 1000px) {
-    .axis { height: 2.4rem; font-size: 0.75rem; }
-    .axis span { bottom: 0.35rem; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); }
+    .axis span:nth-child(even) { display: none; }
+    .lane { background-image: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(200% / var(--years))); }
   }
 
+  /* The dates do not fit inside the shortest bars; the axis is enough. */
   @media (max-width: 1150px) {
     .bar small { display: none; }
     .ongoing .shape { -webkit-mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); }
@@ -1298,6 +1328,20 @@ export const RoadmapChart = styled.section`
     .bar .shape { --tip: 7px; }
     .short { border-radius: 2px; }
     .short .shape { --tip: 3px; }
+  }
+
+  /* Narrower names leave room between the years. */
+  @media (max-width: 480px) {
+    --name: 118px;
+    .axis { font-size: 0.68rem; }
+    button { font-size: 0.75rem; }
+    .name { padding-right: 0.2rem; }
+  }
+
+  @media (max-width: 350px) {
+    --name: 104px;
+    .axis { font-size: 0.6rem; }
+    button { font-size: 0.7rem; }
   }
 `;
 
@@ -1405,12 +1449,13 @@ export const CaseStudy = styled.article`
   padding: 3rem 1.5rem 5rem;
 
   ${backButton}
-  h1 { margin: 2.25rem 0 1.25rem; font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: 1.02; }
-  h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.1; }
-  section { margin-top: 5rem; }
+  /* The title stays smaller than the name on the home page and than the title of the Projects page. */
+  h1 { margin: 2.25rem 0 1.25rem; font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.1; }
+  h2 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; }
+  section { margin-top: clamp(4.5rem, 9vw, 7rem); }
   ul, ol { margin: 0; padding: 0; list-style: none; }
   .intro, .lead { font-size: 1.15rem; }
-  .meaning { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; }
+  .meaning { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; }
   .columns li a { text-decoration: underline; text-underline-offset: 3px; }
   .note { margin-top: 1rem; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
 
@@ -1430,7 +1475,7 @@ export const CaseStudy = styled.article`
     .play { position: absolute; inset: 0; display: grid; place-items: center; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
   }
 
-  .columns p + h2 { margin-top: 2.25rem; }
+  .columns p + h2 { margin-top: 3.5rem; }
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
@@ -1442,7 +1487,7 @@ export const CaseStudy = styled.article`
     dt { color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; font-weight: 500; }
     dd { margin: 0; font-weight: 600; }
     li { padding: 0.75rem 0; border-top: 1px solid ${props => props.theme.colors.border}; }
-    ul { margin-bottom: 2.5rem; }
+    ul { margin-bottom: 3.5rem; }
   }
 
   .tour {
@@ -1474,11 +1519,11 @@ export const CaseStudy = styled.article`
     gap: 1.5rem 2rem;
     margin-top: 2.5rem;
 
-    strong { display: block; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+    strong { display: block; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
   }
 
   .stat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0 0 1.5rem; font-size: 1.25rem; }
-  .stat strong { color: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; font-size: clamp(3.2rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .stat strong { color: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; font-size: clamp(2.75rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 
   .integrations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; margin-top: 2rem; }
   .integrations > div { padding: 1.5rem; border-radius: 20px; background: ${props => props.theme.colors.panel}; }

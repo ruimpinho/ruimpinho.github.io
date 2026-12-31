@@ -91,12 +91,12 @@ export default createGlobalStyle`
   }
 
   h1 {
-    font-size: 3.5rem;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
     margin: 1rem 0;
   }
 
   h2 {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
     margin: 1.5rem 0 1rem;
   }
 

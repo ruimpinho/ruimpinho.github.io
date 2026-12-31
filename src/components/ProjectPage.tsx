@@ -44,7 +44,7 @@ const ProjectPage: FC = () => {
             </div>
             <div>
               {about && <><h2>The project</h2><p>{about}</p></>}
-              <h2>What I did</h2>
+              <h2>Main responsibilities</h2>
               <ul>{did.map((item) => <li key={item}>{withLink(item)}</li>)}</ul>
               {result && <><h2>The result</h2><p>{result}</p></>}
               <div className="project-links">
