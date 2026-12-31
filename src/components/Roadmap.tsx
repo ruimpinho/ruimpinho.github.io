@@ -3,26 +3,25 @@ import { Link } from 'react-router-dom';
 import { RoadmapChart } from '../styles/components';
 import { Arrow } from './Icon';
 import useGoTo from '../utils/useGoTo';
-import { experience, methods, projects, slug } from '../content';
+import { experience, projects, slug } from '../content';
 
 const FIRST = 2017;
 const LAST = 2028; // the axis ends after 2027, the year in progress
 const position = (year: number) => ((year - FIRST) / (LAST - FIRST)) * 100;
 
-const span = (years: string, next = '') => {
+const span = (years: string) => {
   const [from, to] = years.split(' - ');
   const start = Number(from);
-  // Dates are in years, so the last year counts in full, unless the next part starts in that same year.
-  const end = to === 'Today' ? LAST : Number(to || from) + (to && next.startsWith(to) ? 0 : 1);
+  // Dates are in years, so the last year counts in full.
+  const end = to === 'Today' ? LAST : Number(to || from) + 1;
   // Bars shorter than two years carry their label outside.
   const label = end - start >= 2 ? '' : end === LAST ? 'before' : 'after';
   return { className: `bar ${label} ${to === 'Today' ? 'ongoing' : ''}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
 };
 
-const groups = [
+const groups: { label: string; path: string; items: { name: string; years: string; id: string; method?: string }[] }[] = [
   { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.company, years: job.years, id: slug(job.company) })) },
-  { label: 'Delivery', path: '/', items: methods.map(({ name, spans }) => ({ name, years: spans.join(', '), id: 'scrum' })) },
-  { label: 'Projects', path: '/projects', items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST).map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name) })) },
+  { label: 'Projects', path: '/projects', items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST).map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method })) },
 ];
 const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);
 
@@ -36,11 +35,15 @@ const Roadmap: FC = () => {
       </div>
       {groups.map(({ label, path, items }) => (
         <section key={label} className={label.toLowerCase()} aria-label={label}>
-          <h3>{label}</h3>
-          {items.map(({ name, years, id }) => (
-            <button key={name} type="button" onClick={() => goTo(path, id)} aria-label={`${name}, ${years}`}>
+          <div className="heading">
+            <h3>{label}</h3>
+            {/* The shape and colour of each project tell how it was delivered. */}
+            {label === 'Projects' && <p aria-hidden="true"><span className="waterfall"><i className="shape" />Waterfall</span><span className="agile"><i className="shape" />Agile</span></p>}
+          </div>
+          {items.map(({ name, years, id, method = '' }) => (
+            <button key={name} type="button" className={method.toLowerCase()} onClick={() => goTo(path, id)} aria-label={[name, years, method].filter(Boolean).join(', ')}>
               <span className="name">{name}</span>
-              <span className="lane">{years.split(', ').map((part, i, parts) => <span key={part} {...span(part, parts[i + 1])}><small>{part}</small></span>)}</span>
+              <span className="lane"><span {...span(years)}><i className="shape" /><small>{years}</small></span></span>
             </button>
           ))}
         </section>

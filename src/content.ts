@@ -164,12 +164,6 @@ export const scrum = {
   today: 'I have carried that knowledge and experience with me to this day. I treat each iteration as a step up in value, and keep Return on Investment (ROI) and stakeholder satisfaction as my priorities.',
 };
 
-// How the work was delivered over the years, for the roadmap.
-export const methods = [
-  { name: 'Waterfall', spans: ['2017 - 2021', '2021 - 2023'] },
-  { name: 'Agile and Scrum', spans: ['2019 - Today'] },
-];
-
 export const strengths = [
   {
     title: 'Global remote leadership',
@@ -259,6 +253,8 @@ export interface Phase { name: string; items: [string, string][] }
 interface Project {
   name: string;
   short?: string;
+  // How the work was delivered, for the roadmap.
+  method?: 'Waterfall' | 'Agile';
   year: string;
   text: string;
   note?: string;
@@ -306,7 +302,7 @@ export const rosePicture = { src: '/rose-stations.jpg', alt: 'The medical statio
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', method: 'Agile', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/ea-resources.jpg',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -343,7 +339,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (REDs)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/gired.jpg',
+    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/gired.jpg',
     logo: { image: '/logos/gired.png', background: '#fff' },
     mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -375,13 +371,13 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Smart Home Automations', short: 'Smart home', topics: ['IT', 'Smart home'], year: '2022 - Today', diagram: true,
+    name: 'Smart Home Automations', method: 'Agile', topics: ['IT', 'Smart home'], year: '2022 - Today', diagram: true,
     text: 'Home automation with a return for the people who live there. One simple interface runs the whole house, surplus solar power heats the water and charges the electric vehicle (EV), and local storage reduces monthly subscriptions. Planned, built and run on my own in two homes, with Home Assistant.',
     note: 'Personal project.',
     details: { facts: [], did: [] },
   },
   {
-    name: 'TWIN', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg', logo: { image: '/twin-cover.svg' },
+    name: 'TWIN', method: 'Waterfall', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg', logo: { image: '/twin-cover.svg' },
     seals: [{ image: '/funding/compete2020.png', alt: 'COMPETE 2020, Portugal 2020 and the European Regional Development Fund', width: 760, height: 77 }],
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
@@ -407,7 +403,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg',
+    name: 'BodyCare', method: 'Waterfall', topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
@@ -427,7 +423,7 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2021', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
+    name: 'LEAVES', method: 'Waterfall', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2021', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: 'Funded by the European AAL Programme: €2.5M, with nine partners from the Netherlands, Switzerland and Portugal.',
     seals: [{ image: '/funding/aal.png', alt: 'AAL Programme', width: 263, height: 124 }],
@@ -451,7 +447,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'ROSE', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
+    name: 'ROSE', method: 'Waterfall', featured: true, topics: ['IT', 'Healthcare', 'R&D', 'Robotics'], year: '2017 - 2020', video: 'b-PXUVOqjZY',
     gallery: [
       { src: '/rose-cover.jpg', alt: 'ROSE, Robot Sensing for Tele-Ecography' },
       { src: '/rose-video.jpg', alt: 'A doctor using the ROSE doctor station, with the ultrasound image on screen' },
@@ -492,7 +488,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'PhysioSensing', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
+    name: 'PhysioSensing', method: 'Waterfall', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
     logo: { image: '/logos/physiosensing.svg', background: '#fff' },
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',

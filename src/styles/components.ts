@@ -1089,7 +1089,8 @@ export const StrengthsGrid = styled.ul`
 `;
 
 export const RoadmapChart = styled.div`
-  --name: 230px;
+  --name: 246px;
+  view-timeline: --roadmap block;
   position: relative;
   padding: 1.5rem 2rem 2rem;
   border: 1px solid ${props => props.theme.colors.border};
@@ -1127,12 +1128,20 @@ export const RoadmapChart = styled.div`
     }
   }
 
-  h3 {
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
     margin: 0.75rem 0 0.4rem;
     color: ${props => props.theme.colors.textSecondary};
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0;
+
+    h3 { margin: 0; color: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0; }
+    p { display: flex; gap: 1.25rem; margin: 0; color: inherit; font-size: 0.8rem; }
+    span { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .shape { --tip: 5px; position: relative; width: 34px; height: 12px; border-radius: 3px; }
+    .agile .shape { background: repeating-linear-gradient(to right, #177A42 0 10px, transparent 10px 12px); }
   }
 
   button {
@@ -1172,64 +1181,35 @@ export const RoadmapChart = styled.div`
     align-items: center;
     padding: 0 0.6rem;
     border-radius: 7px;
-    background: ${props => props.theme.colors.textSecondary};
-    color: ${props => props.theme.colors.background};
+    color: #fff;
     transform-origin: left;
     transition: filter 0.2s ease;
   }
 
-  .roles .bar {
+  .shape {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     background: ${props => props.theme.colors.accent};
-    color: #fff;
   }
 
-  .delivery .bar {
+  /* Waterfall moves one way, from phase to phase. */
+  .waterfall .shape {
     background: #17708A;
-    color: #fff;
+    clip-path: polygon(0 0, calc(100% - var(--tip, 10px)) 0, 100% 50%, calc(100% - var(--tip, 10px)) 100%, 0 100%);
   }
 
-  /* Waterfall is drawn as phases that follow one another. */
-  .delivery button:first-of-type .bar {
-    --tip: 10px;
-    border-radius: 7px 0 0 7px;
-    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
-  }
-
-  .delivery button:first-of-type .bar + .bar {
-    margin-left: calc(3px - var(--tip));
-    /* The padding gives back the width lost by moving under the first phase. */
-    box-sizing: content-box;
-    padding: 0 calc(var(--tip) - 3px) 0 0;
-    border-radius: 0;
-    background: #1B7C99;
-    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
-  }
-
-  .delivery button:first-of-type .bar + .bar small { margin-left: calc(0.6rem + var(--tip)); }
+  /* Agile is drawn in short iterations, the first one as long as the dates. */
+  .agile .shape { background: linear-gradient(#177A42, #177A42) 0 0 / 92px 100% no-repeat, repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px); }
 
   /* What is still going on fades out, because it has no end yet. */
-  .bar.ongoing {
+  .ongoing .shape {
     -webkit-mask-image: linear-gradient(to right, #000 65%, rgba(0, 0, 0, 0.3));
     mask-image: linear-gradient(to right, #000 65%, rgba(0, 0, 0, 0.3));
   }
 
-  /* Agile work is drawn in short iterations. */
-  .delivery button:last-child .bar {
-    padding: 0;
-    overflow: visible;
-    background: repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px);
-  }
-
-  .delivery button:last-child .bar:not(.before):not(.after) small {
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    padding: 0 0.6rem;
-    border-radius: 7px 0 0 7px;
-    background: #177A42;
-  }
-
   .bar small {
+    position: relative;
     overflow: hidden;
     font-size: 0.75rem;
     font-weight: 600;
@@ -1247,10 +1227,6 @@ export const RoadmapChart = styled.div`
     left: auto;
   }
 
-  .delivery .before small {
-    display: none;
-  }
-
   button:hover { background: ${props => props.theme.colors.border}; }
 
   button:hover .bar {
@@ -1261,8 +1237,9 @@ export const RoadmapChart = styled.div`
     @supports (animation-timeline: view()) {
       .bar {
         animation: fill linear both;
-        animation-timeline: view();
-        animation-range: entry 0px entry 260px;
+        /* All bars follow the chart, so they are full before its title and frame fit on the screen. */
+        animation-timeline: --roadmap;
+        animation-range: entry 5% entry 55%;
       }
     }
   }
@@ -1301,9 +1278,10 @@ export const RoadmapChart = styled.div`
       border-radius: 5px;
     }
 
-    .delivery button:first-of-type .bar { --tip: 7px; }
+    .bar .shape { --tip: 7px; }
+    .agile .bar .shape { background: repeating-linear-gradient(to right, #177A42 0 12px, transparent 12px 14px); }
 
-    .bar small, .delivery button:last-child .bar small {
+    .bar small {
       display: none !important;
     }
   }
