@@ -29,6 +29,9 @@ Senior Technical Project Manager and Scrum Master. This is the personal website,
 
 ### Senior Project Manager, Sovos (2025 - 2026)
 
+- 40+ projects managed in total
+- 30+ overlapping projects
+- 10+ clients in parallel
 - Main point of contact for a portfolio of enterprise clients, with many subprojects active at the same time.
 - Led end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.
 - Led steering committees and handled client escalations.
@@ -58,6 +61,8 @@ Senior Technical Project Manager and Scrum Master. This is the personal website,
 
 ## Projects
 
+- [E-invoicing and tax compliance for enterprise clients](https://ruimpinho.github.io/projects/e-invoicing-projects-at-sovos) (2025 - 2026): At Sovos I led more than 40 projects for enterprise clients, with over 30 of them overlapping and more than 10 clients in parallel. I was their main point of contact.
+- [Release automation, Scrum and lower cloud costs](https://ruimpinho.github.io/projects/release-automation-at-broadvoice) (2021 - 2024): At Broadvoice I was the lead project manager of a release automation project, Scrum Master of the DevOps team and manager of a project to reduce operational costs, all for a cloud contact center platform.
 - [Ecossistema de Aprendizagem (EA)](https://ruimpinho.github.io/projects/ecossistema-de-aprendizagem) (2026 - Today): National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and align its stakeholders with the technical team.
 - [Recursos Educativos Digitais (REDs)](https://ruimpinho.github.io/projects/recursos-educativos-digitais-reds) (2026 - Today): Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem (EA). The public specification calls for 2,290 learning sequences.
 - [TWIN](https://ruimpinho.github.io/projects/twin) (2021 - 2023): Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.
@@ -66,6 +71,11 @@ Senior Technical Project Manager and Scrum Master. This is the personal website,
 - [ROSE](https://ruimpinho.github.io/projects/rose) (2017 - 2020): Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.
 - [PhysioSensing](https://ruimpinho.github.io/projects/physiosensing) (2017 - 2021): Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.
 - [ABB Ball Dealer](https://ruimpinho.github.io/projects/abb-ball-dealer) (2013 - 2014): University project: user interface in C# to control an ABB robot.
+
+## Publications
+
+- [Soft contact lenses with improved oxygen capacity](https://estudogeral.uc.pt/handle/10316/36257): Master's thesis, University of Coimbra, 2015
+- [Covid-19 and telemedicine: the future of global healthcare](https://sensingfuture.com/en/blog/covid-19-and-telemedicine-the-future-of-global-healthcare/): article for Sensing Future Technologies, 2020
 
 ## Certifications
 
