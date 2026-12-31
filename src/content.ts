@@ -327,7 +327,7 @@ export const projects: Project[] = [
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
     moreLinks: [{ label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/244023-2025' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Platform', 'Open edX courses, prepared in Studio, its content management system (CMS)'], ['Technologies', 'Next.js, React, Tailwind CSS, JavaScript and HTML'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Platform', 'Open edX'], ['Technologies', 'Next.js, React, Tailwind CSS, JavaScript and HTML'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside REDs, its sister project with the interactive resources.',
         'Align all the project\'s stakeholders with the technical team, from analysis to implementation.',
@@ -364,7 +364,7 @@ export const projects: Project[] = [
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
     moreLinks: [{ label: 'Public specification', url: RED_SPEC }, { label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/104202-2026' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Platform', 'Open edX: the LMS for students and Studio, its content management system (CMS)'], ['Technologies', 'Python, Django, JavaScript, jQuery, Backbone.js, HTML and CSS'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Platform', 'Open edX'], ['Technologies', 'Python, Django, JavaScript, jQuery, Backbone.js, HTML and CSS'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
         'Coordinate the stakeholders and keep the work aligned with the goals of the contract.',
@@ -571,18 +571,15 @@ export const projects: Project[] = [
 
 export const smartHome = {
   roi: { value: '3x', text: 'Estimated improvement in the ROI of solar panels' },
-  roiNote: 'Estimate for a home that buys a lot of energy from the grid and charges the EV and heats the water at night. The share of solar energy used at home goes from about 25% to about 75%.',
   day: {
     before: 'The EV charges at a fixed 5 A and the water heater starts at 10:00, whatever the sun does. Everything above the line is bought from the grid.',
     after: 'The water heater works when the sun allows it, and the EV takes what is left. It charges with fewer amps when a cloud passes, pauses while the oven is on, and speeds up again afterwards.',
-    note: 'A simulation of the same day with the rules of my automation, in watts. The water needs the same energy in both cases, about 2 kWh.',
+    note: 'The chart simulates one day with the rules of my automation, in watts. The 3x is an estimate for a home that charges the EV and heats the water at night: the share of solar energy used at home goes from about 25% to about 75%.',
   },
   facts: [['2022', 'year I started'], ['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   returns: [
-    { name: 'More from the solar investment', text: 'Surplus power heats the water and charges the EV first, so the house buys less from the grid with the same panels.' },
-    { name: 'Fewer monthly subscriptions', text: 'Most of the information is stored and processed at home, in a small home lab, instead of in paid external services.' },
-    { name: 'Easy and fun to use', text: 'One clear interface replaces a separate app for each brand, so everyone at home can use it.' },
-    { name: 'Investment in stages', text: 'A test in a virtual machine came first, at no extra cost. Dedicated hardware came only once the idea had proved useful.' },
+    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption and adjusts the water heater and the EV.' },
+    { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time.' },
   ],
   phases: [
     { name: 'Conception & Initiation', items: [['Prove it works', 'Home Assistant in a virtual machine (UTM on macOS), at no extra cost.'], ['Define the scope', 'Lower energy costs and one simple interface.']] },
@@ -631,11 +628,10 @@ export const smartHome = {
     { name: 'Energy charts', image: '/smart-home/charts.jpg', text: 'Consumption follows the sun, and net metering tends to zero.' },
   ],
   together: [
-    { name: 'Many brands, one system', text: 'Lights, plugs, appliances, speakers, TV, energy meters, solar panels and the EV all work from the same interface.' },
+    { name: 'Many brands, one interface', text: 'Lights, appliances, speakers, TV, energy meters, solar panels and the EV work together, without a separate app for each brand.' },
     { name: 'Comfort in every room', text: 'Each room has its own lights, with brightness and colour temperature, from the dashboard or a remote.' },
-    { name: 'A decision every 15 seconds', text: 'The main automation compares solar production with consumption. The water heater comes first, and the EV takes the rest.' },
     { name: 'Messages that matter', text: 'My phone tells me when the water is hot, and warns me in the afternoon if it is not.' },
-    { name: 'Built to be stable', text: 'Minimum on and off times stop devices from switching all the time.' },
+    { name: 'Fewer monthly subscriptions', text: 'Most of the information is stored and processed at home, in a small home lab, instead of in paid external services.' },
   ],
 };
 

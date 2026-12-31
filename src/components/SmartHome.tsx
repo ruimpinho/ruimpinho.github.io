@@ -28,8 +28,9 @@ const SmartHome: FC = () => {
       <section>
         <h2>Automated ROI for your solar installation</h2>
         <p className="stat"><strong>{smartHome.roi.value}</strong>{smartHome.roi.text}</p>
+        <DayChart />
         <ul className="split">{returns.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
-        <p className="note">{smartHome.roiNote}</p>
+        <p className="note">{smartHome.day.note}</p>
       </section>
 
       <section>
@@ -69,10 +70,7 @@ const SmartHome: FC = () => {
 
       <section>
         <h2>Everything works together</h2>
-        <p className="lead">Home Assistant brings all the devices into one system that decides, acts and keeps me informed.</p>
         <ul className="split">{together.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
-        <DayChart />
-        <p className="note">{smartHome.day.note}</p>
       </section>
 
       <dialog ref={dialog} className="lightbox" aria-label={open.name} onClick={() => dialog.current?.close()}>

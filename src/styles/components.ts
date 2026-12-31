@@ -497,12 +497,10 @@ export const ContactIntro = styled.div`
   text-align: center;
 
   p {
+    max-width: 700px;
+    margin-inline: auto;
+    text-wrap: balance;
     font-size: 1.1rem;
-  }
-  .available {
-    margin-bottom: 0.5rem;
-    color: ${props => props.theme.colors.text};
-    font-weight: 600;
   }
 `;
 
