@@ -34,7 +34,7 @@ const DayChart: FC = () => {
 
   return (
     <figure className="chart" ref={figure}>
-      <h3>A summer day with passing clouds</h3>
+      <h3>A simulated summer day with passing clouds</h3>
       <div className="switch" role="group" aria-label="Compare the same day">
         <button type="button" aria-pressed={!automated} onClick={() => choose(false)}>Before</button>
         <button type="button" aria-pressed={automated} onClick={() => choose(true)}>After</button>

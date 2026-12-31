@@ -420,7 +420,7 @@ export const projects: Project[] = [
   },
   {
     name: 'BodyCare', method: 'Waterfall', ends: 2021.5, topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg', alt: 'A bed with a sensor mat under the pillow, shown at a technology fair',
-    text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
+    text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, one of 6 selected from 43 eligible projects across Europe, then managed the project and coordinated its stakeholders.',
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
@@ -574,7 +574,6 @@ export const smartHome = {
   day: {
     before: 'The EV charges at a fixed 5 A and the water heater starts at 10:00, whatever the sun does. Everything above the line is bought from the grid.',
     after: 'The water heater works when the sun allows it, and the EV takes what is left. It charges with fewer amps when a cloud passes, pauses while the oven is on, and speeds up again afterwards.',
-    note: 'The chart simulates one day with the rules of my automation, in watts. The 3x is an estimate for a home that charges the EV and heats the water at night: the share of solar energy used at home goes from about 25% to about 75%.',
   },
   facts: [['2022', 'year I started'], ['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   returns: [

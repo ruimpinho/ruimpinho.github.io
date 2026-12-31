@@ -30,7 +30,6 @@ const SmartHome: FC = () => {
         <p className="stat"><strong>{smartHome.roi.value}</strong>{smartHome.roi.text}</p>
         <DayChart />
         <ul className="split">{returns.map(({ name, text }) => <li key={name}><strong>{name}</strong>{text}</li>)}</ul>
-        <p className="note">{smartHome.day.note}</p>
       </section>
 
       <section>
