@@ -6,6 +6,7 @@ import { ThemeContext } from 'styled-components';
 import Home from './Home';
 import About from './About';
 import Contact from './Contact';
+import Logo from './Logo';
 import ProjectPage from './ProjectPage';
 import Projects from './Projects';
 import NavItem from './NavItem';
@@ -86,7 +87,7 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
         <Navbar aria-label="Main" variant={title === 'dark' ? 'dark' : 'light'} expand="md" fixed="top" expanded={expanded} onToggle={() => setExpanded(!expanded)}>
           <Container>
             <Navbar.Brand as={Link} to="/" onClick={close}>
-              <img src="/logo.svg" width="38" height="38" alt="" className="me-2" />
+              <Logo />
               Rui Pinho
             </Navbar.Brand>
             <div className="nav-tools d-flex align-items-center gap-2 order-md-3">

@@ -23,7 +23,7 @@ export const pages: Page[] = [
   {
     path: '/contact',
     title: `Contact | ${name}, remote from Portugal`,
-    description: 'Contact Rui Pinho, Senior Technical Project Manager in Portugal, for remote full-time roles or B2B contracts with companies worldwide.',
+    description: 'Contact Rui Pinho, Senior Technical Project Manager in Portugal, about international projects, remotely and with companies worldwide.',
   },
   { path: '/projects', title: `Projects and experience | ${name}`, description: 'National education platforms, hybrid cloud, robotics and medical technology: the projects Rui Pinho led, with his role, budget, partners and results.' },
   ...[...projects, ...unlisted].map((project) => ({

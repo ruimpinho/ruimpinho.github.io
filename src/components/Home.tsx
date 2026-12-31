@@ -8,7 +8,7 @@ import Clients from './Clients';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Stats from './Stats';
-import { availability, summary, experience, slug } from '../content';
+import { summary, experience, slug } from '../content';
 import nameGlow from '../utils/nameGlow';
 import ruipic from '../portrait.jpg';
 import newTab from '../utils/newTab';
@@ -20,10 +20,10 @@ const Home: FC = () => (
       <h1 {...nameGlow}><span>Rui Pinho</span></h1>
       <h2>Senior Technical Project Manager</h2>
       <p>{summary}</p>
-      <p className="available">{availability}</p>
       <Actions>
-        <Link className="primary" to="/projects">Main projects</Link>
-        <Link className="quiet" to="/contact">Contact me</Link>
+        <Link to="/about">About</Link>
+        <Link to="/projects">Main projects</Link>
+        <Link to="/contact">Contact me</Link>
       </Actions>
     </HeroSection>
     <Stats />

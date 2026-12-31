@@ -39,7 +39,6 @@ export const HeroSection = styled.section`
     > :nth-child(3) { animation-delay: 0.14s; }
     > :nth-child(4) { animation-delay: 0.2s; }
     > :nth-child(5) { animation-delay: 0.26s; }
-    > :nth-child(6) { animation-delay: 0.32s; }
 
     /* The hero steps back as the page scrolls. */
     @supports (animation-timeline: scroll()) {
@@ -102,17 +101,12 @@ export const HeroSection = styled.section`
     }
   }
 
-  p:not(.available) { margin-bottom: 1rem; }
-  .available { color: ${props => props.theme.colors.text}; font-size: 1.05rem; font-weight: 600; }
-
   /* On a phone, the buttons fit on the first screen. */
   @media (max-width: 480px) {
     padding: 0 0 1.5rem;
     h1 { margin-bottom: 0.75rem; }
     h2 { margin-bottom: 0.75rem; }
-    p { font-size: 1.1rem; line-height: 1.6; }
-    p:not(.available) { margin-bottom: 0.75rem; }
-    .available { margin-bottom: 1.25rem; font-size: 1rem; }
+    p { margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.6; }
   }
 `;
 
@@ -768,8 +762,17 @@ export const Actions = styled.div`
   a {
     padding: 0.7rem 1.6rem;
     border-radius: 12px;
-    border: 1px solid ${props => props.theme.colors.accent};
+    border: 1px solid ${props => props.theme.colors.border};
+    background: ${props => props.theme.colors.panel};
+    color: ${props => props.theme.colors.text};
+    transition: border-color 0.2s;
     font-weight: 600;
+  }
+
+  /* The three buttons stay in one row on a phone. */
+  @media (max-width: 480px) {
+    gap: 0.5rem;
+    a { padding: 0.7rem 0.75rem; font-size: 0.95rem; }
   }
 
   a svg {
@@ -779,16 +782,7 @@ export const Actions = styled.div`
 
   a .arrow { margin: 0 0 0 0.5rem; vertical-align: 0; }
 
-  a.primary {
-    border-color: #1f5fd6;
-    background: #1f5fd6;
-    color: white;
-  }
-
-  a.quiet {
-    border-color: ${props => props.theme.colors.border};
-    color: ${props => props.theme.colors.text};
-  }
+  a:hover { border-color: ${props => props.theme.colors.accent}; }
 `;
 
 export const Columns = styled.div`

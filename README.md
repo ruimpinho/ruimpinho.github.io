@@ -2,7 +2,7 @@
 
 Source of my portfolio: **[ruimpinho.github.io](https://ruimpinho.github.io)**
 
-I lead IT, e-invoicing and EU co-funded projects from kick-off to go-live, with distributed, cross-functional teams. I am based in Portugal, have worked remotely with international teams since 2019, and am open to full-time roles or B2B contracts.
+I lead IT, e-invoicing and co-funded projects from kick-off to go-live, with distributed, cross-functional teams. I am based in Portugal and have worked remotely with international teams since 2019.
 
 ## Start here
 

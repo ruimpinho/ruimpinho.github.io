@@ -273,6 +273,8 @@ export default createGlobalStyle`
   html.still { scroll-behavior: auto; }
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 
+  .navbar .logo .inner { stroke: ${props => props.theme.colors.accent}; }
+
   /* On paper everything is in its final state, with the colours of the bars and without the controls. */
   @media print {
     *, *::before, *::after { animation: none !important; transition: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }

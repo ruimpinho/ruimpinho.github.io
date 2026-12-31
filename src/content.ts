@@ -3,9 +3,7 @@
 export const yearsOfExperience = new Date().getFullYear() - 2017;
 
 export const summary =
-  `I lead IT, e-invoicing and EU co-funded projects from kick-off to go\u2011live, with distributed, cross-functional teams and both Agile and Waterfall delivery. ${yearsOfExperience} years of experience, based in Portugal and working remotely with international teams since 2019.`;
-
-export const availability = 'Available for remote roles, full-time or B2B';
+  `I lead IT, e-invoicing and co-funded projects from kick-off to go\u2011live, with distributed, cross-functional teams and both Agile and Waterfall delivery. ${yearsOfExperience} years of experience, based in Portugal and working remotely with international teams since 2019.`;
 
 export const aboutMe = [
   "I'm Rui, based in the north of Portugal. I have always been passionate about technology, and what I enjoy most is using it to build things that make people's lives a little better.",
@@ -42,10 +40,10 @@ export const experience: Job[] = [
   {
     years: '2026 - Today', begins: 2026.5, role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
-      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
+      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources. Both are based on Open edX.',
       'Aligning all the project\'s stakeholders with the technical team, from analysis to implementation.',
       'Running both projects with full ownership, and reporting directly to C-level management.',
-      'Leveraging AI tools to increase my productivity and output in the day-to-day management of both projects.',
+      'Leveraging AI tools to increase team and stakeholder productivity.',
     ],
     media: [
       { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
@@ -220,7 +218,7 @@ export const tools = {
   text: 'Technology changes fast, and I keep up with it. I follow the latest AI models closely, test them early in real project work and keep what improves the result. I settle quickly into new teams, tools and industries, take ownership from day one, and keep management informed with clear, well-documented results.',
   rows: [
     [
-      ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Miro', 'miro'], ['Trello', 'trello'],
+      ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Kimi', 'kimi'], ['Grok', 'grok'], ['Ollama', 'ollama'], ['Miro', 'miro'], ['Trello', 'trello'],
       ['Microsoft 365', 'microsoft'], ['Power BI', 'powerbi'], ['Salesforce', 'salesforce'], ['Odoo', 'odoo'], ['Grafana', 'grafana'],
       ['Docker', 'docker'], ['Kubernetes', 'kubernetes'], ['AWS', 'amazonaws'], ['Azure', 'microsoftazure'],
     ],
@@ -329,7 +327,7 @@ export const projects: Project[] = [
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
     moreLinks: [{ label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/244023-2025' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Technology', 'Open edX'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside REDs, its sister project with the interactive resources.',
         'Align all the project\'s stakeholders with the technical team, from analysis to implementation.',
@@ -366,7 +364,7 @@ export const projects: Project[] = [
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
     moreLinks: [{ label: 'Public specification', url: RED_SPEC }, { label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/104202-2026' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Technology', 'Open edX'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
         'Coordinate the stakeholders and keep the work aligned with the goals of the contract.',

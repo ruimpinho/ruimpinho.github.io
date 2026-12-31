@@ -67,7 +67,7 @@ const Contact: FC = () => {
           <dd>
             <ul>
               <li>Leading international, distributed teams remotely since 2019.</li>
-              <li>Open to full-time roles and B2B contracts with companies worldwide.</li>
+              <li>Open to conversations about international projects, with companies worldwide.</li>
             </ul>
           </dd>
         </div>
