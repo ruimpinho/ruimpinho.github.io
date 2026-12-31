@@ -4,6 +4,7 @@ import { NextPage, PageContainer, HeroSection, TimelineSection, TimelineItem, Ac
 import ExperienceBullet from './ExperienceBullet';
 import SiteLink from './SiteLink';
 import { Arrow } from './Icon';
+import Clients from './Clients';
 import Roadmap from './Roadmap';
 import Scrum from './Scrum';
 import Stats from './Stats';
@@ -47,20 +48,7 @@ const Home: FC = () => (
             <a href={job.url} {...newTab}>{job.company}</a>
             {job.facts && <Scale>{job.facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</Scale>}
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
-            {job.clients && (
-              <div className="clients">
-                <small>Clients I delivered for at Sovos</small>
-                <ul>
-                  {job.clients.map(({ name, logo, width, height, tone }) => (
-                    <li key={name} title={name}>
-                      {logo
-                        ? <span className="logo" role="img" aria-label={name} style={{ width, height, WebkitMaskImage: `url(/clients/${logo})`, maskImage: `url(/clients/${logo})`, '--tone': tone } as React.CSSProperties} />
-                        : name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {job.clients && <Clients label={`Clients I delivered for at ${job.company}`} clients={job.clients} />}
             {job.media && (
               <div className="media">
                 {job.media.map(({ label, image, url }) => (

@@ -41,7 +41,7 @@ const Projects: FC = () => {
   return (
     <PageContainer>
       <TimelineSection id="projects">
-        <h1>Projects</h1>
+        <h1>Projects and experience</h1>
         <Chips role="group" aria-label="Filter projects by topic">
           {topics.map((name) => (
             <button key={name} type="button" aria-pressed={name === topic} onClick={() => filter(name)}>{name}</button>

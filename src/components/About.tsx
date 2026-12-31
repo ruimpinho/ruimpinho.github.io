@@ -33,9 +33,14 @@ const About: FC = () => {
       </TimelineSection>
 
       <Panel as={Columns}>
-        <section id="skills">
+        <section id="skills" className="skills">
           <h2>Skills</h2>
-          {skills.map(([name, level]) => <Level key={name} name={name} level={level} />)}
+          {skills.map(({ area, items }) => (
+            <React.Fragment key={area}>
+              <h3>{area}</h3>
+              <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </React.Fragment>
+          ))}
         </section>
         <section id="languages">
           <h2>Languages</h2>

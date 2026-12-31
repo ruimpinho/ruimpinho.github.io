@@ -247,42 +247,6 @@ export const TimelineItem = styled.div`
       margin-top: 0;
     }
 
-    .clients {
-      margin-top: 1.25rem;
-      color: ${props => props.theme.colors.textSecondary};
-
-      ul {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1rem 1.75rem;
-        margin: 0.75rem 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      li {
-        display: flex;
-        margin: 0;
-        font-size: 0.95rem;
-        font-weight: 600;
-        line-height: 1.2;
-      }
-
-      .logo {
-        background: currentColor;
-        opacity: 0.8;
-        transition: background-color 0.25s, opacity 0.25s;
-        -webkit-mask: center / contain no-repeat;
-        mask: center / contain no-repeat;
-      }
-
-      li:hover .logo {
-        background: var(--tone, ${props => props.theme.colors.text});
-        opacity: 1;
-      }
-    }
-
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -834,6 +798,26 @@ export const Columns = styled.div`
 
   h2.spaced {
     margin-top: 3rem;
+  }
+
+  .skills h3 {
+    margin: 1.75rem 0 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .skills h2 + h3 {
+    margin-top: 0;
+  }
+
+  .skills ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills li {
+    margin: 0 0 0.45rem;
+    line-height: 1.5;
   }
 `;
 
@@ -1662,4 +1646,40 @@ export const Scale = styled.ul`
   &&&& li { margin: 0; padding: 0; border: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; line-height: 1.4; }
   &&&& li::before { content: none; }
   strong { display: block; color: ${props => props.theme.colors.text}; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.2; }
+`;
+
+export const ClientLogos = styled.div`
+  margin-top: 1.25rem;
+  color: ${props => props.theme.colors.textSecondary};
+
+  &&& ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &&& li {
+    display: flex;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .logo {
+    background: currentColor;
+    opacity: 0.8;
+    transition: background-color 0.25s, opacity 0.25s;
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+  }
+
+  li:hover .logo {
+    background: var(--tone, ${props => props.theme.colors.text});
+    opacity: 1;
+  }
 `;

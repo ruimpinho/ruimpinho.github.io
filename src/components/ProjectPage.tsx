@@ -2,13 +2,14 @@ import React, { FC } from 'react';
 import { Link, Redirect, useParams } from 'react-router-dom';
 import { CaseStudy } from '../styles/components';
 import { Arrow, BackArrow } from './Icon';
+import Clients from './Clients';
 import Gallery from './Gallery';
 import Phases from './Phases';
 import ProjectEnd from './ProjectEnd';
 import SmartHome from './SmartHome';
 import Video from './Video';
 import VideoWall from './VideoWall';
-import { projects, slug } from '../content';
+import { experience, projects, slug, unlisted } from '../content';
 import newTab from '../utils/newTab';
 
 // One page per project, opened from its card.
@@ -16,11 +17,12 @@ const ProjectPage: FC = () => {
   const { id } = useParams<{ id: string }>();
   // The project was called RED before, so its old address still works.
   if (id === 'recursos-educativos-digitais-red') return <Redirect to={`/projects/${id}s`} />;
-  const project = projects.find(({ name }) => slug(name) === slug(id));
+  const project = [...projects, ...unlisted].find(({ name }) => slug(name) === slug(id));
   if (!project) return <Redirect to="/" />;
 
   const { facts, about, did, result } = project.details;
   const { mention } = project;
+  const clients = experience.find(({ company }) => company === project.clientsOf)?.clients;
   const withLink = (item: string) => {
     if (!mention || !item.includes(mention.words)) return item;
     const [before, after] = item.split(mention.words);
@@ -43,10 +45,11 @@ const ProjectPage: FC = () => {
               {project.seals && <div className="seals">{project.seals.map(({ image, alt, width, height, background }) => <img key={image} src={image} alt={alt} width={width} height={height} style={{ background }} loading="lazy" />)}</div>}
             </div>
             <div>
-              {about && <><h2>The project</h2><p>{about}</p></>}
+              {about && <><h2>{unlisted.includes(project) ? 'The work' : 'The project'}</h2><p>{about}</p></>}
               <h2>Main responsibilities</h2>
               <ul>{did.map((item) => <li key={item}>{withLink(item)}</li>)}</ul>
               {result && <><h2>The result</h2><p>{result}</p></>}
+              {clients && <Clients label={`Clients I delivered for at ${project.clientsOf}`} clients={clients} />}
               <div className="project-links">
                 {project.url && <a href={project.url} {...newTab}>{project.linkLabel}<Arrow /></a>}
                 {project.moreLinks?.map(({ label, url }) => <a key={url} href={url} {...newTab}>{label}<Arrow /></a>)}

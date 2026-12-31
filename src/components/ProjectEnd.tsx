@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ProjectLinks } from '../styles/components';
 import { Arrow, BackArrow } from './Icon';
-import { projects, slug } from '../content';
+import { projects, slug, unlisted } from '../content';
 
 type Project = typeof projects[number];
 
@@ -12,14 +12,14 @@ const companyOf = ({ details }: Project) => details.facts.find(([label]) => labe
 // The oldest project has no next one.
 const related = (name: string): [string, Project[]] => {
   const index = projects.findIndex((project) => project.name === name);
-  const project = projects[index];
+  const project = projects[index] || unlisted.find((draft) => draft.name === name)!;
   const sister = projects.find((other) => other.name === project.mention?.project);
   if (sister) return ['Sister project', [sister]];
 
   const company = companyOf(project);
   const others = projects.filter((other) => company && other !== project && companyOf(other) === company);
   if (others.length) return [`Other projects I worked on at ${company}`, others];
-  return ['Next project', projects.slice(index + 1, index + 2)];
+  return ['Next project', index < 0 ? [] : projects.slice(index + 1, index + 2)];
 };
 
 const ProjectEnd: FC<{ name: string }> = ({ name }) => {

@@ -184,18 +184,34 @@ export const strengths = [
 ];
 
 // Levels go from 1 to 5.
-export const skills: [string, number][] = [
-  ['Project & stakeholder management', 5],
-  ['Agile, Scrum, Waterfall and the SAFe mindset', 5],
-  ['Risk and budget management', 4],
-  ['Functional analysis, requirements and specifications', 4],
-  ['Atlassian Jira, Confluence, Miro, Trello', 5],
-  ['AI for productivity and automation: Claude, ChatGPT', 4],
-  ['Salesforce, Odoo and other CRMs', 4],
-  ['Microsoft Project, SharePoint, Power BI', 4],
-  ['Git, GitHub, Xcode, macOS, Windows, Linux', 3],
-  ['HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React', 3],
-  ['SQL, C#, WPF, Python, Arduino', 2],
+export const skills: { area: string; items: string[] }[] = [
+  {
+    area: 'Lead',
+    items: [
+      'Project and stakeholder management',
+      'Agile, Scrum, Waterfall and the SAFe mindset',
+      'Risk, scope and budget management',
+      'Steering committees and client escalations',
+    ],
+  },
+  {
+    area: 'Deliver',
+    items: [
+      'Functional analysis, requirements and specifications',
+      'User acceptance testing (UAT), go-live and hypercare',
+      'Jira, Confluence, Miro, Trello, Microsoft Project',
+      'Salesforce, Odoo, SharePoint, Power BI',
+    ],
+  },
+  {
+    area: 'Technical fluency',
+    items: [
+      'AI for productivity and automation: Claude, ChatGPT',
+      'Cloud and DevOps: Docker, Kubernetes, AWS, Azure, CI/CD, GitHub',
+      'Web: HTML, CSS, JavaScript, TypeScript, React',
+      'Also: SQL, C#, WPF, Python, Arduino',
+    ],
+  },
 ];
 
 // Each icon is a symbol in public/tools.svg.
@@ -275,6 +291,8 @@ interface Project {
   // Logos of the funding programmes, clients and companies, below the facts.
   seals?: { image: string; alt: string; width: number; height: number; background?: string }[];
   phases?: Phase[];
+  // Shows the client logos of this company, from the experience.
+  clientsOf?: string;
   diagram?: boolean;
   title?: string;
   // What the letters of the name stand for.
@@ -623,6 +641,48 @@ export const smartHome = {
 };
 
 // Small things built to learn or to try an idea. The code is private, so they only show pictures.
+// Drafts: these pages open only from their address. No page, menu, search or sitemap leads to them.
+// To show one, move it to the projects above.
+export const unlisted: Project[] = [
+  {
+    name: 'E-invoicing projects at Sovos', topics: [], year: '2025 - 2026',
+    title: 'E-invoicing and tax compliance for enterprise clients',
+    text: 'At Sovos I led more than 40 projects for enterprise clients, with over 30 of them overlapping and more than 10 clients in parallel. I was their main point of contact.',
+    clientsOf: 'Sovos',
+    details: {
+      facts: [['Role', 'Senior Project Manager'], ['Company', 'Sovos'], ['Period', '2025 - 2026'], ['Projects', '40+ in total, 30+ overlapping'], ['Clients', '10+ in parallel'], ['Location', 'Remote']],
+      about: 'Sovos is a US-based software company for tax compliance and e-invoicing. Its clients connect their ERP systems to the platform and have to follow local and international rules. My work was to bring those projects live, with many subprojects active at the same time.',
+      did: [
+        'Main point of contact for a portfolio of enterprise clients.',
+        'Led most projects from kick-off to closure, managing scope, timelines, budget and risks.',
+        'Led steering committees and handled client escalations.',
+        'Coordinated user acceptance testing (UAT), go-live and hypercare.',
+        'Delivered ERP integrations in line with local and international regulatory requirements.',
+        'Mentored junior project managers and drove continuous process improvement.',
+      ],
+    },
+  },
+  {
+    name: 'Release automation at Broadvoice', topics: [], year: '2021 - 2024',
+    title: 'Release automation, Scrum and lower cloud costs',
+    text: 'At Broadvoice I was the lead project manager of a release automation project, Scrum Master of the DevOps team and manager of a project to reduce operational costs, all for a cloud contact center platform.',
+    image: '/agile-scrum.svg', alt: 'A board with three columns of tasks',
+    details: {
+      facts: [['Role', 'IT Project Manager and Scrum Master'], ['Company', 'Broadvoice'], ['Period', '2021 - 2024'], ['Product', 'Cloud contact center platform (CCaaS)'], ['Technologies', 'Docker, Kubernetes, AWS, Microsoft Azure, CI/CD, GitHub, Grafana'], ['Location', 'Remote, across several time zones']],
+      about: 'Broadvoice is a US-based cloud communications and contact center company. I worked on three fronts there: release new versions with fewer manual steps and fewer dependencies between teams, keep the DevOps team moving, and match the infrastructure to what each client needs.',
+      did: [
+        'Release automation: fewer manual steps and team dependencies, automated QA tests, and deployments connected to GitHub and Jira.',
+        'Scrum Master of the DevOps team and of the architecture sprints: daily stand-ups, sprint reviews, retrospectives and Agile Poker to prioritise tickets.',
+        'Cost reduction: databases and pods that scale up or down to what each client needs.',
+        'Coordinated external development with outsourcing partners and wrote requests for proposals (RFPs).',
+        'Wrote product requirements (PRDs) and helped the whole company adopt one simple Confluence structure of initiatives, epics and stories.',
+        'Presented team performance to the leadership every quarter.',
+      ],
+      result: 'Customer clusters on several clouds moved to the new stable and latest releases.',
+    },
+  },
+];
+
 export const petProjects = {
   name: 'Small pet projects', year: '2021 - 2026',
   text: 'Small things I built to learn or to try an idea: a car marketplace prototyped with AI (Next.js, Supabase and Stripe), earlier personal websites (React, SCSS, HTML and CSS), minigames, and some game mods and tweaks.',

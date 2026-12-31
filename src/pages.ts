@@ -1,4 +1,4 @@
-import { projects, slug } from './content';
+import { projects, slug, unlisted } from './content';
 
 export interface Page { path: string; title: string; description: string; hidden?: boolean }
 
@@ -18,18 +18,18 @@ export const pages: Page[] = [
   {
     path: '/about',
     title: `Skills, tools and education | ${name}`,
-    description: 'Project, stakeholder and budget management skills, AI tools, certifications and technical background of Rui Pinho, Senior Technical Project Manager.',
+    description: 'How Rui Pinho leads and delivers software projects: stakeholder, risk and budget management, Agile and Waterfall, AI tools and a technical background.',
   },
   {
     path: '/contact',
     title: `Contact | ${name}, remote from Portugal`,
     description: 'Contact Rui Pinho, Senior Technical Project Manager in Portugal, for remote full-time roles or B2B contracts with companies worldwide.',
   },
-  { path: '/projects', title: `Projects | ${name}`, description: 'Projects led by Rui Pinho in education, cloud, healthcare, research and robotics.' },
-  ...projects.map((project) => ({
+  { path: '/projects', title: `Projects and experience | ${name}`, description: 'National education platforms, hybrid cloud, robotics and medical technology: the projects Rui Pinho led, with his role, budget, partners and results.' },
+  ...[...projects, ...unlisted].map((project) => ({
     path: `/projects/${slug(project.name)}`,
     title: `${project.title || project.name} | ${name}`,
     description: short(project.text),
-    hidden: project.diagram,
+    hidden: project.diagram || unlisted.includes(project),
   })),
 ];
