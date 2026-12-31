@@ -6,7 +6,7 @@ import useGoTo from '../utils/useGoTo';
 import { experience, methods, projects, slug } from '../content';
 
 const FIRST = 2017;
-const LAST = 2027;
+const LAST = 2028; // the axis ends after 2027, the year in progress
 const position = (year: number) => ((year - FIRST) / (LAST - FIRST)) * 100;
 
 const span = (years: string) => {
@@ -47,8 +47,7 @@ const Roadmap: FC = () => {
       ))}
       {/* The next line of the plan, still open. */}
       <Link className="stop" to="/contact">
-        <span className="name">Next stop</span>
-        <span className="open"><span aria-hidden="true">☕</span>Your project?<Arrow /></span>
+        <span aria-hidden="true">☕</span>Next stop: your project?<Arrow />
       </Link>
     </RoadmapChart>
   );

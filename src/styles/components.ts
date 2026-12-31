@@ -612,6 +612,14 @@ export const ContactCard = styled.form`
   }
   textarea { resize: vertical; }
 
+  .whatsapp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.35rem 1rem; font-weight: 600; }
+  .whatsapp > span { grid-column: 1 / -1; }
+  .whatsapp select { text-overflow: ellipsis; }
+  .number { display: flex; border: 1px solid ${props => props.theme.colors.textSecondary}; border-radius: 8px; background: ${props => props.theme.colors.background}; }
+  .number:focus-within { outline: 2px solid ${props => props.theme.colors.accent}; outline-offset: 1px; }
+  .number span { align-self: center; padding-left: 0.8rem; color: ${props => props.theme.colors.textSecondary}; font-weight: 400; }
+  .number input { flex: 1; min-width: 0; min-height: 44px; padding-left: 0.5rem; border: 0; background: none; outline: none; }
+
   .trap { position: absolute; left: -9999px; width: 1px; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
   .send p { flex: 1 1 260px; margin: 0; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
@@ -631,7 +639,10 @@ export const ContactCard = styled.form`
   button.leaving svg { transform: translate(14px, -14px); opacity: 0; transition: transform 0.6s ease-in, opacity 0.6s ease-in; }
   button:disabled { opacity: 0.6; }
 
-  @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+    .whatsapp { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  }
 `;
 
 export const AboutMe = styled(TimelineSection)`
@@ -1084,30 +1095,21 @@ export const RoadmapChart = styled.div`
   background: ${props => props.theme.colors.surface};
 
   .stop {
-    display: grid;
-    grid-template-columns: var(--name) minmax(0, 1fr);
+    display: flex;
     align-items: center;
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid ${props => props.theme.colors.border};
-    color: ${props => props.theme.colors.text};
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .open {
-    display: inline-flex;
-    align-items: center;
-    justify-self: end;
     gap: 0.6rem;
+    width: fit-content;
+    margin: 1.5rem 0 0 auto;
     padding: 0.5rem 1rem;
     border: 1.5px dashed ${props => props.theme.colors.accent};
     border-radius: 9px;
-    white-space: nowrap;
+    color: ${props => props.theme.colors.text};
+    font-size: 0.95rem;
+    font-weight: 600;
     transition: background 0.2s ease, color 0.2s ease;
   }
 
-  .stop:hover .open { background: ${props => props.theme.colors.accent}; color: #fff; }
+  .stop:hover { background: ${props => props.theme.colors.accent}; color: #fff; }
 
   .axis {
     position: relative;
@@ -1240,8 +1242,8 @@ export const RoadmapChart = styled.div`
     border-radius: 0;
     background: none;
 
-    .axis span:nth-child(even) {
-      display: none;
+    .axis {
+      font-size: 0.68rem;
     }
 
     button {

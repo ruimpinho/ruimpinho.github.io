@@ -1,6 +1,7 @@
 import React, { FC, FormEvent, useState } from 'react';
 import { ContactCard } from '../styles/components';
 import { Icon, icons } from './Icon';
+import WhatsAppField from './WhatsAppField';
 
 // Address of the Google Apps Script that delivers the message and sends the automatic reply. It is public by design:
 // the script only writes to Rui, with daily limits. If it is empty, the form opens the visitor's own email app.
@@ -27,11 +28,11 @@ const checks: Record<string, (value: string) => string> = {
   },
   company: (value) => (value && (!/\p{L}/u.test(value) || value.length < 2 || link.test(value) || repeated.test(value)) ? 'Please enter the name of your company, or leave this empty.' : ''),
 };
-checks.whatsapp = (value) => (value && (!/^\+[\d\s().-]+$/.test(value) || !/^\d{8,15}$/.test(value.replace(/\D/g, ''))) ? 'Please enter the number with its country code, like +44 7700 900123.' : '');
 const check = (input: HTMLInputElement) => input.setCustomValidity(checks[input.name]?.(input.value.trim()) || '');
 
 const ContactForm: FC<{ email: string }> = ({ email }) => {
   const [status, setStatus] = useState<Status>('idle');
+  const [sent, setSent] = useState(0); // a new key empties the WhatsApp field
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
@@ -39,8 +40,7 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
     event.preventDefault();
 
     // Sent inside the message as a link that opens the chat, so the script needs no change. It goes only to Rui's inbox.
-    // wa.me takes digits only, without the national zero that some people write as +44 (0)7700.
-    const whatsapp = field('whatsapp').replace(/\(0\)|\D/g, '');
+    const whatsapp = field('whatsapp');
     const text = whatsapp ? `${field('message')}\n\nPlease reply on WhatsApp (+${whatsapp}):\nhttps://wa.me/${whatsapp}` : field('message');
 
     if (ENDPOINT) {
@@ -54,6 +54,7 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
         });
         if (!(await response.json()).ok) throw new Error('Not accepted');
         form.reset();
+        setSent((times) => times + 1);
         setStatus('sent');
       } catch {
         setStatus('failed');
@@ -79,10 +80,7 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
           {['Job opportunity', 'Contract or B2B project', 'Collaboration', 'Something else'].map((topic) => <option key={topic}>{topic}</option>)}
         </select>
       </label>
-      <label className="wide">
-        <span>WhatsApp <small>(optional) Prefer to chat? Leave your number and I will write to you there.</small></span>
-        <input name="whatsapp" type="tel" autoComplete="tel" maxLength={30} placeholder="+44 7700 900123" />
-      </label>
+      <WhatsAppField key={sent} />
       <label className="wide">
         Message
         <textarea name="message" rows={5} maxLength={3900} required defaultValue={'Hi Rui,\n\nI\'d like to get in touch to discuss an opportunity.'} />

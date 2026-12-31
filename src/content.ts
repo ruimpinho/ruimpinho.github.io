@@ -306,7 +306,7 @@ export const rosePicture = { src: '/rose-stations.jpg', alt: 'The medical statio
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/ea-resources.jpg',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -343,7 +343,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (REDs)', topics: ['IT', 'Education', 'R&D'], year: '2026', image: '/gired.jpg',
+    name: 'Recursos Educativos Digitais (REDs)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/gired.jpg',
     logo: { image: '/logos/gired.png', background: '#fff' },
     mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -407,14 +407,14 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021 - 2022', image: '/bodycare-project.jpg',
+    name: 'BodyCare', topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
     linkLabel: 'About BodyCare', url: 'https://sensingfuture.com/en/innovation/',
     moreLinks: [{ label: 'SmartX selection (in Portuguese)', url: 'https://portugaltextil.com/inovacao-lusa-distingue-se-na-europa/' }, { label: 'About SmartX', url: 'https://www.textile-platform.eu/news/smartx-the-european-smart-textiles-accelerator' }],
     details: {
-      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021 - 2022'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020'], ['Selection', 'One of 6 projects chosen, from 43 eligible']],
+      facts: [['Role', 'Project Manager'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Sensing Future Technologies and Nanopaint'], ['Period', '2021'], ['Funding', 'SmartX, the European Smart Textiles Accelerator, through Horizon 2020'], ['Selection', 'One of 6 projects chosen, from 43 eligible']],
       about: 'Patients who spend a long time in bed can develop pressure ulcers. BodyCare is a mattress cover for hospital beds with pressure sensors in the textile. It measures the critical parameters, and the software alerts the medical team when the patient needs to be moved. Sensing Future developed it with Nanopaint, a Portuguese company that makes functional inks and printed sensors.',
       did: [
         'Took part in defining the scope and wrote the funding proposal.',
@@ -427,7 +427,7 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2023', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
+    name: 'LEAVES', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2021', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: 'Funded by the European AAL Programme: €2.5M, with nine partners from the Netherlands, Switzerland and Portugal.',
     seals: [{ image: '/funding/aal.png', alt: 'AAL Programme', width: 263, height: 124 }],
@@ -440,7 +440,7 @@ export const projects: Project[] = [
       { name: 'Project Close', items: [['Trials', 'Planned in the Netherlands, Switzerland and Portugal.'], ['Route to market', 'Different for each country.']] },
     ],
     details: {
-      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Period', '2020 - 2023'], ['Budget', '€2.5M, of which €1.5M from public funding'], ['Funding', 'AAL, the European Active Assisted Living Programme']],
+      facts: [['Role', 'Project Manager and developer'], ['Company', 'Sensing Future Technologies'], ['Consortium', 'Nine partners from the Netherlands, Switzerland and Portugal'], ['Period', '2020 - 2021'], ['Budget', '€2.5M, of which €1.5M from public funding'], ['Funding', 'AAL, the European Active Assisted Living Programme']],
       about: 'Most older adults mourn for some time and then continue their lives. Others cannot process the loss of their partner, and prolonged grief can lead to loneliness, depression and heart problems. LEAVES combines an online grief programme, guided by a virtual agent, with support from care professionals when a person is not doing well.',
       did: [
         'Managed Sensing Future\'s part of the project, in line with the goals of the proposal.',
