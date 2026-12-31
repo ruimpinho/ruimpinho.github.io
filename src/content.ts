@@ -166,7 +166,7 @@ export const scrum = {
 
 // How the work was delivered over the years, for the roadmap.
 export const methods = [
-  { name: 'Waterfall', spans: ['2017 - 2023'] },
+  { name: 'Waterfall', spans: ['2017 - 2021', '2021 - 2023'] },
   { name: 'Agile and Scrum', spans: ['2019 - Today'] },
 ];
 

@@ -9,14 +9,14 @@ const FIRST = 2017;
 const LAST = 2028; // the axis ends after 2027, the year in progress
 const position = (year: number) => ((year - FIRST) / (LAST - FIRST)) * 100;
 
-const span = (years: string) => {
+const span = (years: string, next = '') => {
   const [from, to] = years.split(' - ');
   const start = Number(from);
-  // Dates are in years, so the last year counts in full.
-  const end = to === 'Today' ? LAST : Number(to || from) + 1;
+  // Dates are in years, so the last year counts in full, unless the next part starts in that same year.
+  const end = to === 'Today' ? LAST : Number(to || from) + (to && next.startsWith(to) ? 0 : 1);
   // Bars shorter than two years carry their label outside.
   const label = end - start >= 2 ? '' : end === LAST ? 'before' : 'after';
-  return { className: `bar ${label}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
+  return { className: `bar ${label} ${to === 'Today' ? 'ongoing' : ''}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
 };
 
 const groups = [
@@ -40,7 +40,7 @@ const Roadmap: FC = () => {
           {items.map(({ name, years, id }) => (
             <button key={name} type="button" onClick={() => goTo(path, id)} aria-label={`${name}, ${years}`}>
               <span className="name">{name}</span>
-              <span className="lane">{years.split(', ').map((part) => <span key={part} {...span(part)}><small>{part}</small></span>)}</span>
+              <span className="lane">{years.split(', ').map((part, i, parts) => <span key={part} {...span(part, parts[i + 1])}><small>{part}</small></span>)}</span>
             </button>
           ))}
         </section>

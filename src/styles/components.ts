@@ -1138,30 +1138,34 @@ export const RoadmapChart = styled.div`
     grid-template-columns: var(--name) minmax(0, 1fr);
     align-items: center;
     width: 100%;
-    padding: 0.2rem 0;
+    padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: 0;
     background: transparent;
+    transition: background 0.2s ease;
     color: ${props => props.theme.colors.text};
     font-size: 0.95rem;
     text-align: left;
   }
 
   .name {
-    padding-right: 1rem;
+    padding: 0.25rem 1rem 0.25rem 0;
     line-height: 1.3;
   }
 
   /* Vertical rules every two years, matching the axis. */
   .lane {
     position: relative;
-    height: 30px;
+    height: 100%;
+    min-height: 34px;
     background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(200% / var(--years)));
   }
 
   .bar {
     position: absolute;
-    inset-block: 3px;
+    top: 50%;
+    height: 24px;
+    margin-top: -12px;
     display: flex;
     align-items: center;
     padding: 0 0.6rem;
@@ -1180,6 +1184,31 @@ export const RoadmapChart = styled.div`
   .delivery .bar {
     background: #17708A;
     color: #fff;
+  }
+
+  /* Waterfall is drawn as phases that follow one another. */
+  .delivery button:first-of-type .bar {
+    --tip: 10px;
+    border-radius: 7px 0 0 7px;
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+  }
+
+  .delivery button:first-of-type .bar + .bar {
+    margin-left: calc(3px - var(--tip));
+    /* The padding gives back the width lost by moving under the first phase. */
+    box-sizing: content-box;
+    padding: 0 calc(var(--tip) - 3px) 0 0;
+    border-radius: 0;
+    background: #1B7C99;
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+  }
+
+  .delivery button:first-of-type .bar + .bar small { margin-left: calc(0.6rem + var(--tip)); }
+
+  /* What is still going on fades out, because it has no end yet. */
+  .bar.ongoing {
+    -webkit-mask-image: linear-gradient(to right, #000 65%, rgba(0, 0, 0, 0.3));
+    mask-image: linear-gradient(to right, #000 65%, rgba(0, 0, 0, 0.3));
   }
 
   /* Agile work is drawn in short iterations. */
@@ -1220,8 +1249,10 @@ export const RoadmapChart = styled.div`
     display: none;
   }
 
+  button:hover { background: ${props => props.theme.colors.border}; }
+
   button:hover .bar {
-    filter: brightness(1.15);
+    filter: brightness(1.1);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -1254,7 +1285,7 @@ export const RoadmapChart = styled.div`
     }
 
     .name {
-      padding-right: 0.6rem;
+      padding: 0 0.6rem 0 0;
       line-height: 1.2;
     }
 
@@ -1263,9 +1294,12 @@ export const RoadmapChart = styled.div`
     }
 
     .bar {
-      inset-block: 9px;
+      height: 20px;
+      margin-top: -10px;
       border-radius: 5px;
     }
+
+    .delivery button:first-of-type .bar { --tip: 7px; }
 
     .bar small, .delivery button:last-child .bar small {
       display: none !important;
