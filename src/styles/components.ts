@@ -881,7 +881,7 @@ export const StatsGrid = styled.ul`
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   max-width: 960px;
-  margin: 2.5rem auto 0;
+  margin: 4.5rem auto 5.5rem;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -908,6 +908,7 @@ export const StatsGrid = styled.ul`
   }
 
   @media (max-width: 768px) {
+    margin-block: 3rem 4rem;
     grid-template-columns: 1fr 1fr;
   }
 `;
