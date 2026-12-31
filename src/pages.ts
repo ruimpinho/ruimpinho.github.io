@@ -30,6 +30,6 @@ export const pages: Page[] = [
     path: `/projects/${slug(project.name)}`,
     title: `${project.title || project.name} | ${name}`,
     description: short(project.text),
-    hidden: project.diagram || unlisted.includes(project),
+    hidden: Boolean(project.diagram),
   })),
 ];

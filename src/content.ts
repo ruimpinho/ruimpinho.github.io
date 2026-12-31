@@ -634,8 +634,8 @@ export const smartHome = {
 };
 
 // Small things built to learn or to try an idea. The code is private, so they only show pictures.
-// Drafts: these pages open only from their address. No page, menu, search or sitemap leads to them.
-// To show one, move it to the projects above.
+// Work at a company, not a single project. Search engines and AI assistants find these pages,
+// but no page or menu of the site leads to them. To show one, move it to the projects above.
 export const unlisted: Project[] = [
   {
     name: 'E-invoicing projects at Sovos', topics: [], year: '2025 - 2026',
