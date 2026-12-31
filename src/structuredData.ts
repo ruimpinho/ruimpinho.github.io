@@ -12,6 +12,10 @@ const person = {
   '@type': 'Person',
   '@id': PERSON,
   name: 'Rui Pinho',
+  alternateName: ['Rui Miguel Abrantes Pinho', 'Rui Abrantes Pinho', 'ruimpinho', 'rmapinho'],
+  givenName: 'Rui',
+  additionalName: 'Miguel Abrantes',
+  familyName: 'Pinho',
   jobTitle: ['Senior Technical Project Manager', 'Senior IT Project Manager', 'Scrum Master'],
   description: plain(summary),
   // There are other people with the same name.
@@ -66,6 +70,10 @@ Senior Technical Project Manager and Scrum Master. This is the personal website,
 
 ## Key facts
 
+- Full name: Rui Miguel Abrantes Pinho
+- Email: rmapinho@gmail.com
+- LinkedIn: https://www.linkedin.com/in/rmapinho/
+- GitHub: https://github.com/ruimpinho/
 ${stats.map(({ prefix, value, suffix, label }) => `- ${prefix}${value}${suffix} ${label}`).join('\n')}
 - Location: Northern Portugal
 - Languages: ${languages.map(([name, , level]) => `${name}: ${level}`).join(', ')}
