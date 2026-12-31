@@ -630,7 +630,7 @@ export const ContactCard = styled.form`
   textarea { resize: vertical; }
 
   .whatsapp { display: grid; gap: 0.35rem; font-weight: 600; }
-  .number { display: flex; max-width: 420px; border: 1px solid ${props => props.theme.colors.textSecondary}; border-radius: 8px; background: ${props => props.theme.colors.background}; }
+  .number { display: flex; border: 1px solid ${props => props.theme.colors.textSecondary}; border-radius: 8px; background: ${props => props.theme.colors.background}; }
   .number:focus-within { outline: 2px solid ${props => props.theme.colors.link}; outline-offset: 1px; }
   .number input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; outline: none; }
   .country { position: relative; display: flex; flex: none; border-right: 1px solid ${props => props.theme.colors.border}; border-radius: 7px 0 0 7px; font-weight: 400; }
@@ -1441,6 +1441,7 @@ export const FlowChart = styled.svg`
   .icon { stroke: #1B2333; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .wire { stroke: ${props => props.theme.colors.accent}; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
   .wire.out { stroke: ${props => (props.theme.title === 'dark' ? '#4CC38A' : '#1C8A4B')}; }
+  .wire.ai { stroke: ${props => props.theme.colors.textSecondary}; }
 
   @media (max-width: 600px) {
     text { font-size: 21px; }

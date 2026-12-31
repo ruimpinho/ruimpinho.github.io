@@ -19,8 +19,8 @@ const WhatsAppField: FC = () => {
   const tidy = () => { if (phone) { setCountry(phone.country); setNumber(phone.national); } };
 
   return (
-    <div className="wide whatsapp" role="group" aria-labelledby="whatsapp-label">
-      <span id="whatsapp-label">WhatsApp <small>(optional) Prefer to chat? Leave your number and I will write to you there.</small></span>
+    <div className="whatsapp" role="group" aria-labelledby="whatsapp-label">
+      <span id="whatsapp-label">WhatsApp <small>(optional, to chat)</small></span>
       <div className="number">
         {/* The list lies unseen over the flag and code, so it opens as the usual list of each device. */}
         <div className="country">

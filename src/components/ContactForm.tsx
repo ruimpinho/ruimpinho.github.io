@@ -11,13 +11,13 @@ type Status = 'idle' | 'sending' | 'sent' | 'opened' | 'failed';
 
 // What each field must look like. An empty message means the value is fine; required fields are checked by the browser.
 const link = /https?:|www\.|[<>{}[\]\\]/i;
-const repeated = /(.)\1{3,}/i;
 const checks: Record<string, (value: string) => string> = {
   name: (value) => {
-    const valid = /^\p{L}[\p{L}\p{M}.'’ -]*$/u.test(value) && (value.match(/\p{L}/gu) || []).length >= 2;
+    // The company shares this field, so digits and signs such as & and / are fine.
+    const valid = /^[\p{L}\d][\p{L}\p{M}\d.,'’&/|()+ -]*$/u.test(value) && (value.match(/\p{L}/gu) || []).length >= 2 && !link.test(value);
     const latin = value.normalize('NFD').replace(/[^a-z]/gi, '');
     const noVowels = latin.length > 3 && !/[aeiouy]/i.test(latin);
-    return value && (!valid || noVowels || /(.)\1{2,}/i.test(value)) ? 'Please enter your name, using letters only.' : '';
+    return value && (!valid || noVowels || /(.)\1{2,}/i.test(value)) ? 'Please enter your name and company, without links.' : '';
   },
   email: (value) => {
     const [local = '', domain = '', ...rest] = value.split('@');
@@ -26,7 +26,6 @@ const checks: Record<string, (value: string) => string> = {
       && /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain);
     return value && !valid ? 'Please enter a complete email address, like name@company.com.' : '';
   },
-  company: (value) => (value && (!/\p{L}/u.test(value) || value.length < 2 || link.test(value) || repeated.test(value)) ? 'Please enter the name of your company, or leave this empty.' : ''),
 };
 const check = (input: HTMLInputElement) => input.setCustomValidity(checks[input.name]?.(input.value.trim()) || '');
 
@@ -63,24 +62,22 @@ const ContactForm: FC<{ email: string }> = ({ email }) => {
     }
 
     const subject = `${field('topic')}, from ${field('name')}`;
-    const company = field('company') && `, ${field('company')}`;
-    const body = `${text}\n\n${field('name')}${company}\n${field('email')}`;
+    const body = `${text}\n\n${field('name')}\n${field('email')}`;
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus('opened');
   };
 
   return (
     <ContactCard onSubmit={submit} onInput={(event) => check(event.target as HTMLInputElement)}>
-      <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
+      <label>Name / Company<input name="name" autoComplete="name" maxLength={100} required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
-      <label><span>Company <small>(optional)</small></span><input name="company" autoComplete="organization" maxLength={100} /></label>
+      <WhatsAppField key={sent} />
       <label>
         Subject
         <select name="topic" defaultValue="Job opportunity">
           {['Job opportunity', 'Contract or B2B project', 'Collaboration', 'Something else'].map((topic) => <option key={topic}>{topic}</option>)}
         </select>
       </label>
-      <WhatsAppField key={sent} />
       <label className="wide">
         Message
         <textarea name="message" rows={5} maxLength={3900} required defaultValue={'Hi Rui,\n\nI\'d like to get in touch to discuss an opportunity.'} />
