@@ -14,14 +14,21 @@ const span = (years: string) => {
   const start = Number(from);
   // Dates are in years, so the last year counts in full.
   const end = to === 'Today' ? LAST : Number(to || from) + 1;
-  // Bars shorter than two years carry their label outside.
-  const label = end - start >= 2 ? '' : end === LAST ? 'before' : 'after';
-  return { className: `bar ${label} ${to === 'Today' ? 'ongoing' : ''}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
+  return { className: to === 'Today' ? 'bar ongoing' : 'bar', style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
 };
 
-const groups: { label: string; path: string; items: { name: string; years: string; id: string; method?: string }[] }[] = [
-  { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.company, years: job.years, id: slug(job.company) })) },
-  { label: 'Projects', path: '/projects', items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST).map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method })) },
+// A Gantt chart goes down as time goes by, so the oldest comes first. New projects that are not listed go last.
+const ORDER = ['PhysioSensing', 'ROSE', 'LEAVES', 'BodyCare', 'TWIN', 'Smart Home Automations', 'Ecossistema de Aprendizagem'];
+const place = (name: string) => (ORDER.includes(name) ? ORDER.indexOf(name) : ORDER.length);
+
+const charts: { label: string; path: string; items: { name: string; years: string; id: string; method?: string }[] }[] = [
+  { label: 'Roles', path: '/', items: experience.map((job) => ({ name: job.company, years: job.years, id: slug(job.company) })).reverse() },
+  {
+    label: 'Projects', path: '/projects',
+    items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST)
+      .sort((a, b) => place(a.name) - place(b.name))
+      .map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method })),
+  },
 ];
 const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);
 
@@ -29,16 +36,16 @@ const Roadmap: FC = () => {
   const goTo = useGoTo();
 
   return (
-    <RoadmapChart style={{ '--years': LAST - FIRST } as React.CSSProperties}>
-      <div className="axis" aria-hidden="true">
-        {ticks.map((year) => <span key={year} style={{ left: `${position(year)}%` }}>{year}</span>)}
-      </div>
-      {groups.map(({ label, path, items }) => (
-        <section key={label} className={label.toLowerCase()} aria-label={label}>
+    <>
+      {charts.map(({ label, path, items }) => (
+        <RoadmapChart key={label} className={label.toLowerCase()} aria-label={label} style={{ '--years': LAST - FIRST } as React.CSSProperties}>
           <div className="heading">
             <h3>{label}</h3>
             {/* The shape and colour of each project tell how it was delivered. */}
             {label === 'Projects' && <p aria-hidden="true"><span className="waterfall"><i className="shape" />Waterfall</span><span className="agile"><i className="shape" />Agile</span></p>}
+          </div>
+          <div className="axis" aria-hidden="true">
+            {ticks.map((year) => <span key={year} style={{ left: `${position(year)}%` }}>{year}</span>)}
           </div>
           {items.map(({ name, years, id, method = '' }) => (
             <button key={name} type="button" className={method.toLowerCase()} onClick={() => goTo(path, id)} aria-label={[name, years, method].filter(Boolean).join(', ')}>
@@ -46,13 +53,11 @@ const Roadmap: FC = () => {
               <span className="lane"><span {...span(years)}><i className="shape" /><small>{years}</small></span></span>
             </button>
           ))}
-        </section>
+          {/* What comes after the newest project, still open. */}
+          {label === 'Projects' && <Link className="stop" to="/contact"><span aria-hidden="true">☕</span>Next stop: your project?<Arrow /></Link>}
+        </RoadmapChart>
       ))}
-      {/* The next line of the plan, still open. */}
-      <Link className="stop" to="/contact">
-        <span aria-hidden="true">☕</span>Next stop: your project?<Arrow />
-      </Link>
-    </RoadmapChart>
+    </>
   );
 };
 

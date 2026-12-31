@@ -1088,9 +1088,11 @@ export const StrengthsGrid = styled.ul`
   }
 `;
 
-export const RoadmapChart = styled.div`
+// One Gantt chart of the career roadmap.
+export const RoadmapChart = styled.section`
   --name: 246px;
   view-timeline: --roadmap block;
+  & + & { margin-top: 1.5rem; }
   position: relative;
   padding: 1.5rem 2rem 2rem;
   border: 1px solid ${props => props.theme.colors.border};
@@ -1134,10 +1136,10 @@ export const RoadmapChart = styled.div`
     align-items: center;
     justify-content: space-between;
     gap: 0.25rem 1.5rem;
-    margin: 0.75rem 0 0.4rem;
+    margin: 0 0 0.9rem;
     color: ${props => props.theme.colors.textSecondary};
 
-    h3 { margin: 0; color: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: 0; }
+    h3 { margin: 0; color: ${props => props.theme.colors.text}; font-size: 1.2rem; }
     p { display: flex; gap: 1.25rem; margin: 0; color: inherit; font-size: 0.8rem; }
     span { display: inline-flex; align-items: center; gap: 0.5rem; }
     .shape { --tip: 5px; position: relative; width: 34px; height: 12px; border-radius: 3px; }
@@ -1216,17 +1218,6 @@ export const RoadmapChart = styled.div`
     white-space: nowrap;
   }
 
-  .before small, .after small {
-    position: absolute;
-    left: calc(100% + 0.5rem);
-    color: ${props => props.theme.colors.textSecondary};
-  }
-
-  .before small {
-    right: calc(100% + 0.5rem);
-    left: auto;
-  }
-
   button:hover { background: ${props => props.theme.colors.border}; }
 
   button:hover .bar {
@@ -1244,6 +1235,12 @@ export const RoadmapChart = styled.div`
     }
   }
 
+  /* The dates do not fit inside the shortest bars; the axis is enough. */
+  @media (max-width: 1000px) {
+    .bar small { display: none; }
+    .agile .bar .shape { background: repeating-linear-gradient(to right, #177A42 0 12px, transparent 12px 14px); }
+  }
+
   @media (max-width: 768px) {
     /* Names stay beside the bars, and the frame goes away to leave the width to the scale. */
     --name: 142px;
@@ -1251,6 +1248,7 @@ export const RoadmapChart = styled.div`
     border: 0;
     border-radius: 0;
     background: none;
+    & + & { margin-top: 2.75rem; }
 
     .axis {
       font-size: 0.68rem;
@@ -1279,11 +1277,6 @@ export const RoadmapChart = styled.div`
     }
 
     .bar .shape { --tip: 7px; }
-    .agile .bar .shape { background: repeating-linear-gradient(to right, #177A42 0 12px, transparent 12px 14px); }
-
-    .bar small {
-      display: none !important;
-    }
   }
 `;
 
