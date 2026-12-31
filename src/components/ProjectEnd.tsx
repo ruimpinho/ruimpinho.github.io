@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ProjectLinks } from '../styles/components';
-import { Arrow } from './Icon';
+import { Arrow, BackArrow } from './Icon';
 import { projects, slug } from '../content';
 
 type Project = typeof projects[number];
@@ -28,7 +28,7 @@ const ProjectEnd: FC<{ name: string }> = ({ name }) => {
     <ProjectLinks aria-label="More projects">
       {links.length > 0 && <p>{title}</p>}
       {links.length > 0 && <ul>{links.map((project) => <li key={project.name}><Link lang={project.lang} to={`/projects/${slug(project.name)}`}>{project.title || project.name}<Arrow /></Link></li>)}</ul>}
-      <Link className="back" to="/projects">Back to all projects</Link>
+      <Link className="back" to="/projects"><BackArrow />Back to all projects</Link>
     </ProjectLinks>
   );
 };

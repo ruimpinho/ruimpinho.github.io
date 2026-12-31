@@ -32,7 +32,7 @@ const charts: { label: string; path: string; items: Item[] }[] = [
       .map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method, begins: p.begins, ends: p.ends })),
   },
 ];
-const ticks = Array.from({ length: LAST - FIRST }, (_, i) => String(FIRST + i));
+const ticks = Array.from({ length: LAST - FIRST }, (_, i) => FIRST + i);
 
 const Roadmap: FC = () => {
   const goTo = useGoTo();
@@ -47,7 +47,7 @@ const Roadmap: FC = () => {
             {label === 'Projects' && <p aria-hidden="true"><span className="waterfall"><i className="shape" />Waterfall</span><span className="agile"><i className="shape" />Agile</span></p>}
           </div>
           <div className="axis" aria-hidden="true">
-            {ticks.map((year) => <span key={year} style={{ left: `${position(Number(year))}%` }}><i>{year.slice(0, 2)}</i>{year.slice(2)}</span>)}
+            {ticks.map((year) => <span key={year} style={{ left: `${position(year)}%` }}>{year}</span>)}
           </div>
           {items.map((item) => {
             const { name, years, id, method = '' } = item;

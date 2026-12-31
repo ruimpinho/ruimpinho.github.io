@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { Link, Redirect, useParams } from 'react-router-dom';
 import { CaseStudy } from '../styles/components';
-import { Arrow } from './Icon';
+import { Arrow, BackArrow } from './Icon';
 import Gallery from './Gallery';
 import Phases from './Phases';
 import ProjectEnd from './ProjectEnd';
@@ -10,8 +10,6 @@ import Video from './Video';
 import VideoWall from './VideoWall';
 import { projects, slug } from '../content';
 import newTab from '../utils/newTab';
-
-const back = '/projects';
 
 // One page per project, opened from its card.
 const ProjectPage: FC = () => {
@@ -31,8 +29,7 @@ const ProjectPage: FC = () => {
 
   return (
     <CaseStudy key={id}>
-      <p><Link to={back}>All projects</Link></p>
-      <p className="years">{project.year}</p>
+      <Link className="back" to="/projects"><BackArrow />Back to all projects</Link>
       <h1 lang={project.lang}>{project.title || project.name}</h1>
       {project.meaning && <p className="meaning">{project.meaning}</p>}
       <p className="intro">{project.text}</p>

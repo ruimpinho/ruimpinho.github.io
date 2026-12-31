@@ -135,6 +135,24 @@ export const NextPage = styled.p`
   a { display: inline-flex; align-items: center; gap: 0.8rem; color: ${props => props.theme.colors.text}; }
 `;
 
+// The same button at the start and at the end of a project page.
+const backButton = css`
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.4rem;
+    border: 1.5px solid ${props => props.theme.colors.text};
+    border-radius: 999px;
+    background: ${props => props.theme.colors.panel};
+    color: ${props => props.theme.colors.text};
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover { opacity: 1; background: ${props => props.theme.colors.text}; color: ${props => props.theme.colors.panel}; }
+  }
+`;
+
 // The way to related projects, at the end of each project.
 export const ProjectLinks = styled.nav`
   margin: 5rem 0 1rem;
@@ -143,19 +161,8 @@ export const ProjectLinks = styled.nav`
   p { margin: 0 0 0.75rem; color: ${props => props.theme.colors.textSecondary}; font-size: 1.1rem; }
   ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.75rem; margin: 0; padding: 0; list-style: none; }
   li a { display: inline-flex; align-items: center; gap: 0.7rem; color: ${props => props.theme.colors.text}; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; }
-  .back {
-    display: inline-block;
-    margin-top: 2.25rem;
-    padding: 0.7rem 1.4rem;
-    border: 1px solid ${props => props.theme.colors.border};
-    border-radius: 999px;
-    background: ${props => props.theme.colors.panel};
-    color: ${props => props.theme.colors.text};
-    font-weight: 600;
-    transition: border-color 0.2s;
-
-    &:hover { border-color: ${props => props.theme.colors.text}; }
-  }
+  ${backButton}
+  .back { margin-top: 2.25rem; }
 `;
 
 export const TimelineItem = styled.div`
@@ -1129,7 +1136,7 @@ export const RoadmapChart = styled.section`
       position: absolute;
       transform: translateX(-50%);
     }
-    i { font-style: normal; }
+
   }
 
   .heading {
@@ -1199,9 +1206,11 @@ export const RoadmapChart = styled.section`
 
   /* Waterfall moves one way, from phase to phase. */
   .waterfall .shape {
-    background: #7A4FC0;
+    background: #D09600;
     clip-path: polygon(0 0, calc(100% - var(--tip, 10px)) 0, 100% 50%, calc(100% - var(--tip, 10px)) 100%, 0 100%);
   }
+
+  .waterfall .bar { color: #1B1300; } /* white is hard to read on gold */
 
   /* Agile is drawn in short iterations, the first one as long as the dates. */
   .agile .shape { background: linear-gradient(#177A42, #177A42) 0 0 / 87px 100% no-repeat, repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px); }
@@ -1243,8 +1252,13 @@ export const RoadmapChart = styled.section`
   }
 
   /* The dates do not fit inside the shortest bars; the axis is enough. */
+  /* The years stand up, so each one fits in full. */
+  @media (max-width: 1000px) {
+    .axis { height: 2.4rem; font-size: 0.75rem; }
+    .axis span { bottom: 0.35rem; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); }
+  }
+
   @media (max-width: 1150px) {
-    .axis i { display: none; }
     .bar small { display: none; }
     .ongoing .shape { -webkit-mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); }
     .agile .bar .shape { background: repeating-linear-gradient(to right, #177A42 0 12px, transparent 12px 14px); }
@@ -1258,10 +1272,6 @@ export const RoadmapChart = styled.section`
     border-radius: 0;
     background: none;
     & + & { margin-top: 2.75rem; }
-
-    .axis {
-      font-size: 0.68rem;
-    }
 
     button {
       min-height: 38px;
@@ -1394,11 +1404,11 @@ export const CaseStudy = styled.article`
   margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
 
-  h1 { margin: 0.3rem 0 1.25rem; font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: 1.02; }
+  ${backButton}
+  h1 { margin: 2.25rem 0 1.25rem; font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: 1.02; }
   h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.1; }
   section { margin-top: 5rem; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
-  .years { margin: 1.5rem 0 0; color: ${props => props.theme.colors.link}; font-weight: 700; }
   .intro, .lead { font-size: 1.15rem; }
   .meaning { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; }
   .columns li a { text-decoration: underline; text-underline-offset: 3px; }
@@ -1460,7 +1470,7 @@ export const CaseStudy = styled.article`
 
   .numbers-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem 2rem;
     margin-top: 2.5rem;
 
@@ -1582,7 +1592,7 @@ export const CaseStudy = styled.article`
   @media (max-width: 800px) {
     section { margin-top: 3.5rem; }
     .columns, .shots-grid, .split { grid-template-columns: minmax(0, 1fr); }
-    .numbers-row { gap: 1rem; }
+    .numbers-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
     .chart { padding: 1rem 0.75rem; }
     .chart text { font-size: 17px; }
     /* Edge to edge: below 200px of height the buttons of the YouTube player overlap. */

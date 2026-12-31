@@ -560,7 +560,7 @@ export const smartHome = {
     after: 'The water heater works when the sun allows it, and the EV takes what is left. It charges with fewer amps when a cloud passes, pauses while the oven is on, and speeds up again afterwards.',
     note: 'A simulation of the same day with the rules of my automation, in watts. The water needs the same energy in both cases, about 2 kWh.',
   },
-  facts: [['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
+  facts: [['2022', 'year I started'], ['2', 'homes set up'], ['100+', 'devices connected'], ['30+', 'automations written']],
   returns: [
     { name: 'More from the solar investment', text: 'Surplus power heats the water and charges the EV first, so the house buys less from the grid with the same panels.' },
     { name: 'Fewer monthly subscriptions', text: 'Most of the information is stored and processed at home, in a small home lab, instead of in paid external services.' },
