@@ -1,11 +1,11 @@
 import React, { FC, FocusEvent, KeyboardEvent, MouseEvent, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Nav } from 'react-bootstrap';
 import useGoTo from '../utils/useGoTo';
 import { MenuEntry } from '../menu';
 
 // A page link that shows shortcuts to the page's sections under the mouse or with the keyboard.
-const NavItem: FC<MenuEntry & { close: () => void }> = ({ name, path, sections, close }) => {
+const NavItem: FC<MenuEntry & { close: () => void }> = ({ name, path, sections, pages = [], close }) => {
   const [open, setOpen] = useState(false);
   const goTo = useGoTo();
 
@@ -34,10 +34,11 @@ const NavItem: FC<MenuEntry & { close: () => void }> = ({ name, path, sections, 
       >
         {name}
       </Nav.Link>
-      {sections.length > 0 && (
+      {sections.length + pages.length > 0 && (
         <div className={`submenu ${open ? 'open' : ''}`}>
-          <ul aria-label={`${name} sections`}>
+          <ul aria-label={pages.length ? `All ${name.toLowerCase()}` : `${name} sections`}>
             {sections.map(([label, id]) => <li key={id}><a href={`${path}#${id}`} onClick={(event) => go(event, id)}>{label}</a></li>)}
+            {pages.map((page) => <li key={page.path}><Link lang={page.lang} to={page.path} onClick={() => { setOpen(false); close(); }}>{page.name}</Link></li>)}
           </ul>
         </div>
       )}

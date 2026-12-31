@@ -42,6 +42,7 @@ const Contact: FC = () => {
     <PageContainer>
       <ContactIntro>
         <h1>Let's connect</h1>
+        <p className="available">Available for remote roles, full-time, B2B or other arrangements.</p>
         <p>For opportunities or questions, send me a message below or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </ContactIntro>
 
