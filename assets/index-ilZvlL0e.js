@@ -104,6 +104,23 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
     }
   }
 
+  /* On a wide screen, the text is on the left and the photo on the right, in line with the content of the panels below. */
+  @media (min-width: 960px) {
+    display: grid;
+    grid-template-columns: minmax(0, 620px) auto;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 4rem;
+    padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+    text-align: left;
+
+    > img { grid-column: 2; grid-row: 1 / span 4; width: 340px; height: 340px; margin: 0; }
+    > h1, > h2, > p, > div { grid-column: 1; margin-inline: 0; }
+    > h1 { margin-bottom: 0.5rem; }
+    > p { max-width: none; }
+    > div { justify-content: flex-start; }
+  }
+
   /* On a phone, the buttons fit on the first screen. */
   @media (max-width: 480px) {
     padding: 0 0 1.5rem;
@@ -828,7 +845,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   max-width: 960px;
-  margin: 2.5rem auto 0;
+  margin: 4.5rem auto 5.5rem;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -855,6 +872,7 @@ Add a <Suspense fallback=...> component higher in the tree to provide a loading 
   }
 
   @media (max-width: 768px) {
+    margin-block: 3rem 4rem;
     grid-template-columns: 1fr 1fr;
   }
 `,cf=V.div`
