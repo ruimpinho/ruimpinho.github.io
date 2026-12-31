@@ -612,13 +612,15 @@ export const ContactCard = styled.form`
   }
   textarea { resize: vertical; }
 
-  .whatsapp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.35rem 1rem; font-weight: 600; }
-  .whatsapp > span { grid-column: 1 / -1; }
-  .whatsapp select { text-overflow: ellipsis; }
-  .number { display: flex; border: 1px solid ${props => props.theme.colors.textSecondary}; border-radius: 8px; background: ${props => props.theme.colors.background}; }
+  .whatsapp { display: grid; gap: 0.35rem; font-weight: 600; }
+  .number { display: flex; max-width: 420px; border: 1px solid ${props => props.theme.colors.textSecondary}; border-radius: 8px; background: ${props => props.theme.colors.background}; }
   .number:focus-within { outline: 2px solid ${props => props.theme.colors.accent}; outline-offset: 1px; }
-  .number span { align-self: center; padding-left: 0.8rem; color: ${props => props.theme.colors.textSecondary}; font-weight: 400; }
-  .number input { flex: 1; min-width: 0; min-height: 44px; padding-left: 0.5rem; border: 0; background: none; outline: none; }
+  .number input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; outline: none; }
+  .country { position: relative; display: flex; flex: none; border-right: 1px solid ${props => props.theme.colors.border}; border-radius: 7px 0 0 7px; font-weight: 400; }
+  .country:hover, .country:focus-within { background: ${props => props.theme.colors.border}; }
+  .country span { display: flex; align-items: center; gap: 0.45rem; padding: 0 0.7rem 0 0.8rem; }
+  .country i { font-size: 1.15rem; font-style: normal; line-height: 1; }
+  .country select { position: absolute; inset: 0; height: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
 
   .trap { position: absolute; left: -9999px; width: 1px; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
@@ -641,7 +643,7 @@ export const ContactCard = styled.form`
 
   @media (max-width: 600px) {
     grid-template-columns: minmax(0, 1fr);
-    .whatsapp { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .number { max-width: none; }
   }
 `;
 

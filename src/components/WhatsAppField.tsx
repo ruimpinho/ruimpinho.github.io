@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
-import { callingCode, countries, phoneError, readPhone, visitorCountry } from '../utils/phone';
+import { callingCode, countries, flag, phoneError, readPhone, visitorCountry } from '../utils/phone';
 
-// Country and number, with the country already chosen from the visitor's time zone. The form reads the full number from the hidden field.
+// One box with the country code and the number, with the country already chosen from the visitor's time zone. The form reads the full number from the hidden field.
 const WhatsAppField: FC = () => {
   const [list, setList] = useState<ReturnType<typeof countries>>([]);
   const [country, setCountry] = useState('');
@@ -21,13 +21,16 @@ const WhatsAppField: FC = () => {
   return (
     <div className="wide whatsapp" role="group" aria-labelledby="whatsapp-label">
       <span id="whatsapp-label">WhatsApp <small>(optional) Prefer to chat? Leave your number and I will write to you there.</small></span>
-      <select aria-label="Country" autoComplete="country" value={country} onChange={(event) => setCountry(event.target.value)}>
-        <option value="">Country</option>
-        {list.map(({ id, code: dial, name }) => <option key={id} value={id}>{`${name} (+${dial})`}</option>)}
-      </select>
       <div className="number">
-        {code && <span aria-hidden="true">+{code}</span>}
-        <input ref={input} type="tel" aria-label="WhatsApp number" autoComplete="tel-national" maxLength={30} placeholder="Your number" value={number} onChange={(event) => setNumber(event.target.value)} onBlur={tidy} />
+        {/* The list lies unseen over the flag and code, so it opens as the usual list of each device. */}
+        <div className="country">
+          <span aria-hidden="true">{code ? <><i>{flag(country)}</i>+{code}</> : 'Country'}<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4l4 4 4-4" /></svg></span>
+          <select aria-label="Country code" autoComplete="country" value={country} onChange={(event) => setCountry(event.target.value)}>
+            <option value="">Country</option>
+            {list.map(({ id, code: dial, name }) => <option key={id} value={id}>{`${name} (+${dial})`}</option>)}
+          </select>
+        </div>
+        <input ref={input} type="tel" aria-label="WhatsApp number, without the country code" autoComplete="tel-national" maxLength={30} placeholder="Your number" value={number} onChange={(event) => setNumber(event.target.value)} onBlur={tidy} />
       </div>
       <input type="hidden" name="whatsapp" value={phone ? `${callingCode(phone.country)}${phone.national}` : ''} />
     </div>
