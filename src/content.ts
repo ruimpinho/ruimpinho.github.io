@@ -104,7 +104,7 @@ export const experience: Job[] = [
     inlineLinks: [{ label: 'TWIN', url: '/projects/twin' }, { label: 'Scrum Master', url: '/#scrum' }],
     media: [
       { label: 'TWIN', image: '/twin.svg', url: '/projects/twin' },
-      { label: 'Agile & Scrum', image: '/agile-scrum.svg', url: '/#scrum' },
+      { label: 'Scrum Master', image: '/agile-scrum.svg', url: '/#scrum' },
     ],
     tags: ['Node.js', 'Docker', 'Kubernetes', 'Service orchestration', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
   },
