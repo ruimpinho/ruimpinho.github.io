@@ -41,9 +41,9 @@ export const experience: Job[] = [
     years: '2026 - Today', begins: 2026.5, role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
       'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
-      'Following the needs of the platform continuously with all the project\'s stakeholders, and making sure that every request gets a timely response, from analysis to implementation with the technical team.',
+      'Aligning all the project\'s stakeholders with the technical team, from analysis to implementation.',
+      'Running both projects with full ownership, and reporting directly to the executive team (CEO, CTO and CFO).',
       'Combining project management with IT and artificial intelligence to help build the future of education in Portugal.',
-      'Reporting to the sales team, the software architecture team and the company\'s management.',
     ],
     media: [
       { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
@@ -215,7 +215,7 @@ export const skills: { area: string; items: [string, number][] }[] = [
 
 // Each icon is a symbol in public/tools.svg.
 export const tools = {
-  text: 'Technology changes fast, and I adapt quickly. I follow the latest AI models closely, try them early in real project work and keep what improves the result. Being a fast learner allows me to lead senior-level projects with more efficiency and deliver solid, well-documented results.',
+  text: 'Technology changes fast, and I keep up with it. I follow the latest AI models closely, test them early in real project work and keep what improves the result. I settle quickly into new teams, tools and industries, take ownership from day one, and keep management informed with clear, well-documented results.',
   rows: [
     [
       ['Jira', 'jira'], ['Confluence', 'confluence'], ['Claude', 'claude'], ['ChatGPT', 'openai'], ['Miro', 'miro'], ['Trello', 'trello'],
@@ -330,13 +330,13 @@ export const projects: Project[] = [
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside REDs, its sister project with the interactive resources.',
-        'Follow the needs of the platform continuously with the project\'s stakeholders, with a timely response to every request.',
+        'Align all the project\'s stakeholders with the technical team, from analysis to implementation.',
         'Turn the public specification into delivered features, working hands-on with the technical team.',
         'Implement the taxonomies behind search and discovery, by subject, school year and curriculum.',
         'Manage the content lifecycle, from planning and publication to data quality and consistency.',
         'Coordinate the stakeholders who supply the resources, from delivery to publication.',
         'Turn usability, accessibility and load test reports into improvements to the platform.',
-        'Report to the sales team, the software architecture team and the company\'s management.',
+        'Run the project with full ownership, and report directly to the executive team (CEO, CTO and CFO).',
       ],
       result: 'The platform is online and open to the public.',
     },

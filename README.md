@@ -4,12 +4,6 @@ Source of my portfolio: **[ruimpinho.github.io](https://ruimpinho.github.io)**
 
 I lead complex software projects with many people involved, from e-invoicing and cloud platforms to national education and medical technology. I am based in Portugal, have worked remotely with international teams since 2019, and am open to full-time roles or B2B contracts.
 
-| | |
-|---|---|
-| **50+** | projects led |
-| **€5M+** | combined budget of projects I have managed |
-| **€200k+** | raised with funding proposals I wrote |
-
 ## Start here
 
 - [Experience and career roadmap](https://ruimpinho.github.io): where I worked, what I delivered and how
@@ -34,10 +28,3 @@ I planned, designed and built it, with AI assistants as part of the work.
 | `src/pages.ts` | Title and description of each page |
 | `scripts/prerender.mjs` | Writes the HTML pages and the sitemap |
 | `cv/` | Source of the CV, which follows the site |
-
-To run it on your computer:
-
-```bash
-npm install
-npm start
-```

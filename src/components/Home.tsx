@@ -22,7 +22,7 @@ const Home: FC = () => (
       <p>{summary}</p>
       <Actions>
         <Link className="primary" to="/projects">Main projects</Link>
-        <a className="quiet" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
+        <Link className="quiet" to="/contact">Contact me</Link>
       </Actions>
     </HeroSection>
     <Stats />

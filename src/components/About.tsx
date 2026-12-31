@@ -23,7 +23,7 @@ const About: FC = () => {
         <h2>Who am I?</h2>
         <div>
           <div>{aboutMe.map((text) => <p key={text}>{text}</p>)}</div>
-          <img src="/rui-pinho.jpg" alt="Rui Pinho with his arms crossed, in a dark blue suit and a white shirt" width="710" height="1000" />
+          <img src="/rui-pinho.jpg" alt="Rui Pinho with his arms crossed, in a dark blue suit and a white shirt" width="710" height="900" />
         </div>
       </AboutMe>
 

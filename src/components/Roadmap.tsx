@@ -44,7 +44,7 @@ const Roadmap: FC = () => {
           <div className="heading">
             <h3>{label}</h3>
             {/* The shape and colour of each project tell how it was delivered. */}
-            {label === 'Projects' && <p aria-hidden="true"><span className="waterfall"><i className="shape" />Waterfall</span><span className="agile"><i className="shape" />Agile</span></p>}
+            {label === 'Projects' && <p><span className="waterfall" aria-hidden="true"><i className="shape" />Waterfall</span><a className="agile" href="#scrum" aria-label="Agile: how I work with Scrum" onClick={(event) => { event.preventDefault(); goTo('/', 'scrum'); }}><i className="shape" />Agile</a></p>}
           </div>
           <div className="axis" aria-hidden="true">
             {ticks.map((year) => <span key={year} style={{ left: `${position(year)}%` }}>{year}</span>)}

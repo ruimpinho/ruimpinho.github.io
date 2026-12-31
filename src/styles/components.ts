@@ -634,7 +634,7 @@ export const AboutMe = styled(TimelineSection)`
   > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 1.5rem 4rem; max-width: 1040px; margin: 0 auto; }
   p { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.7; }
   p:last-child { margin-bottom: 0; }
-  img { display: block; width: 100%; height: auto; aspect-ratio: 710 / 1000; border-radius: 20px; object-fit: cover; object-position: 50% 15%; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 710 / 900; border-radius: 20px; object-fit: cover; object-position: 50% 15%; }
 
   @media (max-width: 800px) {
     > div { grid-template-columns: minmax(0, 1fr); }
@@ -1163,6 +1163,8 @@ export const RoadmapChart = styled.section`
     h3 { margin: 0; color: ${props => props.theme.colors.text}; font-size: 1.2rem; }
     p { display: flex; gap: 1.25rem; margin: 0; color: inherit; font-size: 0.8rem; }
     span { display: inline-flex; align-items: center; gap: 0.5rem; }
+    a { display: inline-flex; align-items: center; gap: 0.5rem; margin: -0.4rem 0; padding: 0.4rem 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: ${props => props.theme.colors.text}; }
     .shape { --tip: 5px; position: relative; width: 34px; height: 12px; border-radius: 3px; }
     .agile .shape { background: repeating-linear-gradient(to right, #177A42 0 10px, transparent 10px 12px); }
   }
