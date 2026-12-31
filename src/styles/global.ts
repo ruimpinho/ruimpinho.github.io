@@ -273,10 +273,10 @@ export default createGlobalStyle`
   html.still { scroll-behavior: auto; }
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 
+  .navbar .navbar-brand { display: inline-flex; align-items: center; gap: 0.6rem; }
   .navbar .logo .inner { stroke: ${props => props.theme.colors.accent}; }
   /* On the smallest phones, the bar still fits in one row. */
   @media (max-width: 360px) {
-    .navbar .logo { width: 32px; height: 26px; }
     .navbar .navbar-brand { margin-right: 2px; }
     .navbar .nav-tools { gap: 3px !important; }
   }
