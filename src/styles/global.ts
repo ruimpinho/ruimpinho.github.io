@@ -274,6 +274,13 @@ export default createGlobalStyle`
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 
   .navbar .logo .inner { stroke: ${props => props.theme.colors.accent}; }
+  /* On the smallest phones, the bar still fits in one row. */
+  @media (max-width: 360px) {
+    .navbar .logo { width: 32px; height: 26px; }
+    .navbar .navbar-brand { margin-right: 2px; }
+    .navbar .nav-tools { gap: 3px !important; }
+  }
+  .navbar .logo .foot { fill: ${props => props.theme.colors.accent}; }
 
   /* On paper everything is in its final state, with the colours of the bars and without the controls. */
   @media print {
