@@ -1,0 +1,83 @@
+# Rui Pinho
+
+> I lead IT, e-invoicing and co-funded projects from kick-off to go-live, with distributed, cross-functional teams and both Agile and Waterfall delivery. 9 years of experience, based in Portugal and working remotely with international teams since 2019.
+
+Senior Technical Project Manager and Scrum Master. This is the personal website, and the source of the facts below.
+
+## Key facts
+
+- 9 years of experience
+- 50+ projects led
+- €5M+ combined budget of projects I have managed
+- €200k+ raised with funding proposals I wrote
+- Location: Northern Portugal
+- Languages: Portuguese: Native (C2), English: Fluent (C1), Spanish: Basic, French: Basic
+- Education: MSc in Biomedical Engineering, University of Coimbra
+
+## Experience
+
+### Senior IT Project Manager, Skill-Up Technologies (2026 - Today)
+
+- Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem (EA), the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.
+- Aligning all the project's stakeholders with the technical team, from analysis to implementation.
+- Running both projects with full ownership, and reporting directly to C-level management.
+- Leveraging AI tools to increase team and stakeholder productivity.
+
+### Senior Project Manager, Sovos (2025 - 2026)
+
+- Main point of contact for a portfolio of enterprise clients, with many subprojects active at the same time.
+- Led end-to-end e-invoicing and tax compliance projects, from kick-off to closure, managing scope, timelines, budget and risks.
+- Led steering committees and handled client escalations.
+- Coordinated user acceptance testing (UAT), go-live and hypercare.
+- Delivered ERP integrations in line with local and international regulatory requirements.
+- Mentored junior project managers and drove continuous process improvement.
+
+### IT Project Manager and Scrum Master, Broadvoice (2021 - 2024)
+
+- Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).
+- Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.
+- Scrum Master of the DevOps team and of the architecture sprints in a global, fully remote SaaS company, with daily stand-ups, sprint reviews, retrospectives and Agile Poker to prioritise tickets.
+- Lead PM of a release automation project: fewer manual steps and team dependencies, automated QA tests, and deployments connected to GitHub and Jira. Customer clusters on several clouds moved to the new stable and latest releases.
+- Managed an operational cost reduction project, with databases and pods that scale up or down to what each client needs.
+- Coordinated external development with outsourcing partners and wrote requests for proposals (RFPs).
+- Wrote product requirements (PRDs), development notes and other PMO documents, and helped the whole company adopt one simple Confluence structure of initiatives, epics and stories.
+- Presented team performance to the leadership every quarter, compared with previous quarters and with other teams.
+
+### Project Manager & Junior Frontend Developer, Sensing Future Technologies (2017 - 2021)
+
+- Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.
+- Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world's largest radiology congress.
+- Regularly searched for funding calls and wrote proposals for Horizon 2020 (H2020), AAL, PT2020 and other programmes, raising over €200k for R&D.
+- Contributed to the company's official website, built project websites and developed features for PhysioSensing.
+- Prepared medical certification documentation (ISO 13485 and ISO 9001).
+- Made 30+ videos for the company's YouTube channel and managed marketing strategy, email campaigns, SEO and blog writing.
+
+## Projects
+
+- [Ecossistema de Aprendizagem (EA)](https://ruimpinho.github.io/projects/ecossistema-de-aprendizagem) (2026 - Today): National learning platform for students, teachers and families in Portugal, designed around open standards, accessibility, adaptive learning and AI. I manage the project and align its stakeholders with the technical team.
+- [Recursos Educativos Digitais (REDs)](https://ruimpinho.github.io/projects/recursos-educativos-digitais-reds) (2026 - Today): Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem (EA). The public specification calls for 2,290 learning sequences.
+- [TWIN](https://ruimpinho.github.io/projects/twin) (2021 - 2023): Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.
+- [BodyCare](https://ruimpinho.github.io/projects/bodycare) (2021): Sensorized textile mat for hospital beds that helps prevent pressure ulcers. I wrote the funding proposal, one of 6 selected from 43 eligible projects across Europe, then managed the project and coordinated its stakeholders.
+- [LEAVES](https://ruimpinho.github.io/projects/leaves) (2020 - 2021): Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future's part of the project and built its full website.
+- [ROSE](https://ruimpinho.github.io/projects/rose) (2017 - 2020): Robotic system for remote ultrasound exams over the internet. As project manager, I led the project and co-developed its software.
+- [PhysioSensing](https://ruimpinho.github.io/projects/physiosensing) (2017 - 2021): Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.
+- [ABB Ball Dealer](https://ruimpinho.github.io/projects/abb-ball-dealer) (2013 - 2014): University project: user interface in C# to control an ABB robot.
+
+## Certifications
+
+- [Scrum Master Accredited Certification™](https://www.scrum-institute.org/badges/11521747165825)
+- [Responsive Web Design (freeCodeCamp)](https://www.freecodecamp.org/certification/ruimpinho/responsive-web-design)
+- [Learning GDPR (LinkedIn Learning)](https://www.linkedin.com/learning/certificates/845a36c2b4e0da038e546bf86b2d068900118bdfada5c521ce74fd750b21ea1f/)
+- Generative AI for Project Management (MoOngy, 2026)
+- Entrepreneurship, 50-hour course (IEFP, 2025)
+- Cybersecurity and Digital Platforms (IEFP, 2021)
+
+## Pages
+
+- [Home](https://ruimpinho.github.io/): summary, career roadmap and experience
+- [About](https://ruimpinho.github.io/about): skills, tools, languages and education
+- [Projects](https://ruimpinho.github.io/projects/): all the projects
+- [Contact](https://ruimpinho.github.io/contact): contact form and email
+- [CV](https://ruimpinho.github.io/Rui-Pinho-CV.pdf): two pages, PDF
+- [LinkedIn](https://www.linkedin.com/in/rmapinho/)
+- [GitHub](https://github.com/ruimpinho/)
