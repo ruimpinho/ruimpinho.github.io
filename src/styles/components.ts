@@ -1014,7 +1014,7 @@ export const VideoGrid = styled.div`
   li:has(iframe) { grid-column: 1 / -1; }
   button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid ${props => props.theme.colors.border}; border-radius: 16px; background: #000; }
   button img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; }
+  iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #000; }
   li > span { display: block; margin-top: 0.6rem; font-weight: 600; }
   .play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: #fff; transform: translate(-50%, -50%); }
 `;
@@ -1083,8 +1083,31 @@ export const RoadmapChart = styled.div`
   border-radius: 16px;
   background: ${props => props.theme.colors.surface};
 
-  .stop { display: block; width: fit-content; margin: 1.25rem 0 0 auto; font-weight: 600; }
-  .stop span { margin-right: 0.45rem; }
+  .stop {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr);
+    align-items: center;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid ${props => props.theme.colors.border};
+    color: ${props => props.theme.colors.text};
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px dashed ${props => props.theme.colors.accent};
+    border-radius: 9px;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .stop:hover .open { background: ${props => props.theme.colors.accent}; color: #fff; }
 
   .axis {
     position: relative;
@@ -1210,20 +1233,36 @@ export const RoadmapChart = styled.div`
   }
 
   @media (max-width: 768px) {
-    --name: 0px;
-    padding: 1.25rem 1.25rem 1.5rem;
+    /* Names stay beside the bars, and the frame goes away to leave the width to the scale. */
+    --name: 142px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
 
     .axis span:nth-child(even) {
       display: none;
     }
 
     button {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 0.35rem 0;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 0;
+      font-size: 0.8rem;
+    }
+
+    .name {
+      padding-right: 0.6rem;
+      line-height: 1.2;
     }
 
     .lane {
-      height: 24px;
+      height: 100%;
+    }
+
+    .bar {
+      inset-block: 9px;
+      border-radius: 5px;
     }
 
     .bar small, .delivery button:last-child .bar small {
@@ -1346,6 +1385,7 @@ export const CaseStudy = styled.article`
   .note { margin-top: 1rem; color: ${props => props.theme.colors.textSecondary}; font-size: 0.95rem; }
 
   .project-cover {
+    position: relative;
     overflow: hidden;
     margin-top: 2.5rem;
     border-radius: 24px;
@@ -1354,6 +1394,8 @@ export const CaseStudy = styled.article`
     > img { display: block; width: 100%; max-height: 520px; object-fit: cover; }
     &.contain > img { padding: 4rem; object-fit: contain; max-height: 320px; }
     iframe, .video { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 0; background: #000; }
+    iframe + .play { background: rgba(0, 0, 0, 0.85); pointer-events: none; }
+    &#video { scroll-margin-top: 100px; }
     .video img { width: 100%; height: 100%; object-fit: cover; }
     .play { position: absolute; inset: 0; display: grid; place-items: center; width: 72px; height: 72px; margin: auto; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; }
   }
@@ -1478,15 +1520,13 @@ export const CaseStudy = styled.article`
     .switch { display: inline-flex; gap: 0.25rem; margin-bottom: 1.25rem; padding: 0.3rem; border-radius: 999px; background: ${props => props.theme.colors.border}; }
     .switch button { padding: 0.45rem 1.5rem; border: 0; border-radius: 999px; background: transparent; color: ${props => props.theme.colors.textSecondary}; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
     .switch button[aria-pressed='true'] { background: ${props => props.theme.colors.panel}; color: ${props => props.theme.colors.text}; }
-    figcaption span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 0.45rem; border-radius: 3px; background: #E09600; }
+    figcaption span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 0.45rem; border-radius: 3px; background: #F2B200; }
     figcaption .used::before { background: ${props => props.theme.colors.accent}; }
     svg { display: block; width: 100%; }
     text { fill: ${props => props.theme.colors.textSecondary}; font-size: 13px; }
     line { stroke: ${props => props.theme.colors.border}; }
     rect.used { fill: ${props => props.theme.colors.accent}; }
-    rect.sent { fill: #E09600; fill-opacity: 0.38; }
-    figcaption .sent::before { opacity: 0.38; }
-    figcaption .solar::before { height: 4px; margin-bottom: 4px; border-radius: 2px; }
+    figcaption .solar::before { width: 22px; height: 3px; margin-bottom: 4px; border-radius: 0; background: repeating-linear-gradient(to right, #F2B200 0 6px, transparent 6px 8px); }
     rect.heat { fill: #D1495B; }
     figcaption .heat::before { background: #D1495B; }
     rect.oven { fill: #0E9384; }
@@ -1499,7 +1539,7 @@ export const CaseStudy = styled.article`
     rect.hit:hover { fill: ${props => props.theme.colors.text}; fill-opacity: 0.12; }
     .on-fill { pointer-events: none; }
     .on-fill text { fill: #fff; stroke: rgba(0, 0, 0, 0.55); stroke-width: 3px; paint-order: stroke; font-weight: 700; }
-    polyline { fill: none; stroke: #E09600; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    polyline { fill: none; stroke: #F2B200; stroke-width: 3; stroke-dasharray: 7 3.5; stroke-linejoin: round; }
   }
 
   .lightbox {
@@ -1523,6 +1563,9 @@ export const CaseStudy = styled.article`
     .numbers-row { gap: 1rem; }
     .chart { padding: 1rem 0.75rem; }
     .chart text { font-size: 17px; }
+    /* Edge to edge: below 200px of height the buttons of the YouTube player overlap. */
+    .project-cover:has(iframe, .video) { margin-inline: -1.5rem; border-radius: 0; }
+    .project-cover iframe { min-height: 200px; }
   }
 `;
 

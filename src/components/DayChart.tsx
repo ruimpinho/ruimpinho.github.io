@@ -9,7 +9,6 @@ const layers = [
   { key: 'oven', name: 'Oven' },
   { key: 'heat', name: 'Water heater' },
   { key: 'used', name: 'EV charging' },
-  { key: 'sent', name: 'Wasted' },
 ];
 
 // One simulated day: the bars move from how it was to how the automation runs it.
@@ -52,14 +51,13 @@ const DayChart: FC = () => {
         {[0, 500, 1000, 1500, 2000, 2500, 3000].map((tick) => (
           <g key={tick}><line x1="46" x2="640" y1={HEIGHT - pixels(tick)} y2={HEIGHT - pixels(tick)} /><text x="40" y={HEIGHT + 4 - pixels(tick)} textAnchor="end">{tick}</text></g>
         ))}
-        {summerDay.map(({ time, solar, home, oven, heater, ev, fixedHeater, fixedEv, unused, wasted }, i) => {
+        {summerDay.map(({ time, solar, home, oven, heater, ev, fixedHeater, fixedEv }, i) => {
           const heat = automated ? heater : fixedHeater;
           const car = automated ? ev : fixedEv;
-          const lost = automated ? wasted : unused;
           let top = HEIGHT;
           return (
             <g key={time}>
-              {[home, oven, heat, car, lost].map((value, layer) => {
+              {[home, oven, heat, car].map((value, layer) => {
                 top -= pixels(value);
                 return <rect key={layers[layer].key} className={layers[layer].key} x={50 + i * 12.25} width="10.75" y={top} height={pixels(value)} style={{ y: `${top}px`, height: `${pixels(value)}px` } as React.CSSProperties} />;
               })}

@@ -1,6 +1,6 @@
 // A simulated summer day that follows the rules of the real automation: the water heater first,
 // then the EV takes whatever is left. One value per 15-minute net metering period, in watts.
-export interface Period { time: string; solar: number; home: number; oven: number; heater: number; ev: number; fixedHeater: number; fixedEv: number; unused: number; wasted: number }
+export interface Period { time: string; solar: number; home: number; oven: number; heater: number; ev: number; fixedHeater: number; fixedEv: number }
 
 const VOLTS = 230;
 const PEAK = 2300;
@@ -36,7 +36,5 @@ export const summerDay: Period[] = Array.from({ length: 48 }, (_, i) => {
   const time = `${Math.floor(hour)}:${String((hour % 1) * 60).padStart(2, '0')}`;
   return {
     time, solar, home, oven, heater, ev, fixedHeater, fixedEv,
-    unused: Math.max(solar - home - oven - fixedHeater - fixedEv, 0), // without the automation
-    wasted: Math.max(solar - home - oven - heater - ev, 0), // with it
   };
 });

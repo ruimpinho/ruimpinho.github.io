@@ -56,8 +56,8 @@ const ProjectPage: FC = () => {
               {project.photos && <Gallery auto id="rsna" className="photos" label="RSNA 2019">{project.photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" />)}</Gallery>}
               {/* The large picture or video comes after the text. When it is only the logo, it is already next to the facts. */}
               {project.image !== project.logo?.image && (
-                <div className={`project-cover ${project.imageMode || ''}`}>
-                  {project.cover ? <img src={project.cover.src} alt={project.cover.alt} /> : project.image ? <img src={project.image} alt="" /> : project.video && <Video id={project.video} title={project.name} />}
+                <div className={`project-cover ${project.imageMode || ''}`} id={project.video && 'video'}>
+                  {project.cover ? <img src={project.cover.src} alt={project.cover.alt} /> : project.image ? <img src={project.image} alt="" /> : project.video && <Video ready id={project.video} title={project.name} />}
                 </div>
               )}
             </div>

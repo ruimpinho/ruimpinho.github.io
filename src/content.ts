@@ -117,7 +117,7 @@ export const experience: Job[] = [
     ],
     media: [
       { label: 'Company website', image: '/sensingfuture-website.jpg', url: 'https://sensingfuture.com/' },
-      { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: '/projects/rose' },
+      { label: 'ROSE demo', image: 'https://img.youtube.com/vi/b-PXUVOqjZY/mqdefault.jpg', url: '/projects/rose#video' },
       { label: 'RSNA 2019, Chicago', image: '/rsna-2019.jpg', url: '/projects/rose#rsna' },
       { label: 'PhysioSensing', image: 'https://img.youtube.com/vi/mAHisGCOYgw/mqdefault.jpg', url: '/projects/physiosensing' },
       { label: 'LEAVES', image: '/leaves-project.jpg', url: '/projects/leaves' },
