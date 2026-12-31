@@ -634,7 +634,7 @@ export const AboutMe = styled(TimelineSection)`
   > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 1.5rem 4rem; max-width: 1040px; margin: 0 auto; }
   p { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.7; }
   p:last-child { margin-bottom: 0; }
-  img { display: block; width: 100%; height: auto; aspect-ratio: 758 / 1075; border-radius: 20px; object-fit: cover; object-position: 50% 15%; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 710 / 1000; border-radius: 20px; object-fit: cover; object-position: 50% 15%; }
 
   @media (max-width: 800px) {
     > div { grid-template-columns: minmax(0, 1fr); }
@@ -807,17 +807,6 @@ export const Columns = styled.div`
 
   .skills h2 + h3 {
     margin-top: 0;
-  }
-
-  .skills ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .skills li {
-    margin: 0 0 0.45rem;
-    line-height: 1.5;
   }
 `;
 

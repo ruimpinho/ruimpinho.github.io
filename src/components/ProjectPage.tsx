@@ -40,7 +40,7 @@ const ProjectPage: FC = () => {
         <>
           <div className="columns">
             <div>
-              {project.logo && <img className={`project-logo ${project.logo.background ? 'mark' : ''}`} src={project.logo.image} alt={`${project.name} logo`} style={{ background: project.logo.background }} />}
+              {project.logo && <img className={`project-logo ${project.logo.background ? 'mark' : ''}`} src={project.logo.image} alt={`${unlisted.includes(project) ? facts.find(([label]) => label === 'Company')?.[1] : project.name} logo`} style={{ background: project.logo.background }} />}
               <dl>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
               {project.seals && <div className="seals">{project.seals.map(({ image, alt, width, height, background }) => <img key={image} src={image} alt={alt} width={width} height={height} style={{ background }} loading="lazy" />)}</div>}
             </div>

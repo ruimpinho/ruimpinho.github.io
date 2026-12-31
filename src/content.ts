@@ -184,32 +184,31 @@ export const strengths = [
 ];
 
 // Levels go from 1 to 5.
-export const skills: { area: string; items: string[] }[] = [
+export const skills: { area: string; items: [string, number][] }[] = [
   {
     area: 'Lead',
     items: [
-      'Project and stakeholder management',
-      'Agile, Scrum, Waterfall and the SAFe mindset',
-      'Risk, scope and budget management',
-      'Steering committees and client escalations',
+      ['Project & stakeholder management', 5],
+      ['Agile, Scrum, Waterfall and the SAFe mindset', 5],
+      ['Risk and budget management', 4],
     ],
   },
   {
     area: 'Deliver',
     items: [
-      'Functional analysis, requirements and specifications',
-      'User acceptance testing (UAT), go-live and hypercare',
-      'Jira, Confluence, Miro, Trello, Microsoft Project',
-      'Salesforce, Odoo, SharePoint, Power BI',
+      ['Functional analysis, requirements and specifications', 4],
+      ['Atlassian Jira, Confluence, Miro, Trello', 5],
+      ['Salesforce, Odoo and other CRMs', 4],
+      ['Microsoft Project, SharePoint, Power BI', 4],
     ],
   },
   {
     area: 'Technical fluency',
     items: [
-      'AI for productivity and automation: Claude, ChatGPT',
-      'Cloud and DevOps: Docker, Kubernetes, AWS, Azure, CI/CD, GitHub',
-      'Web: HTML, CSS, JavaScript, TypeScript, React',
-      'Also: SQL, C#, WPF, Python, Arduino',
+      ['AI for productivity and automation: Claude, ChatGPT', 4],
+      ['Git, GitHub, Xcode, macOS, Windows, Linux', 3],
+      ['HTML, CSS, Sass, Bootstrap, JavaScript, TypeScript, React', 3],
+      ['SQL, C#, WPF, Python, Arduino', 2],
     ],
   },
 ];
@@ -648,7 +647,7 @@ export const unlisted: Project[] = [
     name: 'E-invoicing projects at Sovos', topics: [], year: '2025 - 2026',
     title: 'E-invoicing and tax compliance for enterprise clients',
     text: 'At Sovos I led more than 40 projects for enterprise clients, with over 30 of them overlapping and more than 10 clients in parallel. I was their main point of contact.',
-    clientsOf: 'Sovos',
+    clientsOf: 'Sovos', logo: { image: '/company-sovos.svg', background: '#fff' },
     details: {
       facts: [['Role', 'Senior Project Manager'], ['Company', 'Sovos'], ['Period', '2025 - 2026'], ['Projects', '40+ in total, 30+ overlapping'], ['Clients', '10+ in parallel'], ['Location', 'Remote']],
       about: 'Sovos is a US-based software company for tax compliance and e-invoicing. Its clients connect their ERP systems to the platform and have to follow local and international rules. My work was to bring those projects live, with many subprojects active at the same time.',
@@ -666,7 +665,7 @@ export const unlisted: Project[] = [
     name: 'Release automation at Broadvoice', topics: [], year: '2021 - 2024',
     title: 'Release automation, Scrum and lower cloud costs',
     text: 'At Broadvoice I was the lead project manager of a release automation project, Scrum Master of the DevOps team and manager of a project to reduce operational costs, all for a cloud contact center platform.',
-    image: '/agile-scrum.svg', alt: 'A board with three columns of tasks',
+    image: '/agile-scrum.svg', alt: 'A board with three columns of tasks', logo: { image: '/company-broadvoice.avif', background: '#fff' },
     details: {
       facts: [['Role', 'IT Project Manager and Scrum Master'], ['Company', 'Broadvoice'], ['Period', '2021 - 2024'], ['Product', 'Cloud contact center platform (CCaaS)'], ['Technologies', 'Docker, Kubernetes, AWS, Microsoft Azure, CI/CD, GitHub, Grafana'], ['Location', 'Remote, across several time zones']],
       about: 'Broadvoice is a US-based cloud communications and contact center company. I worked on three fronts there: release new versions with fewer manual steps and fewer dependencies between teams, keep the DevOps team moving, and match the infrastructure to what each client needs.',
