@@ -40,17 +40,17 @@ export const experience: Job[] = [
   {
     years: '2026 - Today', begins: 2026.5, role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
-      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
+      'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem (EA), the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
       'Aligning all the project\'s stakeholders with the technical team, from analysis to implementation.',
       'Running both projects with full ownership, and reporting directly to C-level management.',
       'Leveraging AI tools to increase team and stakeholder productivity.',
     ],
     media: [
-      { label: 'Ecossistema de Aprendizagem', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
-      { label: 'Recursos Educativos Digitais', image: '/gired.jpg', url: '/projects/recursos-educativos-digitais-reds' },
+      { label: 'Ecossistema de Aprendizagem (EA)', image: '/ea-resources.jpg', url: '/projects/ecossistema-de-aprendizagem' },
+      { label: 'Recursos Educativos Digitais (REDs)', image: '/gired.jpg', url: '/projects/recursos-educativos-digitais-reds' },
     ],
     inlineLinks: [
-      { label: 'Ecossistema de Aprendizagem', url: '/projects/ecossistema-de-aprendizagem' },
+      { label: 'Ecossistema de Aprendizagem (EA)', url: '/projects/ecossistema-de-aprendizagem' },
       { label: 'Recursos Educativos Digitais (REDs)', url: '/projects/recursos-educativos-digitais-reds' },
     ],
   },
@@ -259,7 +259,6 @@ export interface Phase { name: string; items: [string, string][] }
 
 interface Project {
   name: string;
-  short?: string;
   // How the work was delivered, for the roadmap.
   method?: 'Waterfall' | 'Agile';
   // Where the bar starts and ends, when it was not with the year.
@@ -355,18 +354,18 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', lang: 'pt', image: '/gired.jpg', alt: 'GiRED, the learning platform, with a list of illustrated courses',
+    name: 'Recursos Educativos Digitais (REDs)', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', lang: 'pt', image: '/gired.jpg', alt: 'GiRED, the learning platform, with a list of illustrated courses',
     logo: { image: '/logos/gired.png', background: '#fff' },
-    mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
+    mention: { words: 'Ecossistema de Aprendizagem (EA)', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
-    text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem. The public specification calls for 2,290 learning sequences.',
+    text: 'Interactive learning resources in Portuguese, Maths and Science for grades 1 to 9, delivered through Ecossistema de Aprendizagem (EA). The public specification calls for 2,290 learning sequences.',
     note: 'For the Ministry of Education (EduQA). Funded by the Recovery and Resilience Plan (PRR) and NextGenerationEU.',
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
     moreLinks: [{ label: 'Public specification', url: RED_SPEC }, { label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/104202-2026' }],
     details: {
       facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Platform', 'Open edX'], ['Technologies', 'Python, Django, JavaScript, jQuery, Backbone.js, HTML and CSS'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
-        'Joined during execution. I manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
+        'Joined during execution. I manage the project alongside Ecossistema de Aprendizagem (EA), the platform that delivers the resources.',
         'Coordinate the stakeholders and keep the work aligned with the goals of the contract.',
         'Work directly with the technical team to meet the public specification.',
         'Follow a Scrum-based approach, as the specification requires.',

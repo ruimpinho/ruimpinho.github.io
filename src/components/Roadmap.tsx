@@ -29,7 +29,7 @@ const charts: { label: string; path: string; items: Item[] }[] = [
     label: 'Projects', path: '/projects',
     items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST)
       .sort((a, b) => place(a.name) - place(b.name))
-      .map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method, begins: p.begins, ends: p.ends })),
+      .map((p) => ({ name: p.title || p.name, years: p.year, id: slug(p.name), method: p.method, begins: p.begins, ends: p.ends })),
   },
 ];
 const ticks = Array.from({ length: LAST - FIRST }, (_, i) => FIRST + i);

@@ -11,7 +11,7 @@ export const menu: MenuEntry[] = [
   },
   {
     name: 'Projects', path: '/projects', sections: [],
-    pages: projects.map(({ name, lang }) => ({ name, lang, path: `/projects/${slug(name)}` })),
+    pages: projects.map(({ name, title, lang }) => ({ name: title || name, lang, path: `/projects/${slug(name)}` })),
   },
   { name: 'Contact', path: '/contact', sections: [] },
 ];

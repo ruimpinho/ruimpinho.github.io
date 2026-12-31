@@ -68,7 +68,7 @@ const Projects: FC = () => {
                 <p>{p.text}</p>
                 {p.note && <p className="project-note">{p.note}</p>}
                 <div className="project-links">
-                  <Link className="main-link" to={`/projects/${slug(p.name)}`} aria-label={`Find more about ${p.name}`}>Find more<Arrow /></Link>
+                  <Link className="main-link" to={`/projects/${slug(p.name)}`} aria-label={`Find more about ${p.title || p.name}`}>Find more<Arrow /></Link>
                   {p.url && <a href={p.url} {...newTab}>{p.linkLabel}<Arrow /></a>}
                 </div>
               </div>
