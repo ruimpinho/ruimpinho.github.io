@@ -8,6 +8,7 @@ import PetProjects from './PetProjects';
 import Video from './Video';
 import { withTransition } from '../utils/motion';
 import { projects, slug } from '../content';
+import newTab from '../utils/newTab';
 
 const topics = ['All', ...new Set(projects.flatMap((p) => p.topics))];
 
@@ -51,7 +52,7 @@ const Projects: FC = () => {
             <ProjectCard key={p.name} id={slug(p.name)} className={`project reveal ${width[i]}`} style={{ '--card': `card-${slug(p.name)}` } as React.CSSProperties}>
               {p.image ? (
                 <div className={`project-preview ${p.imageMode || ''}`}>
-                  <img src={p.image} alt={`${p.name} preview`} />
+                  <img src={p.image} alt={p.alt || ''} />
                 </div>
               ) : p.gallery ? (
                 <Gallery label={p.name}>
@@ -63,12 +64,12 @@ const Projects: FC = () => {
                 <Flow />
               ) : null}
               <div className="project-info">
-                <h4>{p.title || p.name}<small className="project-year">{p.year}</small></h4>
+                <h2 className="card-title" lang={p.lang}>{p.title || p.name}<small className="project-year">{p.year}</small></h2>
                 <p>{p.text}</p>
                 {p.note && <p className="project-note">{p.note}</p>}
                 <div className="project-links">
                   <Link className="main-link" to={`/projects/${slug(p.name)}`} aria-label={`Find more about ${p.name}`}>Find more<Arrow /></Link>
-                  {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}<Arrow /></a>}
+                  {p.url && <a href={p.url} {...newTab}>{p.linkLabel}<Arrow /></a>}
                 </div>
               </div>
             </ProjectCard>

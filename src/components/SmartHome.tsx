@@ -4,6 +4,7 @@ import Flow from './Flow';
 import { Arrow } from './Icon';
 import Phases from './Phases';
 import { smartHome } from '../content';
+import newTab from '../utils/newTab';
 
 const { facts, returns, phases, integrations, rooms, together } = smartHome;
 
@@ -38,7 +39,7 @@ const SmartHome: FC = () => {
 
       <section>
         <h2>Integrations I use</h2>
-        <p className="lead">Everything runs on <a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant</a>, an open source platform. These are some of the integrations that connect it to my devices and data.</p>
+        <p className="lead">Everything runs on <a href="https://www.home-assistant.io/" {...newTab}>Home Assistant</a>, an open source platform. These are some of the integrations that connect it to my devices and data.</p>
         <div className="integrations">
           {integrations.map(({ title, items }) => (
             <div key={title}>
@@ -51,7 +52,7 @@ const SmartHome: FC = () => {
                       <span><strong>{name}{url && <Arrow />}</strong>{use}</span>
                     </>
                   );
-                  return <li key={name}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{content}</a> : <div className="item">{content}</div>}</li>;
+                  return <li key={name}>{url ? <a href={url} {...newTab}>{content}</a> : <div className="item">{content}</div>}</li>;
                 })}
               </ul>
             </div>

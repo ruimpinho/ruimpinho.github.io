@@ -194,7 +194,7 @@ export const TimelineItem = styled.div`
 
   .year {
     font-weight: 700;
-    color: ${props => props.theme.colors.accent};
+    color: ${props => props.theme.colors.link};
     font-size: 1.25rem;
   }
 
@@ -383,7 +383,7 @@ export const ProjectsGrid = styled.div`
     &.bento > .half { grid-column: span 3; }
     &.bento > .wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
     &.bento > .wide .project-info { padding: 2rem 2.5rem; }
-    &.bento > .wide h4 { font-size: 1.6rem; }
+    &.bento > .wide .card-title { font-size: 1.6rem; }
     &.bento > .wide p { font-size: 1.05rem; }
   }
 `;
@@ -478,7 +478,8 @@ export const ProjectCard = styled.div`
     flex-direction: column;
     padding: 1.6rem;
 
-    h4 {
+    .card-title {
+      font-size: 1.25rem;
       margin-top: 0;
       margin-bottom: 0.75rem;
       color: ${props => props.theme.colors.text};
@@ -572,7 +573,7 @@ export const ContactDetails = styled.dl`
     touch-action: pan-y;
 
     &:active { cursor: grabbing; }
-    &:focus-visible { outline: 3px solid ${props => props.theme.colors.accent}; outline-offset: -44px; }
+    &:focus-visible { outline: 3px solid ${props => props.theme.colors.link}; outline-offset: -44px; }
   }
 
   @media (max-width: 860px) {
@@ -614,7 +615,7 @@ export const ContactCard = styled.form`
 
   .whatsapp { display: grid; gap: 0.35rem; font-weight: 600; }
   .number { display: flex; max-width: 420px; border: 1px solid ${props => props.theme.colors.textSecondary}; border-radius: 8px; background: ${props => props.theme.colors.background}; }
-  .number:focus-within { outline: 2px solid ${props => props.theme.colors.accent}; outline-offset: 1px; }
+  .number:focus-within { outline: 2px solid ${props => props.theme.colors.link}; outline-offset: 1px; }
   .number input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; outline: none; }
   .country { position: relative; display: flex; flex: none; border-right: 1px solid ${props => props.theme.colors.border}; border-radius: 7px 0 0 7px; font-weight: 400; }
   .country:hover, .country:focus-within { background: ${props => props.theme.colors.border}; }
@@ -734,11 +735,11 @@ export const ContactButtons = styled.div`
 
     &.outline {
       background: transparent;
-      color: ${props => props.theme.colors.accent};
+      color: ${props => props.theme.colors.link};
       box-shadow: inset 0 0 0 1px ${props => props.theme.colors.accent};
 
       &:hover {
-        color: ${props => props.theme.colors.accent};
+        color: ${props => props.theme.colors.link};
       }
     }
 
@@ -763,7 +764,7 @@ export const ListItem = styled.li`
   }
 
   a {
-    color: ${props => props.theme.colors.accent};
+    color: ${props => props.theme.colors.link};
     text-decoration: none;
 
     &:hover {
@@ -1044,7 +1045,7 @@ export const PhaseMap = styled.ol`
   > li:nth-child(even) .ring { background: linear-gradient(var(--off) 50%, var(--on) 50%); }
   .ring::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: ${props => props.theme.colors.panel}; }
   h3 { position: relative; max-width: 9.5rem; margin: 0; font-size: 1.05rem; line-height: 1.25; }
-  .number { position: relative; color: ${props => props.theme.colors.accent}; font-size: 1.7rem; font-weight: 800; line-height: 1.3; }
+  .number { position: relative; color: ${props => props.theme.colors.link}; font-size: 1.7rem; font-weight: 800; line-height: 1.3; }
   > li > ul { display: grid; gap: 0.9rem; padding: 1.25rem 0.9rem 0; }
   ul li { color: ${props => props.theme.colors.textSecondary}; font-size: 0.92rem; line-height: 1.45; }
   ul strong { display: block; color: ${props => props.theme.colors.text}; font-size: 1rem; }
@@ -1090,7 +1091,7 @@ export const StrengthsGrid = styled.ul`
 
 // One Gantt chart of the career roadmap.
 export const RoadmapChart = styled.section`
-  --name: 246px;
+  --name: 236px;
   view-timeline: --roadmap block;
   & + & { margin-top: 1.5rem; }
   position: relative;
@@ -1128,6 +1129,7 @@ export const RoadmapChart = styled.section`
       position: absolute;
       transform: translateX(-50%);
     }
+    i { font-style: normal; }
   }
 
   .heading {
@@ -1162,16 +1164,16 @@ export const RoadmapChart = styled.section`
   }
 
   .name {
-    padding: 0.25rem 1rem 0.25rem 0;
+    padding: 0.25rem 0.5rem 0.25rem 0;
     line-height: 1.3;
   }
 
-  /* Vertical rules every two years, matching the axis. */
+  /* One vertical rule for each year, matching the axis. */
   .lane {
     position: relative;
     height: 100%;
     min-height: 34px;
-    background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(200% / var(--years)));
+    background: repeating-linear-gradient(to right, ${props => props.theme.colors.border} 0 1px, transparent 1px calc(100% / var(--years)));
   }
 
   .bar {
@@ -1197,7 +1199,7 @@ export const RoadmapChart = styled.section`
 
   /* Waterfall moves one way, from phase to phase. */
   .waterfall .shape {
-    background: #17708A;
+    background: #7A4FC0;
     clip-path: polygon(0 0, calc(100% - var(--tip, 10px)) 0, 100% 50%, calc(100% - var(--tip, 10px)) 100%, 0 100%);
   }
 
@@ -1205,6 +1207,9 @@ export const RoadmapChart = styled.section`
   .agile .shape { background: linear-gradient(#177A42, #177A42) 0 0 / 87px 100% no-repeat, repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px); }
 
   .ongoing { padding-right: 0; }
+  .short { --tip: 5px; padding: 0 0 0 4px; }
+  .short small { font-size: 0.7rem; }
+  @media (max-width: 1270px) { .short small { display: none; } }
 
   /* What is still going on fades out, because it has no end yet. */
   .ongoing .shape {
@@ -1239,6 +1244,7 @@ export const RoadmapChart = styled.section`
 
   /* The dates do not fit inside the shortest bars; the axis is enough. */
   @media (max-width: 1150px) {
+    .axis i { display: none; }
     .bar small { display: none; }
     .ongoing .shape { -webkit-mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); }
     .agile .bar .shape { background: repeating-linear-gradient(to right, #177A42 0 12px, transparent 12px 14px); }
@@ -1280,6 +1286,8 @@ export const RoadmapChart = styled.section`
     }
 
     .bar .shape { --tip: 7px; }
+    .short { border-radius: 2px; }
+    .short .shape { --tip: 3px; }
   }
 `;
 
@@ -1296,7 +1304,7 @@ export const ScrumBoard = styled.div`
 
   .where {
     margin: 0.4rem 0 1rem;
-    color: ${props => props.theme.colors.accent};
+    color: ${props => props.theme.colors.link};
     font-weight: 600;
   }
 
@@ -1390,7 +1398,7 @@ export const CaseStudy = styled.article`
   h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.1; }
   section { margin-top: 5rem; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
-  .years { margin: 1.5rem 0 0; color: ${props => props.theme.colors.accent}; font-weight: 700; }
+  .years { margin: 1.5rem 0 0; color: ${props => props.theme.colors.link}; font-weight: 700; }
   .intro, .lead { font-size: 1.15rem; }
   .meaning { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; }
   .columns li a { text-decoration: underline; text-underline-offset: 3px; }
@@ -1539,12 +1547,14 @@ export const CaseStudy = styled.article`
     line { stroke: ${props => props.theme.colors.border}; }
     rect.used { fill: ${props => props.theme.colors.accent}; }
     figcaption .solar::before { width: 22px; height: 3px; margin-bottom: 4px; border-radius: 0; background: repeating-linear-gradient(to right, #F2B200 0 6px, transparent 6px 8px); }
-    rect.heat { fill: #D1495B; }
-    figcaption .heat::before { background: #D1495B; }
+    rect.heat { fill: #C2410C; }
+    figcaption .heat::before { background: #C2410C; }
     rect.oven { fill: #0E9384; }
     figcaption .oven::before { background: #0E9384; }
     rect.home { fill: ${props => props.theme.colors.textSecondary}; }
     figcaption .home::before { background: ${props => props.theme.colors.textSecondary}; }
+    /* A thin gap keeps the parts apart, also for people who do not see their colours. */
+    rect:not(.hit) { stroke: ${props => props.theme.colors.panel}; stroke-width: 1; }
     rect:not(.hit) { transition: y 1.2s cubic-bezier(0.4, 0, 0.2, 1), height 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
     @media (prefers-reduced-motion: reduce) { rect:not(.hit) { transition: none; } }
     rect.hit { fill: transparent; }

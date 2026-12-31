@@ -90,7 +90,7 @@ export const experience: Job[] = [
     tags: ['Salesforce', 'E-invoicing', 'Tax compliance', 'ERP integrations'],
   },
   {
-    years: '2021 - 2024', role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
+    years: '2021 - 2024', begins: 2021.5, role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
     bullets: [
       'Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).',
       'Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.',
@@ -109,7 +109,7 @@ export const experience: Job[] = [
     tags: ['Node.js', 'Docker', 'Kubernetes', 'Service orchestration', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
   },
   {
-    years: '2017 - 2021', role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
+    years: '2017 - 2021', ends: 2021.5, role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
     bullets: [
       'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
       'Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
@@ -247,8 +247,9 @@ interface Project {
   short?: string;
   // How the work was delivered, for the roadmap.
   method?: 'Waterfall' | 'Agile';
-  // Where the bar starts, when it was not at the beginning of the year.
+  // Where the bar starts and ends, when it was not with the year.
   begins?: number;
+  ends?: number;
   year: string;
   text: string;
   note?: string;
@@ -262,6 +263,10 @@ interface Project {
   photos?: { src: string; alt: string }[];
   videoGroups?: { title: string; text: string; videos: { id: string; title: string }[] }[];
   image?: string;
+  // What the picture shows, for people who cannot see it.
+  alt?: string;
+  // Language of the name, so screen readers pronounce it well.
+  lang?: string;
   imageMode?: 'cover' | 'contain';
   // Large picture of the project page, when it is not the one on the card.
   cover?: { src: string; alt: string };
@@ -296,7 +301,7 @@ export const rosePicture = { src: '/rose-stations.jpg', alt: 'The medical statio
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', method: 'Agile', begins: 2026.5, title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', method: 'Agile', begins: 2026.5, title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', lang: 'pt', image: '/ea-resources.jpg', alt: 'Page of the platform with example lessons for primary school, each with a picture, its length and its subject',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -333,7 +338,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/gired.jpg',
+    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', lang: 'pt', image: '/gired.jpg', alt: 'GiRED, the learning platform, with a list of illustrated courses',
     logo: { image: '/logos/gired.png', background: '#fff' },
     mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -371,7 +376,7 @@ export const projects: Project[] = [
     details: { facts: [], did: [] },
   },
   {
-    name: 'TWIN', method: 'Waterfall', topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg', logo: { image: '/twin-cover.svg' },
+    name: 'TWIN', method: 'Waterfall', begins: 2021.5, topics: ['IT', 'R&D'], year: '2021 - 2023', image: '/twin-cover.svg', alt: 'TWIN logo', logo: { image: '/twin-cover.svg' },
     seals: [{ image: '/funding/compete2020.png', alt: 'COMPETE 2020, Portugal 2020 and the European Regional Development Fund', width: 760, height: 77 }],
     text: 'Hybrid cloud platform to manage contact center services and infrastructure, designed for low-latency, real-time communication.',
     note: '€950k R&D project with Instituto de Telecomunicações, co-funded by COMPETE 2020.',
@@ -397,7 +402,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'BodyCare', method: 'Waterfall', topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg',
+    name: 'BodyCare', method: 'Waterfall', ends: 2021.5, topics: ['Healthcare', 'R&D'], year: '2021', image: '/bodycare-project.jpg', alt: 'A bed with a sensor mat under the pillow, shown at a technology fair',
     text: 'Sensorized textile mat for hospital beds that helps prevent pressure ulcers. It detects anomalies and informs healthcare professionals through pressure map software. I wrote the funding proposal, managed the project and coordinated its stakeholders.',
     note: 'With Nanopaint. Funded by SmartX, the European Smart Textiles Accelerator.',
     seals: [{ image: '/funding/smartx.png', alt: 'SmartX, European Smart Textiles Accelerator', width: 220, height: 109 }],
@@ -417,7 +422,7 @@ export const projects: Project[] = [
   },
   {
     // leaves-project.eu has expired and now hosts a casino site: don't link to it.
-    name: 'LEAVES', method: 'Waterfall', topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2021', image: '/leaves-project.jpg', logo: { image: '/leaves-project.jpg' },
+    name: 'LEAVES', method: 'Waterfall', ends: 2021.5, topics: ['IT', 'Healthcare', 'R&D'], year: '2020 - 2021', image: '/leaves-project.jpg', alt: 'LEAVES logo over a photo of older people playing a board game together', logo: { image: '/leaves-project.jpg' },
     text: 'Online service that helps older adults cope with prolonged grief after losing their spouse. I managed Sensing Future\'s part of the project and built its full website.',
     note: 'Funded by the European AAL Programme: €2.5M, with nine partners from the Netherlands, Switzerland and Portugal.',
     seals: [{ image: '/funding/aal.png', alt: 'AAL Programme', width: 263, height: 124 }],
@@ -482,7 +487,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'PhysioSensing', method: 'Waterfall', topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
+    name: 'PhysioSensing', method: 'Agile', ends: 2021.5, topics: ['IT', 'Healthcare'], year: '2017 - 2021', video: 'mAHisGCOYgw',
     logo: { image: '/logos/physiosensing.svg', background: '#fff' },
     text: 'Medical device software to assess balance and gait. I developed new evaluation protocols in C# and WPF.',
     linkLabel: 'Official website', url: 'http://www.physiosensing.net/',

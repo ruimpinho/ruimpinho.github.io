@@ -10,11 +10,12 @@ import Stats from './Stats';
 import { summary, experience, slug } from '../content';
 import nameGlow from '../utils/nameGlow';
 import ruipic from '../portrait.jpg';
+import newTab from '../utils/newTab';
 
 const Home: FC = () => (
   <PageContainer>
     <HeroSection>
-      <img src={ruipic} alt="Rui Pinho" />
+      <img src={ruipic} alt="Portrait of Rui Pinho" />
       <h1 {...nameGlow}><span>Rui Pinho</span></h1>
       <h2>Senior Technical Project Manager</h2>
       <p>{summary}</p>
@@ -36,13 +37,14 @@ const Home: FC = () => (
         <TimelineItem key={job.company} id={slug(job.company)} className="reveal">
           <div className="job-meta">
             <div className="year">{job.years}</div>
-            <a href={job.url} target="_blank" rel="noopener noreferrer">
-              <img src={job.logo} alt={job.company} />
+            {/* The name below has the same link, so keyboards and screen readers skip this one. */}
+            <a href={job.url} {...newTab} tabIndex={-1} aria-hidden="true">
+              <img src={job.logo} alt={`${job.company} logo`} />
             </a>
           </div>
           <div className="content">
             <h3>{job.role}</h3>
-            <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
+            <a href={job.url} {...newTab}>{job.company}</a>
             {job.facts && <Scale>{job.facts.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}</Scale>}
             <ul>{job.bullets.map((bullet) => <li key={bullet}><ExperienceBullet text={bullet} links={job.inlineLinks} /></li>)}</ul>
             {job.clients && (

@@ -16,7 +16,7 @@ const span = ({ years, begins, ends }: Item) => {
   const start = begins || Number(from);
   // Dates are in years, so the last year counts in full unless `ends` says otherwise.
   const end = ends || (to === 'Today' ? LAST : Number(to || from) + 1);
-  return { className: to === 'Today' ? 'bar ongoing' : 'bar', style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
+  return { className: `bar ${to === 'Today' ? 'ongoing' : ''} ${end - start < 1 ? 'short' : ''}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
 };
 
 // A Gantt chart goes down as time goes by, so the oldest comes first. New projects that are not listed go last.
@@ -29,10 +29,10 @@ const charts: { label: string; path: string; items: Item[] }[] = [
     label: 'Projects', path: '/projects',
     items: projects.filter(({ year }) => Number(year.slice(0, 4)) >= FIRST)
       .sort((a, b) => place(a.name) - place(b.name))
-      .map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method, begins: p.begins })),
+      .map((p) => ({ name: p.short || p.name, years: p.year, id: slug(p.name), method: p.method, begins: p.begins, ends: p.ends })),
   },
 ];
-const ticks = Array.from({ length: (LAST - FIRST) / 2 + 1 }, (_, i) => FIRST + i * 2);
+const ticks = Array.from({ length: LAST - FIRST }, (_, i) => String(FIRST + i));
 
 const Roadmap: FC = () => {
   const goTo = useGoTo();
@@ -47,7 +47,7 @@ const Roadmap: FC = () => {
             {label === 'Projects' && <p aria-hidden="true"><span className="waterfall"><i className="shape" />Waterfall</span><span className="agile"><i className="shape" />Agile</span></p>}
           </div>
           <div className="axis" aria-hidden="true">
-            {ticks.map((year) => <span key={year} style={{ left: `${position(year)}%` }}>{year}</span>)}
+            {ticks.map((year) => <span key={year} style={{ left: `${position(Number(year))}%` }}><i>{year.slice(0, 2)}</i>{year.slice(2)}</span>)}
           </div>
           {items.map((item) => {
             const { name, years, id, method = '' } = item;

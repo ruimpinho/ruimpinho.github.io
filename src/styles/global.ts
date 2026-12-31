@@ -72,7 +72,7 @@ export default createGlobalStyle`
     padding: 0.6rem 1.25rem;
     border-color: ${props => props.theme.colors.accent};
     background: ${props => props.theme.colors.accent};
-    color: ${props => props.theme.title === 'dark' ? '#0B1020' : '#FFFFFF'};
+    color: #FFFFFF;
     font-size: 0.95rem;
   }
 
@@ -121,7 +121,7 @@ export default createGlobalStyle`
   }
 
   a {
-    color: ${props => props.theme.colors.accent};
+    color: ${props => props.theme.colors.link};
     text-decoration: none;
     transition: opacity 0.2s ease;
 
@@ -250,8 +250,38 @@ export default createGlobalStyle`
     }
   }
 
+  /* The first stop of the keyboard, unseen until then. */
+  .skip {
+    position: fixed;
+    z-index: 2000;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: ${props => props.theme.colors.text};
+    color: ${props => props.theme.colors.panel};
+    font-weight: 600;
+
+    &:not(:focus) { transform: translateY(-200%); }
+    &:hover { opacity: 1; }
+  }
+
+  /* Links inside a text are underlined, so they do not depend on colour. */
+  main :is(.lead, .article, [role='status'], dd) > a, main .content li > a, main .columns li > a, main .certifications a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+  /* The visitor paused the animations in the footer. */
+  html.still { scroll-behavior: auto; }
+  .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+
+  /* Windows high contrast removes background colours, and here they carry information. */
+  @media (forced-colors: active) {
+    .shape, .track, .track > div, .logo, .chart rect, figcaption span::before { forced-color-adjust: none; }
+  }
+
+  [tabindex='-1']:focus { outline: none; }
+
   :focus-visible {
-    outline: 3px solid ${props => props.theme.colors.accent};
+    outline: 3px solid ${props => props.theme.colors.link};
     outline-offset: 3px;
   }
 

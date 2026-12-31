@@ -4,11 +4,12 @@ import { AboutMe, NextPage, PageContainer, Panel, TimelineSection, TimelineItem,
 import { Arrow } from './Icon';
 import Tools from './Tools';
 import { aboutMe, education, skills, languages, certifications, strengths } from '../content';
+import newTab from '../utils/newTab';
 
 const Level: FC<{ name: string; level: number; note?: string }> = ({ name, level, note }) => (
   <Bar level={level}>
     <div><span>{name}</span>{note && <small>{note}</small>}</div>
-    <div className="track" role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={5} aria-valuenow={level}>
+    <div className="track" role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={5} aria-valuenow={level} aria-valuetext={`${level} out of 5`}>
       <div />
     </div>
   </Bar>
@@ -40,7 +41,7 @@ const About: FC = () => {
           <h2>Languages</h2>
           {languages.map(([name, level, note]) => <Level key={name} name={name} level={level} note={note} />)}
           <h2 className="spaced">Certifications and training</h2>
-          <ul>{certifications.map(({ name, url }) => <li key={name}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}</li>)}</ul>
+          <ul className="certifications">{certifications.map(({ name, url }) => <li key={name}>{url ? <a href={url} {...newTab}>{name}</a> : name}</li>)}</ul>
         </section>
       </Panel>
 
@@ -57,17 +58,17 @@ const About: FC = () => {
           <TimelineItem key={title}>
             <div className="job-meta">
               <div className="year">{years}</div>
-              <a href={url} target="_blank" rel="noopener noreferrer"><img src={logo} alt="University of Coimbra" /></a>
+              <a href={url} {...newTab} tabIndex={-1} aria-hidden="true"><img src={logo} alt="University of Coimbra logo" /></a>
             </div>
             <div className="content">
               <h3>{title}</h3>
-              <a href={url} target="_blank" rel="noopener noreferrer">{place}</a>
+              <a href={url} {...newTab}>{place}</a>
               {text && <p>{text}</p>}
               {bullets && <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
               {media && (
                 <div className="media">
                   {media.map(({ label, image, url: link }) => (
-                    <a key={link} href={link} target="_blank" rel="noopener noreferrer"><img src={image} alt="" loading="lazy" /><span>{label}<Arrow /></span></a>
+                    <a key={link} href={link} {...newTab}><img src={image} alt="" loading="lazy" /><span>{label}<Arrow /></span></a>
                   ))}
                 </div>
               )}

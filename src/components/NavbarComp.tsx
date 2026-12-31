@@ -42,6 +42,8 @@ const ThemeToggle: FC<{ toggleTheme: () => void }> = ({ toggleTheme }) => {
 const Pages: FC = () => {
   const { pathname, hash, key } = useLocation();
   const lastPath = useRef('');
+  const first = useRef(true);
+  const main = useRef<HTMLElement>(null);
   // The braces matter: scrollTo returns a Promise in recent browsers, which React would treat as a cleanup.
   useLayoutEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
@@ -52,10 +54,13 @@ const Pages: FC = () => {
     document.title = (page || pages[0]).title;
     // A link such as /projects/rose#rsna opens at that part of the page. On the same page, it scrolls there.
     if (target) target.scrollIntoView({ behavior: (samePage ? 'auto' : 'instant') as ScrollBehavior });
+    // On a new page, keyboards and screen readers start from its content, as after a normal page load.
+    if (!samePage && !first.current) main.current?.focus({ preventScroll: true });
+    first.current = false;
   }, [pathname, hash, key]);
 
   return (
-    <main key={pathname} className="page">
+    <main key={pathname} className="page" id="content" ref={main} tabIndex={-1}>
       <Switch>
         <Route path="/" exact component={Home} />
         <Redirect from="/home" to="/" />
@@ -78,7 +83,7 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
   return (
     <>
       <div>
-        <Navbar variant={title === 'dark' ? 'dark' : 'light'} expand="md" fixed="top" expanded={expanded} onToggle={() => setExpanded(!expanded)}>
+        <Navbar aria-label="Main" variant={title === 'dark' ? 'dark' : 'light'} expand="md" fixed="top" expanded={expanded} onToggle={() => setExpanded(!expanded)}>
           <Container>
             <Navbar.Brand as={Link} to="/" onClick={close}>
               <img src="/logo.svg" width="38" height="38" alt="" className="me-2" />
@@ -89,9 +94,9 @@ const NavbarComp: FC<NavbarCompProps> = ({ toggleTheme }) => {
               <div className="d-md-none">
                 <ThemeToggle toggleTheme={toggleTheme} />
               </div>
-              <Navbar.Toggle aria-label="Toggle navigation" />
+              <Navbar.Toggle aria-label="Menu" aria-expanded={expanded} aria-controls="main-menu" />
             </div>
-            <Navbar.Collapse>
+            <Navbar.Collapse id="main-menu">
               <Nav className="ms-auto">
                 {menu.map((entry) => <NavItem key={entry.name} {...entry} close={close} />)}
               </Nav>

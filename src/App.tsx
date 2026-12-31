@@ -40,6 +40,8 @@ const App = () => {
     <ThemeProvider theme={title === 'dark' ? dark : light}>
       <div className="App">
         <GlobalStyle />
+        <a className="skip" href="#content" onClick={(event) => { event.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to main content</a>
+        <span id="new-tab" hidden>Opens in a new tab</span>
         <NavbarComp toggleTheme={toggleTheme} />
         <Footer />
       </div>

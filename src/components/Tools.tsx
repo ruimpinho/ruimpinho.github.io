@@ -1,6 +1,7 @@
 import React, { FC, PointerEvent, useEffect, useRef } from 'react';
 import { ToolsBand } from '../styles/components';
 import { tools } from '../content';
+import { useReducedMotion } from '../utils/motion';
 
 const SPEED = 28; // pixels per second
 
@@ -15,14 +16,15 @@ const TONES: Record<string, string> = {
 // The list appears twice, so the row can loop without a visible jump. It can also be scrolled by hand.
 const Row: FC<{ items: string[][]; direction: 1 | -1 }> = ({ items, direction }) => {
   const row = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
   const drag = useRef<{ x: number; left: number } | null>(null);
 
   useEffect(() => {
     const el = row.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!el || still) return undefined;
     let frame = 0;
     let last = 0;
-    let position = direction === 1 ? 0 : el.scrollWidth / 2;
+    let position = el.scrollLeft || (direction === 1 ? 0 : el.scrollWidth / 2);
     el.scrollLeft = position;
 
     const step = (time: number) => {
@@ -43,7 +45,7 @@ const Row: FC<{ items: string[][]; direction: 1 | -1 }> = ({ items, direction })
     });
     observer.observe(el);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [direction]);
+  }, [direction, still]);
 
   const start = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse') return;

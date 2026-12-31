@@ -60,7 +60,7 @@ export const NavLinks = styled.div`
     transition: color 0.2s ease;
 
     &:hover {
-      color: ${props => props.theme.colors.accent};
+      color: ${props => props.theme.colors.link};
     }
   }
 `;

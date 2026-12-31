@@ -1,6 +1,6 @@
 import React, { FC, KeyboardEvent, PointerEvent, useContext, useEffect, useRef } from 'react';
 import { ThemeContext } from 'styled-components';
-import { reducedMotion } from '../utils/motion';
+import { useReducedMotion } from '../utils/motion';
 
 // A place on the sphere, with its longitude and Mercator height for the flat map.
 type Point = [number, number, number, number, number];
@@ -95,6 +95,7 @@ const drawFigure = (ctx: CanvasRenderingContext2D, x: number, y: number, time: n
 const Globe: FC = () => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const { title } = useContext(ThemeContext);
+  const still = useReducedMotion();
   const palette = useRef(PALETTES.light);
   palette.current = PALETTES[title === 'dark' ? 'dark' : 'light'];
   const view = useRef({ ...VIEW, zoom: 1, intro: -1, sway: 0, speed: 0, touched: 0, pointer: null as { x: number; y: number } | null, drag: false, pinch: 0, pinched: false });
@@ -148,8 +149,7 @@ const Globe: FC = () => {
     const el = canvas.current;
     const ctx = el?.getContext('2d');
     if (!el || !ctx) return undefined;
-    const still = reducedMotion();
-    if (!still) Object.assign(view.current, { lat: HOME[1], zoom: CLOSE, intro: 0 });
+    if (!still && view.current.intro < 0 && !view.current.touched) Object.assign(view.current, { lat: HOME[1], zoom: CLOSE, intro: 0 });
     let frame = 0;
     let last = 0;
     let visible = false;
@@ -318,7 +318,7 @@ const Globe: FC = () => {
     const resize = () => redraw.current();
     window.addEventListener('resize', resize);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', resize); };
-  }, []);
+  }, [still]);
 
   useEffect(() => redraw.current(), [title]);
 

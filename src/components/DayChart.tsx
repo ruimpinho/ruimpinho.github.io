@@ -1,5 +1,6 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { smartHome } from '../content';
+import { reducedMotion } from '../utils/motion';
 import { summerDay } from '../utils/summerDay';
 
 const HEIGHT = 255;
@@ -20,7 +21,7 @@ const DayChart: FC = () => {
 
   // The first time the chart is on screen, show the change once.
   useEffect(() => {
-    if (!figure.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!figure.current || reducedMotion()) return undefined;
     let timer: number | undefined;
     const observer = new IntersectionObserver(([entry]) => {
       window.clearTimeout(timer);

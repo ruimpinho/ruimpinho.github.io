@@ -1,6 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { Slides } from '../styles/components';
 import { Arrow } from './Icon';
+import { useReducedMotion } from '../utils/motion';
 
 // Pictures and videos that scroll sideways, one at a time. With `auto`, they change by themselves.
 const Gallery: FC<{ label: string; id?: string; className?: string; auto?: boolean }> = ({ label, id, className = '', auto, children }) => {
@@ -10,6 +11,7 @@ const Gallery: FC<{ label: string; id?: string; className?: string; auto?: boole
   const settled = useRef<number>();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const still = useReducedMotion();
   const total = React.Children.toArray(children).length;
   // Counting from the target, not from the scroll position, lets quick clicks add up.
   const go = (step: number) => {
@@ -25,8 +27,8 @@ const Gallery: FC<{ label: string; id?: string; className?: string; auto?: boole
   useEffect(() => () => window.clearTimeout(settled.current), []);
 
   useEffect(() => {
-    if (auto && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
-  }, [auto]);
+    if (auto) setPlaying(!still);
+  }, [auto, still]);
 
   useEffect(() => {
     if (!playing || !box.current) return undefined;

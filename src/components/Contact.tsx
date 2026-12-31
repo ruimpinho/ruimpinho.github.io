@@ -4,6 +4,7 @@ import { Icon, icons } from './Icon';
 import Globe from './Globe';
 import ContactForm from './ContactForm';
 import { languages } from '../content';
+import newTab from '../utils/newTab';
 
 const EMAIL = 'rmapinho@gmail.com';
 
@@ -47,8 +48,8 @@ const Contact: FC = () => {
       <ContactForm email={EMAIL} />
 
       <ContactButtons>
-        <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.linkedin} />LinkedIn</a>
-        <a className="dark" href="https://github.com/ruimpinho/" target="_blank" rel="noopener noreferrer"><Icon path={icons.github} />GitHub</a>
+        <a href="https://www.linkedin.com/in/rmapinho/" {...newTab}><Icon path={icons.linkedin} />LinkedIn</a>
+        <a className="dark" href="https://github.com/ruimpinho/" {...newTab}><Icon path={icons.github} />GitHub</a>
         <a className="outline" href="/Rui-Pinho-CV.pdf" download>Download CV</a>
       </ContactButtons>
 
@@ -56,7 +57,7 @@ const Contact: FC = () => {
         <div className="place">
           <dt>Location</dt>
           <dd>
-            <a href="https://www.google.com/maps/search/?api=1&query=Vale+de+Cambra%2C+Aveiro%2C+Portugal" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.google.com/maps/search/?api=1&query=Vale+de+Cambra%2C+Aveiro%2C+Portugal" {...newTab}>
               Vale de Cambra, Aveiro, Portugal
             </a>
           </dd>

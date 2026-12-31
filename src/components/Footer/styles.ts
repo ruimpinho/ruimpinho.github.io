@@ -17,8 +17,9 @@ export const Container = styled.footer`
   nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
   .actions { justify-content: flex-end; }
 
-  a {
+  a, .actions button {
     display: inline-flex;
+    gap: 0.4rem;
     align-items: center;
     justify-content: center;
     min-width: 40px;
@@ -32,7 +33,7 @@ export const Container = styled.footer`
     text-decoration: none;
   }
 
-  a:hover { color: ${props => props.theme.colors.text}; }
+  a:hover, .actions button:hover { color: ${props => props.theme.colors.text}; }
 
   @media (max-width: 768px) {
     grid-template-columns: minmax(0, 1fr);

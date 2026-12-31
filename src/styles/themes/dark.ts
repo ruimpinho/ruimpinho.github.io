@@ -10,7 +10,8 @@ const dark = {
     textSecondary: '#A6AEBB',
     border: '#323945',
     dots: '#323945',
-    accent: '#0A84FF',
+    accent: '#0071E3', // white text on it needs this tone
+    link: '#4FA6FF', // the accent for text, lighter to be easy to read
   },
 };
 

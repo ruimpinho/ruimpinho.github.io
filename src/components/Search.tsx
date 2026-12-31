@@ -92,7 +92,7 @@ const Search: FC = () => {
           <input
             autoFocus type="search" value={query} placeholder="Search experience, projects and skills" onKeyDown={onKeyDown}
             onChange={(event) => { setQuery(event.target.value); setActive(0); }}
-            role="combobox" aria-label="Search" aria-expanded="true" aria-controls="search-results" aria-activedescendant={results.length ? `result-${active}` : undefined}
+            role="combobox" aria-label="Search" aria-expanded={results.length > 0} aria-autocomplete="list" aria-controls="search-results" aria-activedescendant={results.length ? `result-${active}` : undefined}
           />
           <ul id="search-results" role="listbox" aria-label="Results">
             {results.map((entry, i) => (
@@ -102,7 +102,8 @@ const Search: FC = () => {
               </li>
             ))}
           </ul>
-          {!results.length && <p>No results for "{query}". Try a company, a tool or a topic.</p>}
+          <p className="visually-hidden" role="status">{query && results.length ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : ''}</p>
+          {!results.length && <p role="alert">No results for "{query}". Try a company, a tool or a topic.</p>}
         </div>
       </SearchDialog>
     </>

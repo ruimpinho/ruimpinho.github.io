@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container, TopButton } from './styles';
 import { Icon, icons } from '../Icon';
+import { reducedMotion, setStill, systemReduced, useReducedMotion } from '../../utils/motion';
 import { menu } from '../../menu';
+import newTab from '../../utils/newTab';
 
 const year = Math.max(2027, new Date().getFullYear());
 
 const toTop = () => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
 };
 
 // Shown after one screen of scrolling, so short pages never get it. It rests above the footer.
@@ -29,6 +30,18 @@ const BackToTop: React.FC = () => {
   );
 };
 
+// Stops everything that moves by itself. Devices that already ask for less motion do not need it.
+const MotionButton: React.FC = () => {
+  const still = useReducedMotion();
+  if (systemReduced()) return null;
+  return (
+    <button type="button" onClick={() => setStill(!still)}>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={still ? 'M8 5v14l11-7z' : 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'} /></svg>
+      {still ? 'Play animations' : 'Pause animations'}
+    </button>
+  );
+};
+
 const Footer: React.FC = () => (
   <>
   <BackToTop />
@@ -38,8 +51,9 @@ const Footer: React.FC = () => (
       {menu.map(({ name, path }) => <Link key={path} to={path}>{name}</Link>)}
     </nav>
     <div className="actions">
-      <a href="https://www.linkedin.com/in/rmapinho/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon path={icons.linkedin} /></a>
-      <a href="https://github.com/ruimpinho/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon path={icons.github} /></a>
+      <MotionButton />
+      <a href="https://www.linkedin.com/in/rmapinho/" {...newTab} aria-label="LinkedIn"><Icon path={icons.linkedin} /></a>
+      <a href="https://github.com/ruimpinho/" {...newTab} aria-label="GitHub"><Icon path={icons.github} /></a>
     </div>
   </Container>
   </>

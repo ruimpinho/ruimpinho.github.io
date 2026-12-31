@@ -11,7 +11,7 @@ const PetProjects: FC = () => (
       <img src={petProjects.image.src} alt={petProjects.image.alt} loading="lazy" />
     </div>
     <div className="project-info">
-      <h4>{petProjects.name}<small className="project-year">{petProjects.year}</small></h4>
+      <h2 className="card-title">{petProjects.name}<small className="project-year">{petProjects.year}</small></h2>
       <p>{petProjects.text}</p>
       <div className="project-links"><Link to="/contact">Get in touch to know more<Arrow /></Link></div>
     </div>

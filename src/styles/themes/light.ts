@@ -11,6 +11,7 @@ const light = {
     border: '#DDE2E9',
     dots: '#C4CDD9',
     accent: '#0071E3',
+    link: '#0062C4', // the accent for text, darker to be easy to read
   },
 };
 

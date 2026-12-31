@@ -27,7 +27,7 @@ const ProjectEnd: FC<{ name: string }> = ({ name }) => {
   return (
     <ProjectLinks aria-label="More projects">
       {links.length > 0 && <p>{title}</p>}
-      {links.length > 0 && <ul>{links.map((project) => <li key={project.name}><Link to={`/projects/${slug(project.name)}`}>{project.title || project.name}<Arrow /></Link></li>)}</ul>}
+      {links.length > 0 && <ul>{links.map((project) => <li key={project.name}><Link lang={project.lang} to={`/projects/${slug(project.name)}`}>{project.title || project.name}<Arrow /></Link></li>)}</ul>}
       <Link className="back" to="/projects">Back to all projects</Link>
     </ProjectLinks>
   );

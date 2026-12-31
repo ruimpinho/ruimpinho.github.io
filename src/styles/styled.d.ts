@@ -15,6 +15,7 @@ declare module 'styled-components' {
       border: string;
       dots: string;
       accent: string;
+      link: string;
     }
   }
 }

@@ -9,6 +9,9 @@ export default function useGoTo() {
     setTimeout(() => {
       const target = id && document.getElementById(id);
       if (!target) return;
+      // The focus goes along, so keyboards and screen readers continue from there.
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
       target.scrollIntoView({ block: target.matches('section') ? 'start' : 'center' });
       if (target.matches('section')) return;
       target.classList.add('found');
