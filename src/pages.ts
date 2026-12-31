@@ -13,7 +13,7 @@ export const pages: Page[] = [
   {
     path: '/',
     title: 'Rui Pinho | Remote Senior Technical Project Manager, Portugal',
-    description: 'Senior Technical Project Manager and Scrum Master in Portugal, leading remote international teams in SaaS, cloud, e-invoicing and public sector projects.',
+    description: 'Rui Pinho, Senior Technical Project Manager and Scrum Master in Portugal. Leads remote international teams in e-invoicing, SaaS and public sector projects.',
   },
   {
     path: '/about',

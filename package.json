@@ -18,7 +18,8 @@
     "build": "tsc && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "devDependencies": {
     "@types/react": "^17.0.95",
