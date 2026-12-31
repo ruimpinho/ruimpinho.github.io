@@ -1202,12 +1202,14 @@ export const RoadmapChart = styled.section`
   }
 
   /* Agile is drawn in short iterations, the first one as long as the dates. */
-  .agile .shape { background: linear-gradient(#177A42, #177A42) 0 0 / 92px 100% no-repeat, repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px); }
+  .agile .shape { background: linear-gradient(#177A42, #177A42) 0 0 / 87px 100% no-repeat, repeating-linear-gradient(to right, #177A42 0 22px, transparent 22px 25px); }
+
+  .ongoing { padding-right: 0; }
 
   /* What is still going on fades out, because it has no end yet. */
   .ongoing .shape {
-    -webkit-mask-image: linear-gradient(to right, #000 65%, rgba(0, 0, 0, 0.3));
-    mask-image: linear-gradient(to right, #000 65%, rgba(0, 0, 0, 0.3));
+    -webkit-mask-image: linear-gradient(to right, #000 max(60%, 88px), rgba(0, 0, 0, 0.3));
+    mask-image: linear-gradient(to right, #000 max(60%, 88px), rgba(0, 0, 0, 0.3));
   }
 
   .bar small {
@@ -1236,8 +1238,9 @@ export const RoadmapChart = styled.section`
   }
 
   /* The dates do not fit inside the shortest bars; the axis is enough. */
-  @media (max-width: 1000px) {
+  @media (max-width: 1150px) {
     .bar small { display: none; }
+    .ongoing .shape { -webkit-mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); mask-image: linear-gradient(to right, #000 60%, rgba(0, 0, 0, 0.3)); }
     .agile .bar .shape { background: repeating-linear-gradient(to right, #177A42 0 12px, transparent 12px 14px); }
   }
 

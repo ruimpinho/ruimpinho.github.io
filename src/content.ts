@@ -25,6 +25,9 @@ const RED_SPEC = 'https://www.dge.mec.pt/sites/default/files/Noticias_documentos
 
 interface Job {
   years: string; role: string; company: string; url: string; logo: string; bullets: string[];
+  // Where the bar of the roadmap starts and ends, when it was not with the year: 2026.5 is the middle of 2026.
+  begins?: number;
+  ends?: number;
   facts?: [string, string][];
   clients?: { name: string; logo: string; width: number; height: number; tone?: string }[];
   media?: { label: string; image: string; url: string }[];
@@ -35,7 +38,7 @@ interface Job {
 
 export const experience: Job[] = [
   {
-    years: '2026 - Today', role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
+    years: '2026 - Today', begins: 2026.5, role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
       'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
       'Following the needs of the platform continuously with all the project\'s stakeholders, and making sure that every request gets a timely response, from analysis to implementation with the technical team.',
@@ -52,7 +55,7 @@ export const experience: Job[] = [
     ],
   },
   {
-    years: '2025 - 2026', role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
+    years: '2025 - 2026', ends: 2026.5, role: 'Senior Project Manager', company: 'Sovos', url: 'https://sovos.com/', logo: '/company-sovos.svg',
     facts: [['50+', 'projects managed in total'], ['30+', 'overlapping projects'], ['10+', 'clients in parallel']],
     bullets: [
       'Main point of contact for a portfolio of enterprise clients, with many subprojects active at the same time.',
@@ -244,6 +247,8 @@ interface Project {
   short?: string;
   // How the work was delivered, for the roadmap.
   method?: 'Waterfall' | 'Agile';
+  // Where the bar starts, when it was not at the beginning of the year.
+  begins?: number;
   year: string;
   text: string;
   note?: string;
@@ -291,7 +296,7 @@ export const rosePicture = { src: '/rose-stations.jpg', alt: 'The medical statio
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', method: 'Agile', title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/ea-resources.jpg',
+    name: 'Ecossistema de Aprendizagem', method: 'Agile', begins: 2026.5, title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/ea-resources.jpg',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -328,7 +333,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/gired.jpg',
+    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', image: '/gired.jpg',
     logo: { image: '/logos/gired.png', background: '#fff' },
     mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
