@@ -360,6 +360,15 @@ export const TimelineItem = styled.div`
     .media img[src='/masters-thesis.jpg'] {
       object-position: center 78%;
     }
+
+    /* Two for each line on phones, so the experience stays short. */
+    @media (max-width: 560px) {
+      .media { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .media a { aspect-ratio: 4 / 3; border-radius: 12px; }
+      .media a:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+      .media span { padding: 2rem 0.6rem 0.55rem; font-size: 0.78rem; line-height: 1.25; }
+      .media a:not(:only-child) .arrow { display: none; }
+    }
   }
 `;
 

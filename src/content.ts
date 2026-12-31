@@ -1,6 +1,6 @@
 // All the text of the site lives here.
-// Counted from 2017, so it stays right as the years go by.
-export const yearsOfExperience = new Date().getFullYear() - 2017;
+// Full years since 2017. The CV has the same number, so change both together (cv/cv.html).
+export const yearsOfExperience = 9;
 
 export const summary =
   `Senior Technical Project Manager and Scrum Master with ${yearsOfExperience} years of experience leading distributed, cross-functional teams through Agile and Waterfall delivery, from SaaS to education and medical technology. Based in Portugal and working remotely with international teams since 2019.`;
@@ -16,7 +16,7 @@ export const slug = (name: string) => name.normalize('NFD').replace(/[^a-zA-Z0-9
 export const stats = [
   { prefix: '', value: yearsOfExperience, suffix: '', label: 'years of experience' },
   { prefix: '', value: 50, suffix: '+', label: 'projects led' },
-  { prefix: '€', value: 6, suffix: 'M+', label: 'combined budget of projects I have managed' },
+  { prefix: '€', value: 5, suffix: 'M+', label: 'combined budget of projects I have managed' },
   { prefix: '€', value: 200, suffix: 'k+', label: 'raised with funding proposals I wrote' },
 ];
 
@@ -38,7 +38,7 @@ interface Job {
 
 export const experience: Job[] = [
   {
-    years: '2026 - Today', begins: 2026.5, role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
+    years: '2026 - Present', begins: 2026.5, role: 'Senior IT Project Manager', company: 'Skill-Up Technologies', url: 'https://skillup.tech/', logo: '/company-skillup.png',
     bullets: [
       'Managing two national digital education projects for the Portuguese Ministry of Education, through its institute EduQA: Ecossistema de Aprendizagem, the learning platform, and Recursos Educativos Digitais (REDs), its interactive resources.',
       'Following the needs of the platform continuously with all the project\'s stakeholders, and making sure that every request gets a timely response, from analysis to implementation with the technical team.',
@@ -90,7 +90,7 @@ export const experience: Job[] = [
     tags: ['Salesforce', 'E-invoicing', 'Tax compliance', 'ERP integrations'],
   },
   {
-    years: '2021 - 2024', begins: 2021.5, role: 'IT Project Manager', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
+    years: '2021 - 2024', begins: 2021.5, role: 'IT Project Manager and Scrum Master', company: 'Broadvoice', url: 'https://www.broadvoice.com/', logo: '/company-broadvoice.avif',
     bullets: [
       'Coordinated globally distributed IT teams across multiple time zones, working on a cloud contact center platform (CCaaS).',
       'Managed TWIN, a €950k R&D project with Instituto de Telecomunicações to run contact center services on a hybrid cloud with low-latency, real-time communication.',
@@ -109,7 +109,7 @@ export const experience: Job[] = [
     tags: ['Node.js', 'Docker', 'Kubernetes', 'Service orchestration', 'AWS', 'Microsoft Azure', 'CI/CD', 'GitHub', 'Grafana', 'Jira', 'Confluence'],
   },
   {
-    years: '2017 - 2021', ends: 2021.5, role: 'Project Manager & Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
+    years: '2017 - 2021', ends: 2021.5, role: 'Project Manager and Junior Frontend Developer', company: 'Sensing Future Technologies', url: 'http://www.sensingfuture.com/', logo: '/company-sensingfuture.svg',
     bullets: [
       'Managed and co-developed ROSE, a €1M, four-year co-funded robotics and telemedicine project, including its web interface, backend and video transmission using a medical-device SDK.',
       'Exhibited the final ROSE MVP at RSNA 2019 in Chicago, the world\'s largest radiology congress.',
@@ -301,7 +301,7 @@ export const rosePicture = { src: '/rose-stations.jpg', alt: 'The medical statio
 // Most recent first.
 export const projects: Project[] = [
   {
-    name: 'Ecossistema de Aprendizagem', method: 'Agile', begins: 2026.5, title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', lang: 'pt', image: '/ea-resources.jpg', alt: 'Page of the platform with example lessons for primary school, each with a picture, its length and its subject',
+    name: 'Ecossistema de Aprendizagem', method: 'Agile', begins: 2026.5, title: 'Ecossistema de Aprendizagem (EA)', topics: ['IT', 'Education', 'R&D'], year: '2026 - Present', lang: 'pt', image: '/ea-resources.jpg', alt: 'Page of the platform with example lessons for primary school, each with a picture, its length and its subject',
     logo: { image: '/logos/ea.svg', background: '#071A4D' },
     mention: { words: 'REDs', project: 'Recursos Educativos Digitais (REDs)' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -310,7 +310,7 @@ export const projects: Project[] = [
     linkLabel: 'Official website', url: 'https://ea.eduqa.pt/',
     moreLinks: [{ label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/244023-2025' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Today'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'NTT Data and Skill-Up (Kautak)'], ['Period', '2026 - Present'], ['Budget', '€12,298,440 public contract'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside REDs, its sister project with the interactive resources.',
         'Follow the needs of the platform continuously with the project\'s stakeholders, with a timely response to every request.',
@@ -338,7 +338,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Today', lang: 'pt', image: '/gired.jpg', alt: 'GiRED, the learning platform, with a list of illustrated courses',
+    name: 'Recursos Educativos Digitais (REDs)', short: 'Recursos Educativos Digitais', method: 'Agile', begins: 2026.5, topics: ['IT', 'Education', 'R&D'], year: '2026 - Present', lang: 'pt', image: '/gired.jpg', alt: 'GiRED, the learning platform, with a list of illustrated courses',
     logo: { image: '/logos/gired.png', background: '#fff' },
     mention: { words: 'Ecossistema de Aprendizagem', project: 'Ecossistema de Aprendizagem' },
     seals: [{ image: '/logos/eduqa.svg', alt: 'EduQA', width: 247, height: 69, background: '#071A4D' }, { image: '/company-skillup.png', alt: 'Skill-Up Technologies', width: 150, height: 87 }, { image: '/funding/prr.svg', alt: 'PRR, Portuguese Republic and NextGenerationEU', width: 285, height: 25, background: '#071A4D' }],
@@ -347,7 +347,7 @@ export const projects: Project[] = [
     linkLabel: 'Browse the resources', url: 'https://lms.gired.pt/',
     moreLinks: [{ label: 'Public specification', url: RED_SPEC }, { label: 'Contract award', url: 'https://ted.europa.eu/en/notice/-/detail/104202-2026' }],
     details: {
-      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Period', '2026 - Today'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
+      facts: [['Role', 'Senior IT Project Manager'], ['Company', 'Skill-Up Technologies'], ['Client', 'Ministry of Education (EduQA)'], ['Consortium', 'Indra, IPC, Kendir, Skill-Up and ISTI'], ['Period', '2026 - Present'], ['Budget', '€9,970,000 public contract'], ['Scope', '2,290 learning sequences in the public specification'], ['Funding', 'PRR and NextGenerationEU']],
       did: [
         'Joined during execution. I manage the project alongside Ecossistema de Aprendizagem, the platform that delivers the resources.',
         'Coordinate the stakeholders and keep the work aligned with the goals of the contract.',
@@ -370,7 +370,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Smart Home Automations', method: 'Agile', topics: ['IT', 'Smart home'], year: '2022 - Today', diagram: true,
+    name: 'Smart Home Automations', method: 'Agile', topics: ['IT', 'Smart home'], year: '2022 - Present', diagram: true,
     text: 'Home automation with a return for the people who live there. One simple interface runs the whole house, surplus solar power heats the water and charges the electric vehicle (EV), and local storage reduces monthly subscriptions. Planned, built and run on my own in two homes, with Home Assistant.',
     note: 'Personal project.',
     details: { facts: [], did: [] },
@@ -574,7 +574,7 @@ export const smartHome = {
     { name: 'Performance & Control', items: [['Automate and measure', 'Automations checked against real energy data.'], ['Fine-tune', 'Limits and timings adjusted until everything ran smoothly.']] },
     { name: 'Project Close', items: [['Prove the result', 'A system tested in a real home.'], ['Do it again', 'The same process in a second house.']] },
   ] as Phase[],
-  // Name, logo, public page and use of each integration. Brands and details of the security system, network and backups are left out on purpose.
+  // Name, logo, public page and use of each integration. A selection, not the full list.
   integrations: [
     {
       title: 'Solar and energy',
@@ -604,7 +604,7 @@ export const smartHome = {
         ['Apple TV', 'apple-tv', 'https://www.home-assistant.io/integrations/apple_tv/', 'TV and media'],
         ['Candy', 'candy', 'https://github.com/ofalvai/home-assistant-candy', 'Washing machine'],
         ['Mobile App', 'mobile-app', 'https://www.home-assistant.io/integrations/mobile_app/', 'Alerts on my phone'],
-        ['Home Security', 'home-security', '', 'Presence sensors, video surveillance cameras and the location of each person at home, working together'],
+        ['Security and privacy', 'home-security', '', 'Planned from the start, with data processed at home whenever possible'],
       ],
     },
   ],

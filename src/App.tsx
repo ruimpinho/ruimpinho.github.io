@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import 'bootstrap/dist/css/bootstrap.css';
 import { ThemeProvider } from 'styled-components';
 import NavbarComp from './components/NavbarComp';
@@ -10,6 +11,16 @@ import dark from './styles/themes/dark';
 
 const App = () => {
   const [title, setTheme] = useThemeTitle();
+  const [printing, setPrinting] = useState(false);
+
+  // Paper is always light, whatever the theme on the screen.
+  useEffect(() => {
+    const start = () => setPrinting(true);
+    const end = () => setPrinting(false);
+    window.addEventListener('beforeprint', start);
+    window.addEventListener('afterprint', end);
+    return () => { window.removeEventListener('beforeprint', start); window.removeEventListener('afterprint', end); };
+  }, []);
 
   const toggleTheme = () => {
     const next = title === 'dark' ? 'light' : 'dark';
@@ -37,7 +48,7 @@ const App = () => {
   };
 
   return (
-    <ThemeProvider theme={title === 'dark' ? dark : light}>
+    <ThemeProvider theme={title === 'dark' && !printing ? dark : light}>
       <div className="App">
         <GlobalStyle />
         <a className="skip" href="#content" onClick={(event) => { event.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to main content</a>

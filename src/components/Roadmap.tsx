@@ -15,8 +15,8 @@ const span = ({ years, begins, ends }: Item) => {
   const [from, to] = years.split(' - ');
   const start = begins || Number(from);
   // Dates are in years, so the last year counts in full unless `ends` says otherwise.
-  const end = ends || (to === 'Today' ? LAST : Number(to || from) + 1);
-  return { className: `bar ${to === 'Today' ? 'ongoing' : ''} ${end - start < 1 ? 'short' : ''}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
+  const end = ends || (to === 'Present' ? LAST : Number(to || from) + 1);
+  return { className: `bar ${to === 'Present' ? 'ongoing' : ''} ${end - start < 1 ? 'short' : ''}`, style: { left: `${position(start)}%`, width: `${position(end) - position(start)}%` } };
 };
 
 // A Gantt chart goes down as time goes by, so the oldest comes first. New projects that are not listed go last.
@@ -40,7 +40,7 @@ const Roadmap: FC = () => {
   return (
     <>
       {charts.map(({ label, path, items }) => (
-        <RoadmapChart key={label} className={label.toLowerCase()} aria-label={label} style={{ '--years': LAST - FIRST } as React.CSSProperties}>
+        <RoadmapChart key={label} id={`roadmap-${label.toLowerCase()}`} className={label.toLowerCase()} aria-label={label} style={{ '--years': LAST - FIRST } as React.CSSProperties}>
           <div className="heading">
             <h3>{label}</h3>
             {/* The shape and colour of each project tell how it was delivered. */}

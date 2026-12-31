@@ -64,7 +64,7 @@ const SmartHome: FC = () => {
         <h2>An interface for every room</h2>
         <p className="lead">I designed the dashboards myself. Each area has its own illustrated background and only the controls it needs. Select a screen to enlarge it.</p>
         <div className="shots-grid">{rooms.slice(1).map(shot)}</div>
-        <p className="note">Security, people and location details are blurred or left out on purpose.</p>
+        <p className="note">Some details are left out on purpose, for privacy.</p>
       </section>
 
       <section>

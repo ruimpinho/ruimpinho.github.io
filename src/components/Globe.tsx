@@ -6,7 +6,7 @@ import { useReducedMotion } from '../utils/motion';
 type Point = [number, number, number, number, number];
 type Spot = [number, number, number];
 
-const HOME: [number, number] = [-8.39, 40.85];
+const HOME: [number, number] = [-8.61, 41.15]; // Porto
 const VIEW = { lon: -12, lat: 32 };
 // The globe opens on Portugal and western Europe and moves away. Once it shows in full, it sways gently from side to side.
 const CLOSE = 2.2;

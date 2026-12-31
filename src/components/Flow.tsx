@@ -6,7 +6,7 @@ const INPUTS = [
   { name: 'Solar panels', logo: 'solax' },
   { name: 'Energy meters', logo: 'shelly' },
   { name: 'Market prices', logo: 'omie' },
-  { name: 'Cameras', icon: 'M-16-9h21v18h-21zM5-3l11-6v18l-11-6' },
+  { name: 'Weather forecast', logo: 'ipma' },
   { name: 'LLMs', text: 'AI' },
 ];
 const OUTPUTS = [

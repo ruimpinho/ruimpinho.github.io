@@ -9,12 +9,14 @@ const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036
 
 // Everything on the site, as one searchable index.
 const entries: Entry[] = [
+  // First, so that the names of the methods lead to the chart that compares the projects.
+  { group: 'Career roadmap: every project and how it was delivered', title: 'Projects by method: Waterfall, Agile and Scrum', detail: '', path: '/', id: 'roadmap-projects', text: 'timeline gantt methodology' },
   ...experience.map((job) => ({
     group: 'Experience', title: `${job.role}, ${job.company}`, detail: job.years, path: '/', id: slug(job.company),
     text: [...job.bullets, ...(job.tags || []), ...(job.clients || []).map(({ name }) => name)].join(' '),
   })),
   ...projects.map((p) => ({
-    group: 'Projects', title: p.name, detail: p.year, path: '/projects', id: slug(p.name), text: [p.text, p.note, ...p.topics].join(' '),
+    group: 'Projects', title: p.name, detail: [p.year, p.method].filter(Boolean).join(', '), path: '/projects', id: slug(p.name), text: [p.text, p.note, ...p.topics].join(' '),
   })),
   { group: 'Agile', title: 'Agile & Scrum', detail: '', path: '/', id: 'scrum', text: `agile ${scrum.text} ${scrum.events.map(({ name }) => name).join(' ')}` },
   ...skills.map(([name]) => ({ group: 'Skills', title: name, detail: '', path: '/about', id: 'skills', text: '' })),

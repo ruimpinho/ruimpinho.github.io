@@ -5,7 +5,7 @@ import { stats } from '../content';
 
 const Count: FC<{ to: number }> = ({ to }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(reducedMotion() ? to : 0);
+  const [value, setValue] = useState(typeof document === 'undefined' || reducedMotion() ? to : 0); // the built pages carry the final number
 
   useEffect(() => {
     if (reducedMotion() || !ref.current) return undefined;
@@ -22,7 +22,9 @@ const Count: FC<{ to: number }> = ({ to }) => {
       frame = requestAnimationFrame(tick);
     });
     observer.observe(ref.current);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    const finish = () => { observer.disconnect(); cancelAnimationFrame(frame); setValue(to); };
+    window.addEventListener('beforeprint', finish);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('beforeprint', finish); };
   }, [to]);
 
   return <span ref={ref}>{value}</span>;

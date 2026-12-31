@@ -42,7 +42,7 @@ const Contact: FC = () => {
     <PageContainer>
       <ContactIntro>
         <h1>Let's connect</h1>
-        <p>For opportunities or questions, get in touch.</p>
+        <p>For opportunities or questions, send me a message below or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </ContactIntro>
 
       <ContactForm email={EMAIL} />
@@ -56,11 +56,7 @@ const Contact: FC = () => {
       <ContactDetails>
         <div className="place">
           <dt>Location</dt>
-          <dd>
-            <a href="https://www.google.com/maps/search/?api=1&query=Vale+de+Cambra%2C+Aveiro%2C+Portugal" {...newTab}>
-              Vale de Cambra, Aveiro, Portugal
-            </a>
-          </dd>
+          <dd>Northern Portugal</dd>
           <dt>Local time</dt>
           <dd><LocalTime /></dd>
           <dt>Time zone</dt>

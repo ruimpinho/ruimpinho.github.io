@@ -273,6 +273,25 @@ export default createGlobalStyle`
   html.still { scroll-behavior: auto; }
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 
+  /* On paper everything is in its final state, with the colours of the bars and without the controls. */
+  @media print {
+    *, *::before, *::after { animation: none !important; transition: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { background: #fff !important; }
+    .skip, .theme-toggle, .search-button, .navbar-toggler, footer, form, .globe, .copy, .stop { display: none !important; }
+    .navbar { position: static !important; }
+    /* The light behind the name would print as a black box. */
+    h1 span { background: none !important; -webkit-text-fill-color: currentColor !important; }
+    h2, h3, .job-meta { break-after: avoid; }
+    li, figure, .project, .job-meta, .media a { break-inside: avoid; }
+    /* Browsers cut grids and hidden overflow between two sheets. */
+    .bento { display: block !important; }
+    .project { overflow: visible !important; margin-bottom: 1.5rem; }
+    .project .project-preview { height: auto !important; max-height: 260px; }
+    #me img { max-width: 260px; height: auto; }
+    .row-band { overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+    .row-band ul { flex: 1 1 auto !important; flex-wrap: wrap; }
+  }
+
   /* Windows high contrast removes background colours, and here they carry information. */
   @media (forced-colors: active) {
     .shape, .track, .track > div, .logo, .chart rect, figcaption span::before { forced-color-adjust: none; }
