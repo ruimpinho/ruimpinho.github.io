@@ -1,6 +1,6 @@
 # Rui Pinho
 
-> I lead IT, e-invoicing and co-funded projects from kick-off to go-live, with distributed, cross-functional teams and both Agile and Waterfall delivery. 9 years of experience, based in Portugal and working remotely with international teams since 2019.
+> I lead IT, e-invoicing and co-funded projects from kick-off to go-live, with distributed, cross-functional teams and both Agile and Waterfall delivery. 10 years of experience, based in Portugal and working remotely with international teams since 2019.
 
 Senior Technical Project Manager and Scrum Master. This is the personal website, and the source of the facts below.
 
@@ -10,7 +10,7 @@ Senior Technical Project Manager and Scrum Master. This is the personal website,
 - Email: rmapinho@gmail.com
 - LinkedIn: https://www.linkedin.com/in/rmapinho/
 - GitHub: https://github.com/ruimpinho/
-- 9 years of experience
+- 10 years of experience
 - 50+ projects led
 - €5M+ combined budget of projects I have managed
 - €200k+ raised with funding proposals I wrote
