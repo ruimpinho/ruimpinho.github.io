@@ -29,7 +29,7 @@ const swap = (html, pattern, value) => {
 };
 
 // The day the text of the site last changed.
-const modified = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src/content.ts', 'src/pages.ts'], { encoding: 'utf8' }).trim();
+const modified = execFileSync('git', ['log', '-1', '--format=%cI', '--', 'src/content.ts', 'src/pages.ts'], { encoding: 'utf8' }).trim();
 const isParent = (path) => pages.some((other) => other.path !== path && path !== '/' && other.path.startsWith(`${path}/`));
 // GitHub Pages redirects a page with pages below it to the address with a slash, so that is its real address.
 const address = (path) => `${SITE}${path}${isParent(path) ? '/' : ''}`;
